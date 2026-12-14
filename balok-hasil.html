@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-tema-siap>
+<script src="shell.js"></script>
+<script src="tema.js"></script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="shell.css">
   
   <!-- Konfigurasi MathJax untuk merender rumus matematika -->
   <script>
@@ -17,10 +20,10 @@
   <!-- CSS Khusus Kartu Kalkulasi -->
   <style>
     .kalkulasi-card {
-      border: 1px solid #e2e8f0; 
+      border: 1px solid var(--border); 
       border-radius: 12px; 
       padding: 1.25rem; 
-      background: #ffffff;
+      background: var(--surface);
       box-shadow: 0 2px 4px rgba(0,0,0,0.02);
       margin-top: 1rem;
     }
@@ -37,22 +40,22 @@
     .kalkulasi-card input[type="number"] {
       width: 100%; 
       padding: 0.6rem 0.8rem; 
-      border: 1px solid #cbd5e1; 
+      border: 1px solid var(--border); 
       border-radius: 6px; 
       font-size: 1rem; 
       font-family: inherit; 
       box-sizing: border-box; 
       margin-bottom: 1rem; 
       outline: none;
-      color: #334155;
+      color: var(--ink);
     }
     .kalkulasi-card input[type="number"]:focus {
-      border-color: #1eb8b1;
+      border-color: var(--kw-teal,#13756C);
     }
     .btn-teal-outline {
       background: transparent; 
-      border: 2px solid #1eb8b1; 
-      color: #1eb8b1; 
+      border: 2px solid var(--kw-teal,#13756C); 
+      color: var(--kw-teal,#13756C); 
       border-radius: 999px;
       padding: 0.5rem 1.5rem; 
       font-size: 1rem; 
@@ -62,7 +65,7 @@
       font-family: inherit;
     }
     .btn-teal-outline:hover {
-      background: #f0fdfa;
+      background: var(--success-bg);
     }
   </style>
 </head>
@@ -80,8 +83,8 @@
       <p>Berdasarkan penyelidikan di Fase 3 dan <strong>Lembar Pesananmu</strong>, selesaikan 3 tantangan Bu Sari (Kekuatan Rangka, Efisiensi Bahan, dan Kapasitas Presisi) dengan rumus formal matematika.</p>
 
       <!-- TANTANGAN 1: KEKUATAN RANGKA -->
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
-        <h3 style="margin-top:0; color:#1eb8b1;">Tantangan 1 — Kekuatan Rangka: Pesanan Pelindung Sudut &amp; Lis</h3>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 1 — Kekuatan Rangka: Pesanan Pelindung Sudut &amp; Lis</h3>
         <p style="font-size:0.95rem; line-height:1.5;">Kardus Bu Sari berukuran <strong>40 × 30 × 20 cm</strong>. Pelindung sudut dipasang di setiap titik sudut, dan lis penguat dipasang sepanjang setiap rusuk. Gunakan Lembar Pesananmu:</p>
         <div class="lkpd-prompt" id="rekap-catatan"></div>
 
@@ -93,7 +96,7 @@
           </div>
           <p class="feedback" id="feedback-lis" hidden></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('lis', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="lis-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: jumlahkan panjang semua lis di catatanmu: 4 × 40 + 4 × 30 + 4 × 20.</div>
+          <div class="hint-level" id="lis-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: jumlahkan panjang semua lis di catatanmu: 4 × 40 + 4 × 30 + 4 × 20.</div>
         </div>
 
         <div style="margin-top:1.5rem;">
@@ -104,7 +107,7 @@
           </div>
           <p class="feedback" id="feedback-pesan-titik" hidden></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pesantitik', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="pesantitik-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: satu kardus butuh pelindung sebanyak titik sudutnya. Kalikan dengan 250.</div>
+          <div class="hint-level" id="pesantitik-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: satu kardus butuh pelindung sebanyak titik sudutnya. Kalikan dengan 250.</div>
         </div>
 
         <div style="margin-top:1.5rem;">
@@ -115,18 +118,18 @@
           </div>
           <p class="feedback" id="feedback-pesan-lis" hidden></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pesanlis', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="pesanlis-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: panjang lis 1 kardus (cm) dikali 250, lalu ubah ke meter (100 cm = 1 m).</div>
+          <div class="hint-level" id="pesanlis-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: panjang lis 1 kardus (cm) dikali 250, lalu ubah ke meter (100 cm = 1 m).</div>
         </div>
       </div>
 
       <!-- TANTANGAN 2: EFISIENSI BAHAN -->
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
-        <h3 style="margin-top:0; color:#1eb8b1;">Tantangan 2 — Efisiensi Bahan (Luas Permukaan)</h3>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 2 — Efisiensi Bahan (Luas Permukaan)</h3>
         <p style="font-size:0.95rem; line-height:1.5;">Karton dibeli dalam lembar persegi panjang, jadi pola jaring-jaring menentukan seberapa banyak karton terbuang. Gunakan Catatan Kartonmu dari Fase 3.</p>
 
-        <div style="background:#fffbeb; border-radius:8px; padding:1rem; margin-bottom:1rem;">
-          <strong style="color:#b45309; font-size:0.95rem;">Rumus Baku Luas Permukaan Balok ($L$)</strong>
-          <p style="font-size:0.85rem; color:#64748b; margin:.3rem 0 0;">Pakai $p$ (panjang), $l$ (lebar), dan $t$ (tinggi).</p>
+        <div style="background:var(--warn-bg); border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <strong style="color:var(--kw-oranye,#B35900); font-size:0.95rem;">Rumus Baku Luas Permukaan Balok ($L$)</strong>
+          <p style="font-size:0.85rem; color:var(--muted); margin:.3rem 0 0;">Pakai $p$ (panjang), $l$ (lebar), dan $t$ (tinggi).</p>
           <div class="answer-row" style="margin-top:0.5rem; flex-wrap:wrap; gap:0.4rem; align-items:center;">
             <span>Rumus $L$ =</span>
             <input type="text" id="input-rumus-luas" size="20" placeholder="contoh: 2*(p*l+p*t+l*t)" style="text-align:center;">
@@ -145,7 +148,7 @@
 
         <div class="kalkulasi-card">
           <p class="card-title">📐 Luas lembar karton yang dipotong untuk 1 kardus (pola terhematmu)</p>
-          <p style="font-size:0.85rem; color:#64748b;">💡 Luas lembar = panjang lembar × lebar lembar (sesuai catatanmu).</p>
+          <p style="font-size:0.85rem; color:var(--muted);">💡 Luas lembar = panjang lembar × lebar lembar (sesuai catatanmu).</p>
           <input type="number" id="input-lembar" placeholder="... cm²">
           <div><button class="btn-teal-outline" onclick="cekLembarKarton()">Cek</button></div>
           <p class="feedback" id="feedback-lembar" hidden style="margin-top:1rem;"></p>
@@ -153,7 +156,7 @@
 
         <div class="kalkulasi-card">
           <p class="card-title">⭐ Ekstra: ♻️ Karton yang terbuang per kardus (cm²)</p>
-          <p style="font-size:0.85rem; color:#64748b;">💡 Terbuang = luas lembar dikurangi luas permukaan kardus (5.200 cm²).</p>
+          <p style="font-size:0.85rem; color:var(--muted);">💡 Terbuang = luas lembar dikurangi luas permukaan kardus (5.200 cm²).</p>
           <input type="number" id="input-limbah" placeholder="... cm²">
           <div><button class="btn-teal-outline" onclick="cekLimbahKarton()">Cek</button></div>
           <p class="feedback" id="feedback-limbah" hidden style="margin-top:1rem;"></p>
@@ -161,12 +164,12 @@
       </div>
 
       <!-- TANTANGAN 3: KAPASITAS PRESISI -->
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
-        <h3 style="margin-top:0; color:#1eb8b1;">Tantangan 3 — Kapasitas Presisi &amp; Volume Ruang</h3>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 3 — Kapasitas Presisi &amp; Volume Ruang</h3>
         <p style="font-size:0.95rem; line-height:1.5;">Menentukan volume kardus dan banyak kemasan kubus kecil (10 cm) yang muat di dalamnya.</p>
 
-        <div style="background:#fffbeb; border-radius:8px; padding:1rem; margin-bottom:1rem;">
-          <strong style="color:#b45309; font-size:0.95rem;">Rumus Baku Volume Balok ($V$)</strong>
+        <div style="background:var(--warn-bg); border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <strong style="color:var(--kw-oranye,#B35900); font-size:0.95rem;">Rumus Baku Volume Balok ($V$)</strong>
           <div class="answer-row" style="margin-top:0.5rem; flex-wrap:wrap; gap:0.4rem; align-items:center;">
             <span>Rumus $V$ =</span>
             <input type="text" id="input-rumus-vol" size="14" placeholder="contoh: p*l*t" style="text-align:center;">
@@ -188,13 +191,13 @@
           <div><button class="btn-teal-outline" onclick="cekMuat()">Cek</button></div>
           <p class="feedback" id="feedback-muat" hidden style="margin-top:1rem;"></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('muat', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="muat-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: volume kardus dibagi volume 1 kemasan (10 × 10 × 10 cm), atau hitung susunannya per lapis.</div>
+          <div class="hint-level" id="muat-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: volume kardus dibagi volume 1 kemasan (10 × 10 × 10 cm), atau hitung susunannya per lapis.</div>
         </div>
       </div>
 
       <!-- KARDUS JUMBO -->
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
-        <h3 style="margin-top:0; color:#1eb8b1;">Kardus Jumbo: Semua Ukuran 2× Lipat</h3>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Kardus Jumbo: Semua Ukuran 2× Lipat</h3>
         <p style="font-size:0.95rem; line-height:1.5;">Pembeli luar kota minta kardus jumbo berukuran <strong>80 × 60 × 40 cm</strong> (semua ukuran dua kali lipat).</p>
         <div class="lkpd-prompt" id="rekap-isi"></div>
 
@@ -206,10 +209,10 @@
           </div>
           <p class="feedback" id="feedback-prop-lis" hidden></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('proplis', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="proplis-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: panjang berubah sebanding dengan faktor skala ($2^1 = 2$).</div>
+          <div class="hint-level" id="proplis-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: panjang berubah sebanding dengan faktor skala ($2^1 = 2$).</div>
         </div>
 
-        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed #e2e8f0;">
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border);">
           <p style="font-weight:600; margin-bottom:0.5rem;">Berapa kapasitas 1 kardus jumbo (cm³)?</p>
           <div class="answer-row">
             <input type="text" id="input-jumbo-vol" size="8">
@@ -217,10 +220,10 @@
           </div>
           <p class="feedback" id="feedback-jumbo-vol" hidden></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('jumbovol', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="jumbovol-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: pakai $V = p \times l \times t$ dengan 80, 60, 40, atau kalikan volume kardus biasa dengan pola volume di catatanmu.</div>
+          <div class="hint-level" id="jumbovol-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: pakai $V = p \times l \times t$ dengan 80, 60, 40, atau kalikan volume kardus biasa dengan pola volume di catatanmu.</div>
         </div>
 
-        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed #e2e8f0;">
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border);">
           <p style="font-weight:600; margin-bottom:0.5rem;">⭐ Ekstra: berapa luas karton 1 kardus jumbo (cm²)?</p>
           <div class="answer-row">
             <input type="text" id="input-jumbo-luas" size="8">
@@ -228,15 +231,15 @@
           </div>
           <p class="feedback" id="feedback-jumbo-luas" hidden></p>
           <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('jumboluas', 1)">Butuh petunjuk?</button>
-          <div class="hint-level" id="jumboluas-level-1" hidden style="font-size:0.85rem; color:#64748b; margin-top:0.3rem;">💡 Petunjuk: pakai rumus luas permukaan balok dengan 80, 60, 40, atau kalikan luas kardus biasa (5.200 cm²) dengan pola luas di catatanmu.</div>
+          <div class="hint-level" id="jumboluas-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: pakai rumus luas permukaan balok dengan 80, 60, 40, atau kalikan luas kardus biasa (5.200 cm²) dengan pola luas di catatanmu.</div>
         </div>
       </div>
 
       <!-- DRAF PROPOSAL KELOMPOK -->
-      <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1.25rem; margin-bottom:2rem;">
-        <h3 style="margin-top:0; color:#1eb8b1;">Draf Proposal Solusi untuk Bu Sari</h3>
-        <p style="font-size:0.9rem; color:#64748b;">Tuliskan kesimpulan akhir kelompokmu untuk menjawab ke-3 tantangan Bu Sari:</p>
-        <textarea id="input-laporan" placeholder="Tuliskan rekomendasi untuk Bu Sari: pesanan pelindung sudut dan lis penguat, efisiensi karton, dan kapasitas kardus..." style="width:100%; min-height:100px; padding:0.8rem; border:2px solid #e2e8f0; border-radius:8px; font-family:inherit;"></textarea>
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:2rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Draf Proposal Solusi untuk Bu Sari</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tuliskan kesimpulan akhir kelompokmu untuk menjawab ke-3 tantangan Bu Sari:</p>
+        <textarea id="input-laporan" placeholder="Tuliskan rekomendasi untuk Bu Sari: pesanan pelindung sudut dan lis penguat, efisiensi karton, dan kapasitas kardus..." style="width:100%; min-height:100px; padding:0.8rem; border:2px solid var(--border); border-radius:8px; font-family:inherit;"></textarea>
         <button class="btn-primary" style="margin-top:0.75rem;" onclick="simpanLaporan()">Simpan Proposal Kelompok</button>
         <p class="journal-status" id="status-laporan" hidden></p>
       </div>

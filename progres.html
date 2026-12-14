@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progres Belajar — GeoCeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shell.css">
+  <style>
+    .intro-h { margin: 0 0 1.25rem; }
+    .intro-h h1 { margin: 0 0 .3rem; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--primary); }
+    .intro-h p { margin: 0; color: var(--muted); }
+    .ringkas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 1.25rem; align-items: stretch; }
+    .stat { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .75rem; }
+    .stat div { background: var(--warn-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .8rem; text-align: center; }
+    .stat b { display: block; font-size: 1.6rem; line-height: 1.2; }
+    .stat span { font-size: .8rem; color: var(--muted); font-weight: 700; }
+    .tabel-wrap { overflow-x: auto; }
+    table.rinci { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 520px; }
+    .rinci th, .rinci td { padding: .6rem .5rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .rinci th { font-size: .8rem; color: var(--muted); }
+    .rinci td.c, .rinci th.c { text-align: center; }
+    .rinci a { text-decoration: none; font-weight: 800; }
+    .sel { display: inline-block; min-width: 1.8rem; padding: .1rem .4rem; border-radius: 999px; font-size: .8rem; font-weight: 800; background: var(--border); }
+    .sel.selesai { background: var(--secondary); color: #fff; }
+    .sel.jalan { background: var(--primary); color: #fff; }
+    .zona { border: 2px dashed var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; }
+    .zona p { margin: 0; font-size: .9rem; color: var(--muted); flex: 1 1 260px; }
+    .btn-bahaya { min-height: 48px; padding: .6rem 1.2rem; border-radius: 999px; border: 2px solid #E5484D; background: var(--surface); color: #E5484D; font: 800 1rem 'Nunito', sans-serif; cursor: pointer; }
+    .btn-bahaya:hover { background: #E5484D; color: #fff; }
+    .konfirm { display: none; width: 100%; background: var(--warn-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .8rem 1rem; }
+    .konfirm.buka { display: block; }
+    .konfirm .baris { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+    @media (max-width: 899px) { .ringkas { grid-template-columns: 1fr; } }
+  </style>
+  <script src="shell.js"></script>
+  <script src="tema.js"></script>
+</head>
+<body data-shell-aktif="progres" data-crumb='[["Beranda","index.html"],["Progres"]]'>
+  <main class="shell-main" id="konten">
+    <div class="intro-h">
+      <h1>Progres Belajarmu</h1>
+      <p>Ringkasan semua modul. Data tersimpan di perangkat dan browser ini.</p>
+    </div>
+
+    <div class="ringkas">
+      <section class="panel" aria-labelledby="j-ring">
+        <h2 class="judul-blok" id="j-ring">🏆 Keseluruhan</h2>
+        <div class="cincin">
+          <svg width="120" height="120" viewBox="0 0 120 120" role="img" id="svg-cincin" aria-label="Progres">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="12"/>
+            <circle id="busur" cx="60" cy="60" r="52" fill="none" stroke="var(--secondary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/>
+            <text id="persen" x="60" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="var(--ink)" font-family="Nunito, sans-serif">0%</text>
+          </svg>
+          <div><div class="angka" id="angka">0%</div><div style="font-size:.85rem;color:var(--muted);">dari seluruh modul</div></div>
+        </div>
+        <a href="index.html" class="btn-utama" id="btn-lanjut" style="margin-top:1rem;width:100%;">Lanjutkan</a>
+      </section>
+
+      <section class="panel" aria-labelledby="j-stat">
+        <h2 class="judul-blok" id="j-stat">📊 Sekilas</h2>
+        <div class="stat" id="stat"></div>
+        <p id="kel" style="margin:.9rem 0 0;font-size:.9rem;color:var(--muted);"></p>
+      </section>
+    </div>
+
+    <section class="panel blok" aria-labelledby="j-rinci">
+      <h2 class="judul-blok" id="j-rinci">📋 Rincian per Modul</h2>
+      <div class="tabel-wrap">
+        <table class="rinci">
+          <thead><tr><th>Modul</th><th class="c">Orientasi</th><th class="c">Penyelidikan</th><th class="c">Hasil</th><th class="c">Kuis</th><th class="c"></th></tr></thead>
+          <tbody id="isi-tabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="blok" aria-labelledby="j-reset">
+      <h2 class="judul-blok" id="j-reset">🔄 Mulai dari Awal</h2>
+      <div class="zona">
+        <p>Menghapus semua progres modul di perangkat ini, lalu semuanya kembali kosong. Kode kelompok tidak dihapus. Jawaban yang sudah terkirim online tidak ikut terhapus.</p>
+        <button type="button" class="btn-bahaya" id="btn-reset">Hapus Progres…</button>
+        <div class="konfirm" id="konfirm" role="alertdialog" aria-label="Konfirmasi hapus">
+          <strong>Yakin hapus semua progres di perangkat ini?</strong> Ini tidak bisa dibatalkan.
+          <div class="baris">
+            <button type="button" class="btn-bahaya" id="ya-reset" style="background:#E5484D;color:#fff;">Ya, hapus</button>
+            <button type="button" class="btn-garis" id="batal-reset">Batal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot-shell">&copy; 2026 GeoCeria - Media Pembelajaran Interaktif Kelas 8.</p>
+  </main>
+
+  <script>
+    (function () {
+      var G = window.GeoShell, P = G.progres(), L = G.lanjut(P);
+      var a = document.getElementById('btn-lanjut'); a.href = L.href; a.textContent = L.teks + ' →';
+      document.getElementById('persen').textContent = P.persen + '%';
+      document.getElementById('angka').textContent = P.persen + '%';
+      document.getElementById('busur').setAttribute('stroke-dashoffset', (326.7 * (1 - P.persen / 100)).toFixed(1));
+      document.getElementById('svg-cincin').setAttribute('aria-label', 'Progres ' + P.persen + ' persen');
+
+      var tuntas = 0, langkah = 0;
+      P.modul.forEach(function (r) { if (r.selesai) tuntas++; r.fase.forEach(function (x) { if (x.st === 'selesai') langkah++; }); });
+      document.getElementById('stat').innerHTML =
+        '<div><b>' + tuntas + '/4</b><span>modul tuntas</span></div>' +
+        '<div><b>' + langkah + '/16</b><span>langkah selesai</span></div>' +
+        '<div><b>' + P.modul.filter(function (r) { return r.mulai; }).length + '/4</b><span>modul dimulai</span></div>';
+      var kel = ''; try { kel = localStorage.getItem('kubus_kelompok') || ''; } catch (e) {}
+      document.getElementById('kel').innerHTML = kel ? '👥 Kode kelompok: <strong>' + G.esc(kel) + '</strong>' : '👥 Kode kelompok belum diisi.';
+
+      document.getElementById('isi-tabel').innerHTML = P.modul.map(function (r) {
+        var sel = r.fase.map(function (x) { return '<td class="c"><span class="sel ' + x.st + '">' + (x.st === 'selesai' ? '✔' : (x.st === 'jalan' ? '●' : '○')) + '</span><div style="font-size:.72rem;color:var(--muted)">' + G.esc(x.ket) + '</div></td>'; }).join('');
+        var f = r.fase[r.berikut < 0 ? 0 : r.berikut];
+        return '<tr><td><strong>' + r.modul.ikon + ' ' + r.modul.nama + '</strong></td>' + sel + '<td class="c"><a href="' + (r.mulai && !r.selesai ? f.href : r.modul.href) + '">' + (r.selesai ? 'Ulangi' : (r.mulai ? 'Lanjut' : 'Mulai')) + '</a></td></tr>';
+      }).join('');
+
+      var kf = document.getElementById('konfirm');
+      document.getElementById('btn-reset').onclick = function () { kf.classList.add('buka'); this.style.display = 'none'; };
+      document.getElementById('batal-reset').onclick = function () { kf.classList.remove('buka'); document.getElementById('btn-reset').style.display = ''; };
+      document.getElementById('ya-reset').onclick = function () {
+        try {
+          Object.keys(localStorage).filter(function (k) { return /^pbl_/.test(k) || /^geoceria_sel_/.test(k) || /^geoceria_sel_/.test(k) || /^geoceria_sel_/.test(k) || (/^kubus_/.test(k) && k !== 'kubus_kelompok'); }).forEach(function (k) { localStorage.removeItem(k); });
+        } catch (e) {}
+        location.reload();
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<script src="shell.js"></script>
+<script src="tema.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  data-module="limas-hasil"
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="shell.css">
+  
+  <!-- Konfigurasi MathJax untuk merender rumus matematika -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+  <!-- CSS Khusus Kartu Kalkulasi -->
+  <style>
+    .kalkulasi-card {
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      padding: 1.25rem; 
+      background: var(--surface);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      margin-top: 1rem;
+    }
+    .kalkulasi-card .card-title {
+      font-size: 1rem; 
+      font-weight: 700; 
+      color: #0f172a; 
+      margin-top: 0; 
+      margin-bottom: 1rem; 
+      display: flex; 
+      align-items: center; 
+      gap: 0.5rem;
+    }
+    .kalkulasi-card input[type="text"] {
+      width: 100%; 
+      padding: 0.6rem 0.8rem; 
+      border: 1px solid var(--border); 
+      border-radius: 6px; 
+      font-size: 1rem; 
+      font-family: inherit; 
+      box-sizing: border-box; 
+      margin-bottom: 1rem; 
+      outline: none;
+      color: var(--ink);
+    }
+    .kalkulasi-card input[type="text"]:focus {
+      border-color: var(--kw-teal,#13756C);
+    }
+    .btn-teal-outline {
+      background: transparent; 
+      border: 2px solid var(--kw-teal,#13756C); 
+      color: var(--kw-teal,#13756C); 
+      border-radius: 999px;
+      padding: 0.5rem 1.5rem; 
+      font-size: 1rem; 
+      font-weight: 700; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+      font-family: inherit;
+    }
+    .btn-teal-outline:hover {
+      background: var(--success-bg);
+    }
+  </style>
+</head>
+<body data-module="prisma-hasil">
+
+  <header class="topbar">
+    <span class="brand">Jelajah Bangun Ruang</span>
+    <nav><a href="limas.html">← Menu Limas</a></nav>
+  </header>
+
+    <main class="wrap">
+    <section class="phase" data-step="1">
+      <div class="fase-badge">Fase 4 · Pengembangan &amp; Penyajian Solusi</div>
+      <h2>Menjawab 3 Tantangan Utama Gazebo Pak Budi</h2>
+      <p>Berdasarkan penyelidikan di Fase 3 dan <strong>Lembar Pesananmu</strong>, selesaikan 3 tantangan Pak Budi (Kekuatan Rangka, Efisiensi Bahan, dan Kapasitas Ruang) dengan rumus formal matematika.</p>
+
+      <!-- TANTANGAN 1: KEKUATAN RANGKA -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 1 — Kekuatan Rangka: Pesanan Sambungan Sudut &amp; Kayu</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Atap gazebo berbentuk limas dengan alas persegi <strong>3 × 3 m</strong>, tinggi limas <strong>2 m</strong>, dan rusuk miring <strong>2,9 m</strong>. Sambungan sudut dipasang di setiap titik sudut, dan balok kayu rangka dipasang sepanjang setiap rusuk. Gunakan Lembar Pesananmu:</p>
+        <div class="lkpd-prompt" id="rekap-catatan"></div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="margin-bottom:0.5rem; font-weight:500;">Panjang total kayu rangka untuk <strong>1 atap</strong> (dalam m):</p>
+          <div class="answer-row">
+            <input type="text" id="input-pipa" size="6" inputmode="decimal">
+            <button class="btn-primary" onclick="cekJawabanHasil('input-pipa', ['23,6'], 'feedback-pipa', 'unsur_pipa')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-pipa" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pipa', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="pipa-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: jumlahkan panjang semua kayu di catatanmu: 4 × 3 + 4 × 2,9.</div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="margin-bottom:0.5rem; font-weight:500;">Pak Budi membuat <strong>6 gazebo</strong>. Berapa <em>sambungan sudut</em> yang harus dipesan?</p>
+          <div class="answer-row">
+            <input type="text" id="input-pesan-titik" size="6" inputmode="numeric">
+            <button class="btn-primary" onclick="cekJawabanHasil('input-pesan-titik', ['30'], 'feedback-pesan-titik', 'pesan_titik')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-pesan-titik" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pesantitik', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="pesantitik-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: satu atap butuh sambungan sebanyak titik sudutnya. Kalikan dengan 6.</div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="margin-bottom:0.5rem; font-weight:500;">⭐ Ekstra: untuk <strong>6 gazebo</strong> itu, berapa <em>meter</em> kayu rangka yang harus dipesan?</p>
+          <div class="answer-row">
+            <input type="text" id="input-pesan-pipa" size="6" inputmode="decimal">
+            <button class="btn-primary" onclick="cekJawabanHasil('input-pesan-pipa', ['141,6'], 'feedback-pesan-pipa', 'pesan_pipa')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-pesan-pipa" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pesanpipa', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="pesanpipa-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: panjang kayu 1 atap (m) dikali 6.</div>
+        </div>
+      </div>
+
+      <!-- TANTANGAN 2: EFISIENSI BAHAN -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 2 — Efisiensi Bahan (Luas Permukaan)</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Seng dan triplek dibeli dalam lembaran persegi panjang, jadi pola jaring-jaring menentukan seberapa banyak bahan terbuang. Gunakan Catatan Bahanmu dari Fase 3.</p>
+
+        <div style="background:var(--warn-bg); border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <strong style="color:var(--kw-oranye,#B35900); font-size:0.95rem;">Rumus Baku Luas Permukaan Limas Segiempat ($L$)</strong>
+          <p style="font-size:0.85rem; color:var(--muted); margin:.3rem 0 0;">Pakai $a$ (sisi alas persegi), $t$ (tinggi limas), dan $s$ (tinggi sisi tegak, yaitu tinggi segitiga di sisi miring). Pangkat dua boleh ditulis a×a atau a^2.</p>
+          <div class="answer-row" style="margin-top:0.5rem; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+            <span>Rumus $L$ =</span>
+            <input type="text" id="input-rumus-luas" size="24" placeholder="tulis rumusmu di sini" style="text-align:center;">
+            <button class="btn-primary" onclick="cekRumusLuas()">Verifikasi Rumus</button>
+          </div>
+          <p class="feedback" id="feedback-rumus-luas" hidden></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">📄 Hitung Luas Bahan 1 Atap ($a=3$; $t=2$; $s=2{,}5$ m)</p>
+          <input type="text" inputmode="decimal" id="input-hitung-luas" placeholder="... m²">
+          <div><button class="btn-teal-outline" onclick="cekHitungLuas()">Cek</button></div>
+          <p class="feedback" id="feedback-hitung-luas" hidden style="margin-top:1rem;"></p>
+        </div>
+        <div class="lkpd-prompt" id="rekap-karton" style="margin-top:1.5rem;"></div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">📐 Luas lembaran bahan yang dipotong untuk 1 atap (pola terhematmu)</p>
+          <p style="font-size:0.85rem; color:var(--muted);">💡 Luas lembaran = panjang lembaran × lebar lembaran (sesuai catatanmu, boleh dibulatkan).</p>
+          <input type="text" inputmode="decimal" id="input-lembar" placeholder="... m²">
+          <div><button class="btn-teal-outline" onclick="cekLembarKarton()">Cek</button></div>
+          <p class="feedback" id="feedback-lembar" hidden style="margin-top:1rem;"></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">⭐ Ekstra: ♻️ Bahan yang terbuang per atap (m²)</p>
+          <p style="font-size:0.85rem; color:var(--muted);">💡 Terbuang = luas lembaran dikurangi luas permukaan atap (24 m²).</p>
+          <input type="text" inputmode="decimal" id="input-limbah" placeholder="... m²">
+          <div><button class="btn-teal-outline" onclick="cekLimbahKarton()">Cek</button></div>
+          <p class="feedback" id="feedback-limbah" hidden style="margin-top:1rem;"></p>
+        </div>
+      </div>
+
+      <!-- TANTANGAN 3: KAPASITAS RUANG -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 3 — Kapasitas Ruang &amp; Volume Atap</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Menentukan volume ruang di bawah atap limas dan membandingkannya dengan balok pembungkusnya.</p>
+
+        <div style="background:var(--warn-bg); border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <strong style="color:var(--kw-oranye,#B35900); font-size:0.95rem;">Rumus Baku Volume Limas Segiempat ($V$)</strong>
+          <p style="font-size:0.85rem; color:var(--muted); margin:.3rem 0 0;">Pecahan ditulis dengan garis miring, misalnya 1/4.</p>
+          <div class="answer-row" style="margin-top:0.5rem; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+            <span>Rumus $V$ =</span>
+            <input type="text" id="input-rumus-vol" size="18" placeholder="tulis rumusmu di sini" style="text-align:center;">
+            <button class="btn-primary" onclick="cekRumusVol()">Verifikasi Rumus</button>
+          </div>
+          <p class="feedback" id="feedback-rumus-vol" hidden></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">🏠 Hitung Volume Ruang di Bawah 1 Atap ($a=3$; $t=2$ m)</p>
+          <input type="text" inputmode="decimal" id="input-hitung-vol" placeholder="... m³">
+          <div><button class="btn-teal-outline" onclick="cekHitungVol()">Cek</button></div>
+          <p class="feedback" id="feedback-hitung-vol" hidden style="margin-top:1rem;"></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">📦 Volume atap adalah berapa persen dari volume balok pembungkusnya (3 × 3 × 2 = 18 m³)?</p>
+          <input type="text" inputmode="decimal" id="input-persen" placeholder="... %">
+          <div><button class="btn-teal-outline" onclick="cekPersen()">Cek</button></div>
+          <p class="feedback" id="feedback-persen" hidden style="margin-top:1rem;"></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('persen', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="persen-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: bagi volume atap dengan volume balok, lalu kalikan 100%. Boleh dibulatkan satu angka di belakang koma.</div>
+        </div>
+      </div>
+
+      <!-- GAZEBO UKURAN 2X -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Gazebo Besar: Semua Ukuran 2× Lipat</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Ada pemesan yang minta gazebo dengan semua ukuran atap dua kali lipat: sisi alas <strong>6 m</strong>, tinggi limas <strong>4 m</strong>, dan tinggi sisi tegak <strong>5 m</strong>.</p>
+        <div class="lkpd-prompt" id="rekap-isi"></div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="font-weight:600; margin-bottom:0.5rem;">Panjang total kayu rangka menjadi berapa kali lipat?</p>
+          <div class="answer-row">
+            <input type="text" id="input-prop-pipa" size="8">
+            <button class="btn-primary" onclick="cekJawabanHasil('input-prop-pipa', ['2', '2 kali', 'dua kali'], 'feedback-prop-pipa', 'prop_pipa')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-prop-pipa" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('proppipa', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="proppipa-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: panjang berubah sebanding dengan faktor skala ($2^1 = 2$).</div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border);">
+          <p style="font-weight:600; margin-bottom:0.5rem;">Berapa volume 1 atap besar (m³)?</p>
+          <div class="answer-row">
+            <input type="text" id="input-jumbo-vol" size="8" inputmode="decimal">
+            <button class="btn-primary" onclick="cekJawabanHasil('input-jumbo-vol', ['48'], 'feedback-jumbo-vol', 'jumbo_vol')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-jumbo-vol" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('jumbovol', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="jumbovol-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: pakai $V = \tfrac13 \times a^2 \times t$ dengan a = 6 dan t = 4, atau kalikan volume atap biasa (6 m³) dengan pola volume di catatanmu.</div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border);">
+          <p style="font-weight:600; margin-bottom:0.5rem;">⭐ Ekstra: berapa luas bahan 1 atap besar (m²)?</p>
+          <div class="answer-row">
+            <input type="text" id="input-jumbo-luas" size="8" inputmode="decimal">
+            <button class="btn-primary" onclick="cekJawabanHasil('input-jumbo-luas', ['96'], 'feedback-jumbo-luas', 'jumbo_luas')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-jumbo-luas" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('jumboluas', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="jumboluas-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: pakai rumus luas permukaan dengan a = 6 dan s = 5, atau kalikan luas bahan atap biasa (24 m²) dengan pola luas di catatanmu.</div>
+        </div>
+      </div>
+
+      <!-- DRAF PROPOSAL KELOMPOK -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:2rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Draf Proposal Solusi untuk Pak Budi</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tuliskan kesimpulan akhir kelompokmu untuk menjawab ke-3 tantangan Pak Budi:</p>
+        <textarea id="input-laporan" placeholder="Tuliskan rekomendasi untuk Pak Budi: pesanan sambungan sudut dan kayu rangka, efisiensi seng dan triplek, dan volume ruang di bawah atap..." style="width:100%; min-height:100px; padding:0.8rem; border:2px solid var(--border); border-radius:8px; font-family:inherit;"></textarea>
+        <button class="btn-primary" style="margin-top:0.75rem;" onclick="simpanLaporan()">Simpan Proposal Kelompok</button>
+        <p class="journal-status" id="status-laporan" hidden></p>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="step-actions">
+        <button class="btn-ghost" onclick="window.location.href='limas-penyelidikan.html'">← Kembali ke Penyelidikan</button>
+        <button class="btn-primary" onclick="window.location.href='limas-kuis.html'">Lanjut: Fase 5 (Evaluasi) →</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  // Memeriksa rumus dengan mencoba beberapa nilai a, t, s (bentuk penulisan bebas)
+    function cekRumusLimas(inputId, feedbackId, kunci, pesanBenar, pesanSalah) {
+      var teks = document.getElementById(inputId).value.trim().toLowerCase().replace(/\s+/g, '').replace(/[x×]/g, '*').replace(/\^/g, '**').replace(/,/g, '.').replace(/⅓/g, '(1/3)');
+      var fb = document.getElementById(feedbackId), ok = false;
+      fb.hidden = false;
+      if (teks && /^[0-9ats+\-*\/().]+$/.test(teks)) {
+        teks = teks.replace(/([0-9ats)])(?=[ats(])/g, '$1*');
+        try {
+          var f = new Function('a', 't', 's', 'return ' + teks);
+          ok = [[2, 3, 4], [4, 7, 3], [6, 2, 9], [1, 8, 4]].every(function (v) { return Math.abs(f(v[0], v[1], v[2]) - kunci(v[0], v[1], v[2])) < 1e-9; });
+        } catch (e) { ok = false; }
+      }
+      fb.className = 'feedback ' + (ok ? 'feedback-success' : 'feedback-retry');
+      fb.innerHTML = ok ? pesanBenar : pesanSalah;
+    }
+    function cekRumusLuas() {
+      cekRumusLimas('input-rumus-luas', 'feedback-rumus-luas', function (a, t, s) { return a * a + 2 * a * s; },
+        '✅ Benar! Luas permukaan = luas alas + 4 × luas segitiga = a×a + 4 × (½ × a × s) = a² + 2as.',
+        '❌ Belum tepat. Limas punya 1 persegi alas dan 4 segitiga sama kaki (alas a, tinggi s). Jumlahkan semua luasnya. Ingat, yang dipakai di segitiga adalah tinggi sisi tegak s, bukan tinggi limas t.');
+    }
+    function cekRumusVol() {
+      cekRumusLimas('input-rumus-vol', 'feedback-rumus-vol', function (a, t, s) { return a * a * t / 3; },
+        '✅ Benar! Volume limas = ⅓ × luas alas × tinggi = ⅓ × a² × t.',
+        '❌ Belum tepat. Ingat temuanmu di Fase 3: tiga limas mengisi satu kubus, jadi volume limas = ⅓ × luas alas × tinggi limas.');
+    }
+
+    function cekAngka(inputId, feedbackId, benar, pesanBenar, pesanSalah, toleransi) {
+      var val = document.getElementById(inputId).value.trim().replace(',', '.');
+      var fb = document.getElementById(feedbackId);
+      fb.hidden = false;
+      var ok = val !== '' && !isNaN(Number(val)) && Math.abs(Number(val) - benar) <= (toleransi || 1e-6);
+      fb.className = 'feedback ' + (ok ? 'feedback-success' : 'feedback-retry');
+      fb.innerHTML = ok ? pesanBenar : pesanSalah;
+    }
+    function cekHitungLuas() { cekAngka('input-hitung-luas', 'feedback-hitung-luas', 24, '✅ Benar! Kebutuhan bahan 1 atap adalah 24 m² (9 + 4 × 3,75).', '❌ Kurang tepat. Hitung: 3 × 3 + 4 × (½ × 3 × 2,5).'); }
+    function cekHitungVol() { cekAngka('input-hitung-vol', 'feedback-hitung-vol', 6, '✅ Benar! Ruang di bawah 1 atap adalah 6 m³.', '❌ Kurang tepat. Hitung: ⅓ × 3 × 3 × 2.'); }
+    function cekPersen() { cekAngka('input-persen', 'feedback-persen', 100 / 3, '✅ Benar! 6 ÷ 18 = ⅓, sekitar 33,3%. Volume atap limas tepat sepertiga volume balok pembungkusnya.', '❌ Belum tepat. Hitung 6 ÷ 18, lalu kalikan 100%.', 0.4); }
+
+    // Jawaban dibandingkan setelah satuan, spasi, dan tanda koma dirapikan
+    function rapikan(t) {
+      return String(t).trim().toLowerCase().replace(/\s+/g, '').replace(/meter|kali|m[²³23]?$/g, '').replace(',', '.');
+    }
+    function cekJawabanHasil(inputId, validAnswers, feedbackId, stateKey) {
+      var val = document.getElementById(inputId).value;
+      var feedback = document.getElementById(feedbackId);
+      feedback.hidden = false;
+      var v = rapikan(val);
+      var isCorrect = v !== '' && validAnswers.some(function(ans) { return v === rapikan(ans) || val.trim().toLowerCase() === ans.toLowerCase(); });
+
+      if (isCorrect) {
+        feedback.className = 'feedback feedback-success';
+        feedback.innerHTML = '✅ Tepat! Pemahamanmu tentang bagian ini sudah kuat.';
+        if (typeof state !== 'undefined') {
+          if (!state.answers) state.answers = {};
+          state.answers[stateKey] = val.trim().toLowerCase();
+          if (typeof saveState === 'function') saveState(state);
+        }
+      } else {
+        feedback.className = 'feedback feedback-retry';
+        feedback.innerHTML = '❌ Masih kurang tepat. Coba periksa kembali.';
+      }
+    }
+
+    function revealHint(prefix, level) {
+      var el = document.getElementById(prefix + '-level-' + level);
+      if (el) el.hidden = false;
+    }
+
+    function simpanLaporan() {
+      var text = document.getElementById('input-laporan').value.trim();
+      var status = document.getElementById('status-laporan');
+      if (typeof state !== 'undefined') {
+        if (!state.answers) state.answers = {};
+        state.answers['proposal_pak_budi'] = text;
+        if (typeof saveState === 'function') saveState(state);
+      }
+      if (status) {
+        status.hidden = false;
+        status.textContent = '✅ Proposal solusi untuk Pak Budi berhasil disimpan!';
+      }
+    }
+
+    // Data dari Fase 3 (disimpan di modul limas-penyelidikan)
+    function ambilData(kunci) {
+      try { return (JSON.parse(localStorage.getItem('pbl_limas-penyelidikan') || '{}'))[kunci] || null; } catch (e) { return null; }
+    }
+    function fmtId(v) { return String(Math.round(Number(v) * 100) / 100).replace('.', ','); }
+    function tampilkanRekapCatatan() {
+      var el = document.getElementById('rekap-catatan'); if (!el) return;
+      var c = ambilData('catatanPesanan');
+      if (!(c && c.selesai)) { el.textContent = '📋 Lembar Pesanan masih kosong. Isi dulu di Fase 3 Bagian A.'; return; }
+      var P = c.pipa || {}, K = c.kain || {};
+      el.innerHTML = '📋 <strong>Lembar Pesananmu (1 atap):</strong> ' + Number(c.titik) + ' sambungan sudut. Kayu: ' + Number(P['3']) + ' batang 3 m, ' + Number(P['2,9']) + ' batang 2,9 m. '
+        + 'Penutup: ' + Number(K.segitiga) + ' lembar segitiga dan ' + Number(K.alas) + ' lembar persegi alas (3 × 3 m).';
+    }
+    function tampilkanRekapKarton() {
+      var el = document.getElementById('rekap-karton'); if (!el) return;
+      var c = ambilData('catatanKarton');
+      if (!c) { el.textContent = '📋 Catatan bahan masih kosong. Isi dulu di Fase 3 Bagian B.'; return; }
+      el.innerHTML = '📋 <strong>Catatan Bahan:</strong> lembaran <strong>' + fmtId(c.p) + ' × ' + fmtId(c.l) + ' m</strong> (' + fmtId(c.luas) + ' m²).'
+        + (Number(c.luas) > 32.01 ? ' Ada pola yang lebih hemat. Coba lagi di Bagian B!' : '');
+    }
+    function cekKartonCatatan(inputId, feedbackId, ambil) {
+      var c = ambilData('catatanKarton'), fb = document.getElementById(feedbackId);
+      fb.hidden = false;
+      if (!c) { fb.className = 'feedback feedback-retry'; fb.textContent = 'Catatan bahan masih kosong. Isi dulu di Fase 3 Bagian B.'; return; }
+      var benar = ambil(c), v = document.getElementById(inputId).value.trim().replace(',', '.'), val = Number(v);
+      if (v !== '' && Math.abs(val - benar) <= 0.1) { fb.className = 'feedback feedback-success'; fb.innerHTML = '✅ Tepat! Sekitar ' + fmtId(benar) + ' m².'; }
+      else { fb.className = 'feedback feedback-retry'; fb.innerHTML = '❌ Belum tepat. Pakai ukuran lembaran di catatanmu.'; }
+    }
+    function cekLembarKarton() { cekKartonCatatan('input-lembar', 'feedback-lembar', function (c) { return Number(c.luas); }); }
+    function cekLimbahKarton() { cekKartonCatatan('input-limbah', 'feedback-limbah', function (c) { return Number(c.luas) - 24; }); }
+    function tampilkanRekapIsi() {
+      var el = document.getElementById('rekap-isi'); if (!el) return;
+      var p = ambilData('proporsional');
+      var l = p && p['prop-simpul-luas'], v = p && p['prop-simpul-volume'];
+      el.textContent = (l && v)
+        ? '📋 Catatan Isimu: semua ukuran 2× → luas ' + l + '×, volume ' + v + '×. Pakai polamu untuk soal di bawah, lalu cocokkan dengan rumus!'
+        : '📋 Catatan Isi masih kosong. Isi dulu di Fase 3 Bagian C.';
+    }
+    document.addEventListener('DOMContentLoaded', function () { tampilkanRekapCatatan(); tampilkanRekapKarton(); tampilkanRekapIsi(); });
+
+    window.cekRumusLuas = cekRumusLuas;
+    window.cekRumusVol = cekRumusVol;
+    window.cekHitungLuas = cekHitungLuas;
+    window.cekHitungVol = cekHitungVol;
+    window.cekPersen = cekPersen;
+    window.cekLembarKarton = cekLembarKarton;
+    window.cekLimbahKarton = cekLimbahKarton;
+    window.cekJawabanHasil = cekJawabanHasil;
+    window.revealHint = revealHint;
+    window.simpanLaporan = simpanLaporan;
+  </script>
+  
+  <script type="module" src="shared.js"></script>
+</body>
+</html>

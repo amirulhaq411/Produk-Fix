@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantuan — GeoCeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shell.css">
+  <style>
+    .intro-h { margin: 0 0 1.25rem; }
+    .intro-h h1 { margin: 0 0 .3rem; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--primary); }
+    .intro-h p { margin: 0; color: var(--muted); }
+    details.tanya { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: .6rem; }
+    details.tanya summary { cursor: pointer; list-style: none; min-height: 48px; padding: .7rem 1rem; font-weight: 800; display: flex; align-items: center; gap: .6rem; }
+    details.tanya summary::-webkit-details-marker { display: none; }
+    details.tanya summary::before { content: "▸"; color: var(--secondary-dark); transition: transform .2s; }
+    details.tanya[open] summary::before { transform: rotate(90deg); }
+    details.tanya .jawab { padding: 0 1rem 1rem 2.2rem; color: var(--muted); font-size: .95rem; }
+    details.tanya .jawab p { margin: 0 0 .5rem; }
+  </style>
+  <script src="shell.js"></script>
+  <script src="tema.js"></script>
+</head>
+<body data-shell-aktif="bantuan" data-crumb='[["Beranda","index.html"],["Bantuan"]]'>
+  <main class="shell-main" id="konten">
+    <div class="intro-h">
+      <h1>Pusat Bantuan</h1>
+      <p>Jawaban cepat untuk hal yang paling sering ditanyakan saat belajar di GeoCeria.</p>
+    </div>
+
+    <section class="blok" style="margin-top:0" aria-labelledby="j-cara">
+      <h2 class="judul-blok" id="j-cara">📖 Cara Belajar</h2>
+      <div class="grid-panduan">
+        <div class="panduan"><span class="ikon" aria-hidden="true">🧭</span><h3>Ikuti urutannya</h3><p>Tiap modul punya 4 langkah: Orientasi, Penyelidikan, Hasil, lalu Kuis.</p></div>
+        <div class="panduan"><span class="ikon" aria-hidden="true">🖐️</span><h3>Putar model 3D</h3><p>Geser dengan jari atau mouse untuk memutar, cubit atau scroll untuk memperbesar.</p></div>
+        <div class="panduan"><span class="ikon" aria-hidden="true">📍</span><h3>Check-Point</h3><p>Diskusikan jawabanmu dengan kelompok sebelum membuka bagian berikutnya.</p></div>
+        <div class="panduan"><span class="ikon" aria-hidden="true">💾</span><h3>Progres tersimpan</h3><p>Pekerjaanmu tersimpan di perangkat ini. Pakai perangkat yang sama.</p></div>
+      </div>
+    </section>
+
+    <section class="blok" aria-labelledby="j-faq">
+      <h2 class="judul-blok" id="j-faq">❓ Pertanyaan yang Sering Muncul</h2>
+
+      <details class="tanya"><summary>Model 3D (GeoGebra) tidak muncul atau kosong</summary>
+        <div class="jawab"><p>Pastikan internet aktif, karena GeoGebra dimuat dari internet. Tunggu beberapa detik, lalu muat ulang halaman.</p><p>Kalau masih kosong, coba browser lain (Chrome disarankan) dan matikan mode hemat data.</p></div></details>
+
+      <details class="tanya"><summary>Progresku hilang atau kembali ke awal</summary>
+        <div class="jawab"><p>Progres tersimpan di browser perangkatmu. Progres akan tampak hilang bila kamu berganti perangkat atau browser, membuka jendela penyamaran (Incognito), atau membersihkan data browser.</p><p>Gunakan perangkat dan browser yang sama sampai semua modul selesai.</p></div></details>
+
+      <details class="tanya"><summary>Langkah berikutnya terkunci (🔒)</summary>
+        <div class="jawab"><p>Tanda 🔒 berarti langkah itu baru terbuka setelah langkah sebelumnya selesai. Kerjakan berurutan, lalu langkah berikutnya otomatis terbuka.</p></div></details>
+
+      <details class="tanya"><summary>Tombol jawaban atau Check-Point tidak merespons</summary>
+        <div class="jawab"><p>Isi dulu jawabannya, lalu tekan tombol periksa. Di HP, geser halaman sedikit supaya tombol tidak tertutup menu bawah. Kalau tetap tidak bisa, muat ulang halaman; jawaban yang sudah kamu isi biasanya tetap tersimpan.</p></div></details>
+
+      <details class="tanya"><summary>Bagaimana mengganti ke mode gelap?</summary>
+        <div class="jawab"><p>Ketuk tombol bulan 🌙 atau matahari ☀️ di pojok kanan atas. Pilihanmu diingat untuk kunjungan berikutnya.</p></div></details>
+
+      <details class="tanya"><summary>Bagaimana mengulang dari awal?</summary>
+        <div class="jawab"><p>Buka halaman <a href="progres.html"><strong>Progres</strong></a>, lalu pilih <em>Hapus Progres</em> di bagian bawah. Kode kelompokmu tidak ikut terhapus.</p></div></details>
+
+      <details class="tanya"><summary>Layar HP terasa sempit untuk papan jaring-jaring</summary>
+        <div class="jawab"><p>Putar HP ke posisi mendatar (landscape) agar area kerja lebih lebar. Kalau memungkinkan, gunakan tablet atau laptop untuk bagian yang banyak menggeser objek.</p></div></details>
+    </section>
+
+    <section class="panel blok" aria-labelledby="j-lapor">
+      <h2 class="judul-blok" id="j-lapor">🛟 Masih ada kendala?</h2>
+      <p style="margin:0;color:var(--muted);">Catat halaman yang bermasalah, apa yang kamu tekan, dan jenis perangkatmu (HP atau laptop, serta browsernya), lalu sampaikan kepada guru atau peneliti pendamping.</p>
+    </section>
+
+    <p class="foot-shell">&copy; 2026 GeoCeria - Media Pembelajaran Interaktif Kelas 8.</p>
+  </main>
+</body>
+</html>

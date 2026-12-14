@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Konsolidasi — Prisma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js"></script>
+<script src="tema.js"></script>
+</head>
+<body data-module="prisma-kuis">
+
+<header class="topbar">
+  <span class="brand">Jelajah Bangun Ruang</span>
+  <nav><a href="prisma.html">← Kembali ke Prisma</a></nav>
+</header>
+
+<<div class="wrap">
+  <div style="text-align: center; margin: 2rem 0 2.5rem; padding: 0 1rem;">
+    <div style="font-size: 2.2rem; margin-bottom: 0.2rem;" aria-hidden="true">⛺</div>
+    <span class="fase-badge" style="margin-bottom: 0.5rem; display: inline-block;">Kuis Formatif · Prisma</span>
+    <h1 style="font-size: 1.8rem; color: var(--ink); margin: 0.4rem 0 0.5rem; font-family: var(--font-display);">Waktunya Uji Pemahaman!</h1>
+    <p style="color: var(--muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto; line-height: 1.5;">Yuk, coba asah lagi logika dan bayangan ruangmu lewat tantangan santai ini. Hasilnya buat catatan belajarmu sendiri, kok!</p>
+  </div>
+
+  <div>
+    <main style="max-width: 800px; margin: 0 auto;">
+      <section class="phase" data-step="1">
+        <div class="fase-badge">Fase 5 · Kuis Formatif</div>
+
+        <h2>Soal 1 — Jaring-jaring Tenda</h2>
+        <p>Tenda Pak Joko dibuat dari lima potongan kain. Warna menunjukkan bentuknya: <strong style="color:var(--kw-teal,#13756C)">hijau-biru = lantai 1,8 × 2 m</strong>, <strong style="color:var(--kw-oranye,#B35900)">oranye = sisi miring 1,5 × 2 m</strong>, dan <strong style="color:var(--kw-biru,#3B4CC0)">biru = segitiga</strong>. Perhatikan empat susunan potongan berikut. <strong>Manakah yang TIDAK BISA dilipat menjadi tenda?</strong></p>
+        <div id="svg-q1"></div>
+
+        <div class="answer-row" style="flex-wrap:wrap; gap:.5rem;">
+          <button class="btn-ghost" onclick="jawabKuis('q1', false, 'feedback-q1', 'Coba lipat lagi di kepalamu: susunan A bisa dilipat menjadi tenda dengan rapi.')">A</button>
+          <button class="btn-ghost" onclick="jawabKuis('q1', false, 'feedback-q1', 'Coba lipat lagi di kepalamu: susunan B bisa dilipat menjadi tenda dengan rapi.')">B</button>
+          <button class="btn-ghost" onclick="jawabKuis('q1', true, 'feedback-q1', 'Tepat! Pada susunan C, kedua segitiga menempel di ujung yang sama. Saat dilipat, kedua segitiga menumpuk di depan dan bagian belakang tenda tidak tertutup.')">C</button>
+          <button class="btn-ghost" onclick="jawabKuis('q1', false, 'feedback-q1', 'Coba lipat lagi di kepalamu: susunan D bisa dilipat menjadi tenda dengan rapi.')">D</button>
+        </div>
+        <p class="feedback" id="feedback-q1" hidden></p>
+
+        <div class="step-actions">
+          <span></span>
+          <button class="btn-primary" onclick="nextStep(1)">Lanjut →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="2" hidden>
+        <h2>Soal 2 — Rotasi Mental</h2>
+        <p>Perhatikan tenda di bawah. Salah satu sisi miringnya (berwarna merah) sedang menghadap ke <strong>kanan</strong>.</p>
+        <div id="svg-q2"></div>
+
+        <p><strong>Bayangkan</strong> (jangan digambar dulu): kalau tenda ini diputar 90° searah jarum jam (dilihat dari atas, seperti memutar piring), sisi miring merah itu akan menghadap ke arah mana?</p>
+
+        <div class="answer-row" style="flex-wrap:wrap; gap:.5rem;">
+          <button class="btn-ghost" onclick="jawabKuis('q2', true, 'feedback-q2', 'Tepat! Diputar 90° searah jarum jam (dilihat dari atas), sisi yang tadinya menghadap kanan berpindah menghadap depan, seperti jarum jam dari angka 3 ke angka 6.')">Depan</button>
+          <button class="btn-ghost" onclick="jawabKuis('q2', false, 'feedback-q2', 'Itu arah kalau diputar BERLAWANAN jarum jam. Coba bayangkan jam dilihat dari atas: posisi jam 3 (kanan) bergerak ke jam 6 (depan), bukan ke arah ini.')">Belakang</button>
+          <button class="btn-ghost" onclick="jawabKuis('q2', false, 'feedback-q2', 'Coba bayangkan jam dilihat dari atas: posisi jam 3 (kanan) bergerak ke jam 6 (depan), bukan ke arah ini.')">Kiri</button>
+          <button class="btn-ghost" onclick="jawabKuis('q2', false, 'feedback-q2', 'Rotasi searah jarum jam dilihat dari atas tidak membalik tenda, jadi lantai tetap di bawah. Yang berputar hanya arah depan-kanan-belakang-kiri.')">Atas</button>
+        </div>
+        <p class="feedback" id="feedback-q2" hidden></p>
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="prevStep(2)">← Kembali</button>
+          <button class="btn-primary" onclick="nextStep(2)">Lanjut →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="3" hidden>
+        <h2>Soal 3 — Unsur Prisma Segitiga</h2>
+        <p>Rangka tenda Pak Joko berbentuk <strong>prisma segitiga</strong>: dua segitiga sebagai penutup depan dan belakang, serta tiga persegi panjang (lantai dan dua sisi miring). Manakah yang menyebutkan banyak <strong>sisi, rusuk, dan titik sudutnya</strong> dengan benar?</p>
+
+        <div class="answer-row" style="flex-direction:column; align-items:stretch; gap:.5rem;">
+          <button class="btn-ghost" onclick="jawabKuis('q3', false, 'feedback-q3', 'Itu banyak unsur balok (6 sisi, 12 rusuk, 8 titik sudut). Tenda hanya punya 2 segitiga dan 3 persegi panjang.')">6 sisi, 12 rusuk, 8 titik sudut</button>
+          <button class="btn-ghost" onclick="jawabKuis('q3', true, 'feedback-q3', 'Tepat! Sisinya 2 segitiga + 3 persegi panjang = 5. Rusuknya 3 + 3 di segitiga dan 3 rusuk memanjang = 9. Titik sudutnya 3 di depan + 3 di belakang = 6.')">5 sisi, 9 rusuk, 6 titik sudut</button>
+          <button class="btn-ghost" onclick="jawabKuis('q3', false, 'feedback-q3', 'Itu banyak unsur limas segiempat (5 sisi, 8 rusuk, 5 titik sudut). Tenda punya dua segitiga yang sama, jadi titik sudutnya lebih banyak.')">5 sisi, 8 rusuk, 5 titik sudut</button>
+          <button class="btn-ghost" onclick="jawabKuis('q3', false, 'feedback-q3', 'Itu banyak unsur limas segitiga (4 sisi, 6 rusuk, 4 titik sudut). Tenda lebih banyak karena punya dua segitiga dan tiga persegi panjang.')">4 sisi, 6 rusuk, 4 titik sudut</button>
+        </div>
+        <p class="feedback" id="feedback-q3" hidden></p>
+
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="prevStep(3)">← Kembali</button>
+          <button class="btn-primary" onclick="nextStep(3)">Lanjut →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="4" hidden>
+        <h2>Soal 4 — Penampang Prisma</h2>
+        <p>Perhatikan tenda di bawah. Bagian yang diarsir adalah <strong>bidang potong</strong> yang tegak lurus lantai dan melewati bubungan (garis puncak) tenda.</p>
+        <div id="svg-q4"></div>
+
+        <p>Kalau tenda ini benar-benar dipotong tepat mengikuti bidang berwarna itu, <strong>bentuk penampang (bekas potongan)</strong>-nya adalah...?</p>
+
+        <div class="answer-row" style="flex-wrap:wrap; gap:.5rem;">
+          <button class="btn-ghost" onclick="jawabKuis('q4', false, 'feedback-q4', 'Coba amati lagi bentuk bidang yang diarsir. Segitiga adalah bentuk alas tenda, sedangkan bidang ini memanjang mengikuti panjang tenda.')">Segitiga</button>
+          <button class="btn-ghost" onclick="jawabKuis('q4', false, 'feedback-q4', 'Coba amati lagi: sisi-sisi bidang itu 2 m (panjang tenda) dan 1,2 m (tinggi tenda), jadi bukan persegi.')">Persegi</button>
+          <button class="btn-ghost" onclick="jawabKuis('q4', true, 'feedback-q4', 'Tepat! Bidang tegak lurus lantai yang melewati bubungan membentuk persegi panjang: sisinya setinggi tenda (1,2 m) dan sepanjang tenda (2 m).')">Persegi panjang</button>
+          <button class="btn-ghost" onclick="jawabKuis('q4', false, 'feedback-q4', 'Coba amati lagi: kedua sisi tegaknya sama tinggi dan sejajar dengan sisi atas dan bawah, jadi bukan trapesium.')">Trapesium</button>
+        </div>
+        <p class="feedback" id="feedback-q4" hidden></p>
+
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="prevStep(4)">← Kembali</button>
+          <button class="btn-primary" onclick="nextStep(4)">Lanjut →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="5" hidden>
+        <h2>Soal 5 — Merakit Jaring-jaring</h2>
+        <p>Perhatikan jaring-jaring tenda berikut, tiap potongan diberi nomor 1 sampai 5.</p>
+        <div id="svg-q5"></div>
+
+        <p>Kalau jaring-jaring ini dilipat menjadi tenda, sisi bernomor <strong>1</strong> akan menjadi sisi yang <strong>berhadapan</strong> (sejajar dan sama bentuk) dengan sisi bernomor berapa?</p>
+
+        <div class="answer-row" style="flex-wrap:wrap; gap:.5rem;">
+          <button class="btn-ghost" onclick="jawabKuis('q5', false, 'feedback-q5', 'Coba perhatikan bentuknya: sisi yang berhadapan pada prisma pasti sama bentuk dan ukuran, sedangkan sisi 2 berbentuk persegi panjang, berbeda dari sisi 1.')">2</button>
+          <button class="btn-ghost" onclick="jawabKuis('q5', false, 'feedback-q5', 'Coba perhatikan bentuknya: sisi 3 adalah lantai (persegi panjang), berbeda dari sisi 1 yang segitiga.')">3</button>
+          <button class="btn-ghost" onclick="jawabKuis('q5', false, 'feedback-q5', 'Coba perhatikan bentuknya: sisi 4 berbentuk persegi panjang, berbeda dari sisi 1 yang segitiga.')">4</button>
+          <button class="btn-ghost" onclick="jawabKuis('q5', true, 'feedback-q5', 'Tepat! Sisi 1 dan sisi 5 adalah dua segitiga yang sama persis. Keduanya menjadi penutup depan dan belakang tenda.')">5</button>
+        </div>
+        <p class="feedback" id="feedback-q5" hidden></p>
+
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="prevStep(5)">← Kembali</button>
+          <button class="btn-primary" onclick="nextStep(5)">Lanjut →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="6" hidden>
+        <h2>Soal 6 — Orientasi Spasial (Sudut Pandang)</h2>
+        <p>Denah lapangan perkemahan dilihat dari atas (Utara di atas). Ada tiga tenda: <strong style="color:var(--kw-merah,#C41E1E)">Merah</strong> di Utara, <strong style="color:var(--kw-biru2,#1F55D0)">Biru</strong> di Timur, dan <strong style="color:var(--kw-hijau,#12803A)">Hijau</strong> di Selatan. Pak Joko berdiri di tengah, menghadap tenda Biru.</p>
+        <svg viewBox="0 0 220 190" role="img" aria-label="Denah dilihat dari atas. Tenda merah di utara, biru di timur, hijau di selatan. Pak Joko di tengah menghadap timur." style="width:100%; max-width:260px; display:block; margin:1rem auto;">
+          <text x="110" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">U ↑</text>
+          <rect x="20" y="18" width="180" height="160" fill="var(--warn-bg)" stroke="var(--primary)" stroke-width="1.5"/>
+          <rect x="92" y="24" width="36" height="24" fill="#dc2626" fill-opacity=".8"/>
+          <text x="110" y="40" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Merah</text>
+          <rect x="158" y="86" width="36" height="24" fill="#2563eb" fill-opacity=".8"/>
+          <text x="176" y="102" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Biru</text>
+          <rect x="92" y="148" width="36" height="24" fill="#16a34a" fill-opacity=".8"/>
+          <text x="110" y="164" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Hijau</text>
+          <circle cx="110" cy="98" r="9" fill="var(--accent-dark)"/>
+          <line x1="119" y1="98" x2="146" y2="98" stroke="var(--accent-dark)" stroke-width="3"/>
+          <polygon points="146,92 156,98 146,104" fill="var(--accent-dark)"/>
+          <text x="110" y="124" text-anchor="middle" font-size="9" fill="var(--muted)">Pak Joko</text>
+        </svg>
+        <p>Pak Joko lalu berbalik <strong>90° ke kiri</strong>. Sekarang tenda <strong>Hijau</strong> berada di sebelah ... Pak Joko?</p>
+        <div class="answer-row" style="flex-wrap:wrap; gap:.5rem;">
+          <button class="btn-ghost" onclick="jawabKuis('q6', false, 'feedback-q6', 'Coba bayangkan dirimu menjadi Pak Joko: setelah berbalik ke kiri, ia menghadap Utara (Merah). Hijau ada di Selatan, jadi bukan di depannya.')">Depan</button>
+          <button class="btn-ghost" onclick="jawabKuis('q6', true, 'feedback-q6', 'Tepat! Berbalik 90° ke kiri dari Timur, Pak Joko menghadap Utara. Selatan (Hijau) kini persis di belakangnya.')">Belakang</button>
+          <button class="btn-ghost" onclick="jawabKuis('q6', false, 'feedback-q6', 'Coba pikirkan arah hadapnya dulu: setelah berbalik ke kiri ia menghadap Utara. Kiri-kanannya adalah Barat-Timur, sedangkan Hijau di Selatan.')">Kiri</button>
+          <button class="btn-ghost" onclick="jawabKuis('q6', false, 'feedback-q6', 'Coba pikirkan arah hadapnya dulu: setelah berbalik ke kiri ia menghadap Utara. Kanannya adalah Timur (Biru), bukan Selatan.')">Kanan</button>
+        </div>
+        <p class="feedback" id="feedback-q6" hidden></p>
+
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="prevStep(6)">← Kembali</button>
+          <button class="btn-primary" onclick="nextStep(6)">Lanjut →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="7" hidden>
+        <h2>Soal 7 — Perbandingan Proporsional</h2>
+        <p>Sebuah tenda mainan diperbesar sehingga <strong>alas, tinggi, dan panjangnya masing-masing menjadi tiga kali lipat</strong>. Luas permukaannya menjadi berapa kali lipat dari semula? Volumenya menjadi berapa kali lipat?</p>
+
+        <div class="answer-row">
+          <label for="input-q7-luas">Luas permukaan menjadi berapa kali lipat:</label>
+          <input type="text" id="input-q7-luas" size="4">
+          <button class="btn-primary" onclick="checkAnswer('input-q7-luas', ['9'], 'feedback-q7-luas', 'q7luas', null, 'Belum tepat. Coba bandingkan tenda 1,8 × 1,2 × 2 m (luas permukaan 11,76 m²) dengan tenda yang semua ukurannya tiga kali lipat (5,4 × 3,6 × 6 m, luas permukaan 105,84 m²).'); catatSkorNumerik('input-q7-luas', ['9'], 'q7-luas')">Cek Jawaban</button>
+        </div>
+        <p class="feedback" id="feedback-q7-luas" hidden></p>
+        <button class="btn-hint" onclick="revealHint('q7luas', 1)">Butuh petunjuk?</button>
+        <div class="hint-level" id="q7luas-level-1" hidden>Petunjuk 1: coba pakai contoh angka, misal tenda 1,8 × 1,2 × 2 m diperbesar jadi 5,4 × 3,6 × 6 m.</div>
+        <div class="hint-level" id="q7luas-level-2" hidden>Petunjuk 2: luas tenda kecil = 11,76 m². Luas tenda besar = 105,84 m². 105,84 ÷ 11,76 = 9. Jadi luas menjadi 9 kali lipat.</div>
+
+        <div class="answer-row" style="margin-top:1rem;">
+          <label for="input-q7-volume">Volume menjadi berapa kali lipat:</label>
+          <input type="text" id="input-q7-volume" size="4">
+          <button class="btn-primary" onclick="checkAnswer('input-q7-volume', ['27'], 'feedback-q7-volume', 'q7volume', null, 'Belum tepat. Coba pakai angka contoh yang sama seperti soal luas tadi, lalu bandingkan volumenya.'); catatSkorNumerik('input-q7-volume', ['27'], 'q7-volume')">Cek Jawaban</button>
+        </div>
+        <p class="feedback" id="feedback-q7-volume" hidden></p>
+        <button class="btn-hint" onclick="revealHint('q7volume', 1)">Butuh petunjuk?</button>
+        <div class="hint-level" id="q7volume-level-1" hidden>Petunjuk 1: volume tenda kecil = ½ × 1,8 × 1,2 × 2 = 2,16 m³.</div>
+        <div class="hint-level" id="q7volume-level-2" hidden>Petunjuk 2: volume tenda besar = ½ × 5,4 × 3,6 × 6 = 58,32 m³. 58,32 ÷ 2,16 = 27. Jadi volume menjadi 27 kali lipat.</div>
+
+        <div class="step-actions">
+          <button class="btn-ghost" onclick="prevStep(7)">← Kembali</button>
+          <button class="btn-primary" onclick="hitungSkor(); goToStep(8);">Lihat Skor Akhir →</button>
+        </div>
+      </section>
+
+      <section class="phase" data-step="8" hidden>
+        <div class="fase-badge">Fase 5 · Analisis & Evaluasi</div>
+        <h2>Skor & Refleksi Akhir</h2>
+
+        <div style="background:var(--success-bg); border-left:4px solid var(--secondary); padding:1rem; margin-bottom:1.5rem; border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+          <p id="skor-kuis" style="font-size:1.2rem; font-weight:700; color:var(--secondary-dark); margin:0;"></p>
+          <p style="margin:.4rem 0 0; font-size:.95rem; color:var(--muted);">Ingat, ini kuis formatif — hasilnya untuk membantu kamu melihat bagian mana yang masih perlu dilatih lagi, bukan nilai resmi.</p>
+        </div>
+
+        <hr style="border:none;border-top:2px solid var(--border);margin:2rem 0;">
+
+        <h3>Jurnal Refleksi (Fase 5)</h3>
+        <p id="effort-note" class="effort-note"></p>
+        <p>Setelah melewati seluruh proses: mulai dari membongkar jaring-jaring, menyusun potongan kain, hingga menghitung luas dan volume tenda. Bagian mana yang paling menarik buatmu? Apa kesulitan terbesarmu dan bagaimana kamu memecahkannya?</p>
+        <textarea id="journal-text" placeholder="Ceritakan pengalaman belajarmu di sini..." style="min-height:80px;"></textarea>
+
+        <div class="step-actions" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <button class="btn-ghost" onclick="prevStep(8)">← Fase Sebelumnya</button>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <button class="btn-primary" onclick="saveJournal('journal-text')">Simpan Refleksi</button>
+            <a class="btn-primary" href="pilih-bangun.html" style="text-decoration:none; display:inline-block; background-color: var(--secondary);">Selesai — Kembali ke Menu →</a>
+          </div>
+        </div>
+        <p class="journal-status" id="journal-status" hidden></p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+  var currentStorage = localStorage.getItem('pbl_prisma-kuis');
+if (currentStorage) {
+  try {
+    var parsed = JSON.parse(currentStorage);
+    parsed.step = 1;
+    parsed.quizAnswers = {};   // skor dimulai dari nol setiap kuis dibuka
+    parsed.attempts = 0;       // hitungan percobaan dimulai dari nol
+    parsed.wrongAttempts = {}; // hitungan salah untuk petunjuk ikut di-reset
+    localStorage.setItem('pbl_prisma-kuis', JSON.stringify(parsed));
+  } catch(e) {}
+}
+</script>
+
+<script>
+  /* ===== Gambar kuis prisma (tenda: alas segitiga 1,8 × 1,2 m, sisi miring 1,5 m, panjang 2 m) ===== */
+  // Koordinat potongan (meter) dihitung dari bentangan tenda yang sebenarnya, jadi susunan A, B, D bisa dilipat dan C tidak.
+  var JARING_KUIS = {"A":[{"f":"Lantai","t":"lantai","p":[[-0.9,1],[0.9,1],[0.9,-1],[-0.9,-1]]},{"f":"MiringKanan","t":"miring","p":[[0.9,1],[2.4,1],[2.4,-1],[0.9,-1]]},{"f":"MiringKiri","t":"miring","p":[[-2.4,1],[-0.9,1],[-0.9,-1],[-2.4,-1]]},{"f":"SegDepan","t":"segitiga","p":[[-0.9,1],[0.9,1],[0,2.2]]},{"f":"SegBelakang","t":"segitiga","p":[[-0.9,-1],[0.9,-1],[0,-2.2]]}],"B":[{"f":"Lantai","t":"lantai","p":[[-0.9,1],[0.9,1],[0.9,-1],[-0.9,-1]]},{"f":"MiringKanan","t":"miring","p":[[0.9,1],[2.4,1],[2.4,-1],[0.9,-1]]},{"f":"MiringKiri","t":"miring","p":[[-2.4,1],[-0.9,1],[-0.9,-1],[-2.4,-1]]},{"f":"SegDepan","t":"segitiga","p":[[1.98,2.44],[0.9,1],[2.4,1]]},{"f":"SegBelakang","t":"segitiga","p":[[-0.9,-1],[-1.98,-2.44],[-2.4,-1]]}],"C":[{"f":"Lantai","t":"lantai","p":[[-0.9,1],[0.9,1],[0.9,-1],[-0.9,-1]]},{"f":"MiringKanan","t":"miring","p":[[0.9,1],[2.4,1],[2.4,-1],[0.9,-1]]},{"f":"MiringKiri","t":"miring","p":[[2.4,1],[3.9,1],[3.9,-1],[2.4,-1]]},{"f":"SegDepan","t":"segitiga","p":[[-0.9,1],[0.9,1],[0,2.2]]},{"f":"SegBelakang","t":"segitiga","p":[[-0.9,-1],[0.9,-1],[0,-2.2]]}],"D":[{"f":"Lantai","t":"lantai","p":[[-0.9,1],[0.9,1],[0.9,-1],[-0.9,-1]]},{"f":"MiringKanan","t":"miring","p":[[0.9,1],[2.4,1],[2.4,-1],[0.9,-1]]},{"f":"MiringKiri","t":"miring","p":[[-2.4,1],[-0.9,1],[-0.9,-1],[-2.4,-1]]},{"f":"SegDepan","t":"segitiga","p":[[-0.9,1],[0.9,1],[0,2.2]]},{"f":"SegDepan","t":"segitiga","p":[[-0.9,1],[-1.98,2.44],[-2.4,1]]}]};
+  var WARNA_KUIS = { lantai: '#2EC4B6', miring: '#FF9F1C', segitiga: '#5C7CFA' };
+
+  function svgJaring(potongan, skala, label, nomor) {
+    var xs = [], ys = [];
+    potongan.forEach(function (q) { q.p.forEach(function (t) { xs.push(t[0]); ys.push(t[1]); }); });
+    var minX = Math.min.apply(null, xs), minY = Math.min.apply(null, ys);
+    var w = (Math.max.apply(null, xs) - minX) * skala, h = (Math.max.apply(null, ys) - minY) * skala;
+    var s = '<svg viewBox="0 0 ' + (w + 6) + ' ' + (h + (label ? 32 : 6)) + '" role="img" aria-label="' + (label ? 'Susunan ' + label : 'Jaring-jaring tenda bernomor') + '" style="width:' + (w + 6) + 'px; max-width:100%; display:block;">';
+    potongan.forEach(function (q, i) {
+      var pts = q.p.map(function (t) { return (3 + (t[0] - minX) * skala).toFixed(1) + ',' + (3 + (t[1] - minY) * skala).toFixed(1); }).join(' ');
+      s += '<polygon points="' + pts + '" fill="' + WARNA_KUIS[q.t] + '" stroke="#0b3d38" stroke-width="1.5" stroke-linejoin="round"/>';
+      if (nomor) {
+        var cx = 0, cy = 0; q.p.forEach(function (t) { cx += t[0]; cy += t[1]; }); cx /= q.p.length; cy /= q.p.length;
+        s += '<text x="' + (3 + (cx - minX) * skala).toFixed(1) + '" y="' + (3 + (cy - minY) * skala + 5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#011627" font-family="sans-serif">' + nomor[i] + '</text>';
+      }
+    });
+    if (label) s += '<text x="' + (w / 2 + 3) + '" y="' + (h + 26) + '" text-anchor="middle" font-family="var(--font-mono)" font-weight="600" font-size="16" fill="var(--primary)">' + label + '</text>';
+    return s + '</svg>';
+  }
+
+  // Tenda dilihat dari depan-kanan-atas. opsi.merah: sisi miring kanan merah. opsi.potong: bidang potong tegak melalui bubungan.
+  function svgTenda(opsi) {
+    var W = 42, kk = 24, H = 48, ox = 68, oy = 119, SX = 1.45, SY = 1.6, SZ = 0.97;
+    function P(x, y, z) { var X = x * SX, Y = y * SY, Z = z * SZ; return (Math.round((ox + (X + Y) * W) * 10) / 10) + ',' + (Math.round((oy + (X - Y) * kk - Z * H) * 10) / 10); }
+    function poly(pts, fill, stroke) { return '<polygon points="' + pts.map(function (q) { return P(q[0], q[1], q[2]); }).join(' ') + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>'; }
+    function garis(p, q) { var u = P(p[0], p[1], p[2]).split(','), v = P(q[0], q[1], q[2]).split(','); return '<line x1="' + u[0] + '" y1="' + u[1] + '" x2="' + v[0] + '" y2="' + v[1] + '" stroke="var(--garis-balok,#197269)" stroke-width="2" stroke-dasharray="4,3"/>'; }
+    function teks(x, y, z, t, warna) { var q = P(x, y, z).split(','); return '<text x="' + q[0] + '" y="' + (Number(q[1]) + 3) + '" text-anchor="middle" font-size="9" font-weight="800" fill="' + warna + '" font-family="sans-serif">' + t + '</text>'; }
+    var kontur = 'var(--garis-balok,#197269)';
+    var s = '<svg viewBox="0 0 220 190" role="img" aria-label="' + (opsi.potong ? 'Tenda segitiga dengan bidang potong tegak lurus lantai yang melewati bubungan, diarsir oranye.' : 'Tenda segitiga dilihat dari depan-kanan-atas. Sisi miring kanan berwarna merah dan menghadap ke kanan.') + '" style="width:100%; max-width:280px; display:block; margin:1rem auto;">';
+    s += garis([0, 0, 0], [0, 1, 0]) + garis([0, 1, 0], [1, 1, 0]) + garis([0, 1, 0], [0.5, 1, 1]);
+    s += poly([[0, 0, 0], [1, 0, 0], [0.5, 0, 1]], 'rgba(46,196,182,0.28)', kontur);
+    s += poly([[1, 0, 0], [1, 1, 0], [0.5, 1, 1], [0.5, 0, 1]], opsi.merah ? '#dc2626' : 'rgba(46,196,182,0.38)', kontur);
+    if (opsi.potong) s += poly([[0.5, 0, 0], [0.5, 1, 0], [0.5, 1, 1], [0.5, 0, 1]], 'rgba(255,159,28,0.6)', '#FF9F1C');
+    if (opsi.merah) s += teks(0.3, 0, -0.35, 'DEPAN', 'var(--teks-sisi,#011627)') + teks(0.75, 0.5, 0.5, 'KANAN', '#ffffff');
+    return s + '</svg>';
+  }
+
+  function siapkanKuis() {
+    var q1 = document.getElementById('svg-q1');
+    if (q1) q1.innerHTML = '<div style="display:flex; flex-wrap:wrap; gap:1.2rem 1.6rem; justify-content:center; margin:1rem 0;">' +
+      [['A', 'A'], ['B', 'B'], ['C', 'D'], ['D', 'C']].map(function (k) { return '<div>' + svgJaring(JARING_KUIS[k[1]], 34, k[0], false) + '</div>'; }).join('') + '</div>';
+    var q2 = document.getElementById('svg-q2'); if (q2) q2.innerHTML = svgTenda({ merah: true });
+    var q4 = document.getElementById('svg-q4'); if (q4) q4.innerHTML = svgTenda({ potong: true });
+    var q5 = document.getElementById('svg-q5');
+    if (q5) {
+      var urut = { SegDepan: 1, MiringKanan: 2, Lantai: 3, MiringKiri: 4, SegBelakang: 5 };
+      var pot = JARING_KUIS.B.slice().sort(function (a, b) { return urut[a.f] - urut[b.f]; });
+      q5.innerHTML = '<div style="display:flex; justify-content:center; margin:1rem 0;">' + svgJaring(pot, 46, '', [1, 2, 3, 4, 5]) + '</div>';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', siapkanKuis);
+
+   function jawabKuis(qId, benar, feedbackId, pesan) {
+    if (!state.quizAnswers) state.quizAnswers = {};
+    if (state.quizAnswers[qId] === undefined) state.quizAnswers[qId] = benar;
+    saveState(state);
+    var feedback = document.getElementById(feedbackId);
+    if (feedback) {
+      feedback.hidden = false;
+      feedback.className = benar ? 'feedback feedback-success' : 'feedback feedback-retry';
+      feedback.textContent = pesan;
+    }
+  }
+
+  function catatSkorNumerik(inputId, correctValues, qId) {
+    var input = document.getElementById(inputId);
+    if (!input) return;
+    var userAnswer = input.value.trim().toLowerCase();
+    var isCorrect = correctValues.map(function (v) { return v.toLowerCase(); }).indexOf(userAnswer) !== -1;
+    if (!state.quizAnswers) state.quizAnswers = {};
+    if (state.quizAnswers[qId] === undefined) state.quizAnswers[qId] = isCorrect;
+    saveState(state);
+  }
+
+  function hitungSkor() {
+    var qa = state.quizAnswers || {};
+    var totalBenar = 0;
+    ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].forEach(function (k) {
+      if (qa[k] === true) totalBenar++;
+    });
+    if (qa['q7-luas'] === true && qa['q7-volume'] === true) totalBenar++;
+    var el = document.getElementById('skor-kuis');
+    if (el) el.textContent = 'Skor kamu: ' + totalBenar + ' dari 7 soal terjawab benar.';
+    state.completed = true;
+    saveState(state);
+  }
+  </script>
+<script type="module" src="shared.js"></script>
+</body>
+</html>

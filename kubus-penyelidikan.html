@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-tema-siap>
+<script src="shell.js"></script>
+<script src="tema.js"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shell.css">
 </head>
 <body data-module="kubus-penyelidikan">
 
@@ -62,6 +65,106 @@
 </div>
 <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
 
+<!-- Aktivitas 1b: Peta Posisi Titik -->
+<h3>Aktivitas 1b: Peta Posisi Titik Sudut</h3>
+<p>Pak Tono menempel stiker huruf <strong>A–H</strong> pada setiap pelindung sudut. Agar petugas gudang tidak salah letak, bantu ia menentukan posisi titik-titik itu satu terhadap yang lain.</p>
+<div style="text-align:center; max-width:340px; margin:0 auto;">
+  <svg viewBox="0 0 300 215" width="100%" role="img" aria-label="Kotak dengan titik sudut A sampai H">
+    <g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round">
+      <polygon points="60,190 180,190 180,70 60,70"/>
+      <polyline points="180,190 240,145 240,25 180,70"/>
+      <polyline points="60,70 120,25 240,25"/>
+    </g>
+    <g stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" opacity=".6">
+      <line x1="60" y1="190" x2="120" y2="145"/>
+      <line x1="120" y1="145" x2="240" y2="145"/>
+      <line x1="120" y1="145" x2="120" y2="25"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="60" cy="190" r="3"/><circle cx="180" cy="190" r="3"/>
+      <circle cx="240" cy="145" r="3"/><circle cx="120" cy="145" r="3"/>
+      <circle cx="60" cy="70" r="3"/><circle cx="180" cy="70" r="3"/>
+      <circle cx="240" cy="25" r="3"/><circle cx="120" cy="25" r="3"/>
+    </g>
+    <g fill="currentColor" font-size="14" font-weight="700">
+      <text x="46" y="204">A</text><text x="188" y="206">B</text>
+      <text x="248" y="152">C</text><text x="106" y="151">D</text>
+      <text x="46" y="68">E</text><text x="166" y="66">F</text>
+      <text x="248" y="21">G</text><text x="106" y="21">H</text>
+    </g>
+  </svg>
+</div>
+<p style="text-align:center; font-size:.85rem; color:var(--muted); margin:.25rem auto 0;">Kotak dilihat dari depan-kanan-atas. Garis putus-putus = rusuk di balik kotak.</p>
+
+<div id="mini-peta1" style="max-width:520px; margin:1rem auto;">
+  <p><strong>1.</strong> Titik yang berada <b>tepat di atas</b> titik C adalah ...</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+    <button class="opsi-mini btn-ghost" data-v="D" onclick="jawabMini('mini-peta1','D','G')">D</button>
+    <button class="opsi-mini btn-ghost" data-v="E" onclick="jawabMini('mini-peta1','E','G')">E</button>
+    <button class="opsi-mini btn-ghost" data-v="G" onclick="jawabMini('mini-peta1','G','G')">G</button>
+    <button class="opsi-mini btn-ghost" data-v="H" onclick="jawabMini('mini-peta1','H','G')">H</button>
+  </div>
+  <p class="feedback" id="fb-mini-peta1" role="status" aria-live="polite" hidden></p>
+  <p class="hint-level" id="hint-mini-peta1" hidden>Petunjuk: perhatikan rusuk yang menghubungkan C ke bagian atas kotak.</p>
+</div>
+
+<div id="mini-peta2" style="max-width:520px; margin:1rem auto;">
+  <p><strong>2.</strong> Titik yang berada <b>tepat di belakang</b> titik B, pada ketinggian yang sama, adalah ...</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+    <button class="opsi-mini btn-ghost" data-v="A" onclick="jawabMini('mini-peta2','A','C')">A</button>
+    <button class="opsi-mini btn-ghost" data-v="C" onclick="jawabMini('mini-peta2','C','C')">C</button>
+    <button class="opsi-mini btn-ghost" data-v="F" onclick="jawabMini('mini-peta2','F','C')">F</button>
+    <button class="opsi-mini btn-ghost" data-v="G" onclick="jawabMini('mini-peta2','G','C')">G</button>
+  </div>
+  <p class="feedback" id="fb-mini-peta2" role="status" aria-live="polite" hidden></p>
+  <p class="hint-level" id="hint-mini-peta2" hidden>Petunjuk: garis putus-putus menunjukkan arah ke belakang kotak.</p>
+</div>
+
+<div id="mini-peta3" style="max-width:520px; margin:1rem auto;">
+  <p><strong>3.</strong> Titik yang letaknya <b>paling jauh</b> dari titik B, yaitu berseberangan melalui bagian dalam kotak, adalah ...</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+    <button class="opsi-mini btn-ghost" data-v="D" onclick="jawabMini('mini-peta3','D','H','Tepat! Pasangan titik seperti ini berseberangan melalui bagian dalam kotak.')">D</button>
+    <button class="opsi-mini btn-ghost" data-v="F" onclick="jawabMini('mini-peta3','F','H','Tepat! Pasangan titik seperti ini berseberangan melalui bagian dalam kotak.')">F</button>
+    <button class="opsi-mini btn-ghost" data-v="G" onclick="jawabMini('mini-peta3','G','H','Tepat! Pasangan titik seperti ini berseberangan melalui bagian dalam kotak.')">G</button>
+    <button class="opsi-mini btn-ghost" data-v="H" onclick="jawabMini('mini-peta3','H','H','Tepat! Pasangan titik seperti ini berseberangan melalui bagian dalam kotak.')">H</button>
+  </div>
+  <p class="feedback" id="fb-mini-peta3" role="status" aria-live="polite" hidden></p>
+  <p class="hint-level" id="hint-mini-peta3" hidden>Petunjuk: titik itu tidak berada di sisi yang sama dengan B.</p>
+</div>
+
+<div style="max-width:520px; margin:1.5rem auto 0;">
+  <p style="font-size:.9rem; color:var(--muted);">Mau berlatih lagi? Arah kanan, kiri, depan, dan belakang mengikuti gambar (kotak dilihat dari depan). Soal baru dibuat acak setiap kali kamu menekan tombol.</p>
+  <button class="btn-ghost" onclick="soalPetaAcak()">Soal lain</button>
+  <div id="mini-peta-acak" style="margin-top:.75rem;"></div>
+</div>
+
+<div style="max-width:520px; margin:2.5rem auto 0;">
+  <p><strong>Jalan Rusuk</strong></p>
+  <p>Seekor semut tertarik aroma bakpia dan berjalan menyusuri rangka kotak. <b>Belok kiri atau kanan</b> dilihat dari atas, mengikuti arah jalan terakhir di bidang mendatar. <b>Naik atau turun</b> tidak mengubah arah hadap semut.</p>
+</div>
+
+<div id="mini-jalan1" style="max-width:520px; margin:1rem auto;"></div>
+<div style="max-width:520px; margin:1.5rem auto 0;">
+  <p style="font-size:.9rem; color:var(--muted);">Mau berlatih lagi? Jalur baru dibuat acak setiap kali kamu menekan tombol.</p>
+  <button class="btn-ghost" onclick="soalJalanAcak()">Soal lain</button>
+  <div id="mini-jalan-acak" style="margin-top:.75rem;"></div>
+</div>
+
+<div style="max-width:520px; margin:2.5rem auto 0;">
+  <p><strong>Sudut Pandang</strong></p>
+  <p>Pak Tono menata contoh kemasan di meja pamer. Tiga bangun ruang diletakkan di atas meja, dan denah di bawah dilihat dari atas.</p>
+</div>
+
+<div id="mini-sudut1" style="max-width:520px; margin:1rem auto;"></div>
+
+<div style="max-width:520px; margin:1.5rem auto 0;">
+  <p style="font-size:.9rem; color:var(--muted);">Mau berlatih lagi? Susunan dan posisi pengamat dibuat acak setiap kali kamu menekan tombol.</p>
+  <button class="btn-ghost" onclick="soalSudutAcak()">Soal lain</button>
+  <div id="mini-sudut-acak" style="margin-top:.75rem;"></div>
+</div>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+
 <!-- Aktivitas 2: Tantangan Rotasi Mental Visual -->
 <h3>Aktivitas 2: Tantangan Rotasi Mental </h3>
 <p>Saat dimuat ke truk, kotak bakpia diputar dan digulingkan petugas, padahal <strong>logo oranye</strong>-nya harus tetap terbaca. Bayangkan perputarannya di kepalamu, lalu tentukan ke mana logo akhirnya menghadap!</p>
@@ -85,6 +188,19 @@
     <button class="btn-ghost" onclick="animasiRot(0)">↺ Kembali</button>
   </div>
   <p id="info-rot" class="hint-level" role="status" aria-live="polite"></p>
+</div>
+
+<div style="max-width:520px; margin:2.5rem auto 0;">
+  <p><strong>Aktivitas 2b: Kubus Warna</strong></p>
+  <p>Pak Tono menyimpan kotak contoh bakpia yang keenam sisinya diberi warna berbeda. Petugas gudang perlu memastikan foto kotak yang diterima benar-benar kotak yang sama, hanya difoto dari posisi lain.</p>
+</div>
+
+<div id="mini-warna1" style="max-width:520px; margin:1rem auto;"></div>
+
+<div style="max-width:520px; margin:1.5rem auto 0;">
+  <p style="font-size:.9rem; color:var(--muted);">Mau berlatih lagi? Warna dan susunan dibuat acak setiap kali kamu menekan tombol.</p>
+  <button class="btn-ghost" onclick="soalWarnaAcak()">Soal lain</button>
+  <div id="mini-warna-acak" style="margin-top:.75rem;"></div>
 </div>
 
 <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
@@ -172,7 +288,7 @@
 </div>
 
 <!-- KOTAK AREA KUIS DINAMIS -->
-<div style="background-color:#f9f9f9; padding:1.5rem; border-radius:8px; border:1px solid var(--border); text-align:center; margin-top: 1rem;">
+<div style="background-color:var(--surface); padding:1.5rem; border-radius:8px; border:1px solid var(--border); text-align:center; margin-top: 1rem;">
   <p style="font-size:1.1rem; margin-bottom:1.5rem;">
     Jika sisi berwarna <strong id="warna-alas" style="color:red; font-size:1.2rem;">MERAH</strong> dijadikan ALAS (bawah), sisi warna apakah yang akan posisinya berhadapan dan menjadi TUTUP (atas)?
   </p>
@@ -233,24 +349,24 @@
         <line x1="160" y1="74" x2="220" y2="107" stroke="#2EC4B6" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
         <line x1="160" y1="74" x2="160" y2="2" stroke="#2EC4B6" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
 
-        <polygon points="160,2 220,35 160,68 100,35" fill="rgba(46, 196, 182, 0.12)" stroke="#197269" stroke-width="2"/>
-        <polygon points="100,35 160,68 160,140 100,107" fill="rgba(46, 196, 182, 0.20)" stroke="#197269" stroke-width="2"/>
-        <polygon points="160,68 220,35 220,107 160,140" fill="rgba(46, 196, 182, 0.28)" stroke="#197269" stroke-width="2"/>
+        <polygon points="160,2 220,35 160,68 100,35" fill="rgba(46, 196, 182, 0.12)" stroke="var(--garis-balok,#197269)" stroke-width="2"/>
+        <polygon points="100,35 160,68 160,140 100,107" fill="rgba(46, 196, 182, 0.20)" stroke="var(--garis-balok,#197269)" stroke-width="2"/>
+        <polygon points="160,68 220,35 220,107 160,140" fill="rgba(46, 196, 182, 0.28)" stroke="var(--garis-balok,#197269)" stroke-width="2"/>
 
-        <line x1="140" y1="13" x2="200" y2="46" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="120" y1="24" x2="180" y2="57" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="180" y1="13" x2="120" y2="46" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="200" y1="24" x2="140" y2="57" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="140" y1="13" x2="200" y2="46" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="120" y1="24" x2="180" y2="57" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="180" y1="13" x2="120" y2="46" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="200" y1="24" x2="140" y2="57" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
 
-        <line x1="120" y1="46" x2="120" y2="118" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="140" y1="57" x2="140" y2="129" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="100" y1="59" x2="160" y2="92" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="100" y1="83" x2="160" y2="116" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="120" y1="46" x2="120" y2="118" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="140" y1="57" x2="140" y2="129" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="100" y1="59" x2="160" y2="92" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="100" y1="83" x2="160" y2="116" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
 
-        <line x1="180" y1="57" x2="180" y2="129" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="200" y1="46" x2="200" y2="118" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="160" y1="92" x2="220" y2="59" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
-        <line x1="160" y1="116" x2="220" y2="83" stroke="#197269" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="180" y1="57" x2="180" y2="129" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="200" y1="46" x2="200" y2="118" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="160" y1="92" x2="220" y2="59" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
+        <line x1="160" y1="116" x2="220" y2="83" stroke="var(--garis-balok,#197269)" stroke-width="1.2" stroke-dasharray="3,3"/>
 
         <text x="160" y="155" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="sans-serif">Wadah Kubus (3 × 3 × 3)</text>
       </g>
@@ -270,8 +386,8 @@
 
   <!-- LANGKAH 1 (TETAP DI TEMPATNYA) -->
   <div style="margin: 1.5rem 0; padding: 1.5rem; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);">
-    <h3 style="margin-top: 0; color: var(--primary);">Langkah 1: Menyelidiki Lapisan Volume</h3>
-    <p>Sebuah kubus kosong berukuran 3 × 3 × 3 akan diisi dengan kubus-kubus satuan kecil. Mari visualisasikan jumlahnya lapis demi lapis!</p>
+    <h3 style="margin-top: 0; color: var(--primary);">Langkah 1b: Sekat Kotak dan Bentuk Irisannya</h3>
+    <p>Pak Tono ingin kotak bakpia edisi spesial berisi dua rasa yang tidak saling bercampur. Karena itu ia memasang selembar <strong>sekat karton</strong> di dalam kotak. Sekat harus menempel pas pada dinding dalam kotak, sehingga <strong>bentuk lembar sekat sama dengan bentuk permukaan potongan</strong> kotak di tempat sekat itu dipasang. Sebelum menggunting karton, bantu Pak Tono membayangkan bentuk sekat yang harus ia buat!</p>
     <div style="display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem;">
       <div style="flex: 1; text-align: center; min-width: 250px;">
         <div id="layer-visual"></div>
@@ -295,6 +411,19 @@
       </div>
     </div>
   </div>
+
+  <div style="margin: 1.5rem 0; padding: 1.5rem; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);">
+  <h3 style="margin-top: 0; color: var(--primary);">Langkah 1b: Irisan Kubus</h3>
+  <p>Kubus sudah terisi penuh. Pak Tono lalu memotongnya dengan kawat tipis untuk memeriksa isinya. Setiap potongan menyisakan sebuah permukaan datar dengan bentuk tertentu. Bayangkan bentuknya!</p>
+
+  <div id="mini-iris1" style="max-width:520px; margin:1rem auto;"></div>
+
+  <div style="max-width:520px; margin:1.5rem auto 0;">
+    <p style="font-size:.9rem; color:var(--muted);">Mau berlatih lagi? Bidang potong dibuat acak setiap kali kamu menekan tombol.</p>
+    <button class="btn-ghost" onclick="soalIrisanAcak()">Soal lain</button>
+    <div id="mini-iris-acak" style="margin-top:.75rem;"></div>
+  </div>
+</div>
 
   <hr style="border:none;border-top:2px solid var(--border);margin:2.5rem 0;">
 
@@ -739,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function () {
       for (var c = 0; c < 5; c++) {
         (function (r, c) {
           var cell = document.createElement('div');
-          cell.style.cssText = 'width:45px;height:45px;border:2px solid var(--border);background-color:#fff;cursor:pointer;border-radius:6px;transition:all .2s ease;';
+          cell.style.cssText = 'width:45px;height:45px;border:2px solid var(--border);background-color:var(--surface);cursor:pointer;border-radius:6px;transition:all .2s ease;';
           cell.onclick = function () { toggleCell(cell, r, c); };
           gridJaring.appendChild(cell);
         })(r, c);
@@ -751,7 +880,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var key = r + ',' + c;
     if (selCells.has(key)) {
       selCells.delete(key);
-      cell.style.backgroundColor = '#fff';
+      cell.style.backgroundColor = 'var(--surface)';
       cell.style.borderColor = 'var(--border)';
       cell.style.transform = 'scale(1)';
     } else {
@@ -782,7 +911,7 @@ document.addEventListener('DOMContentLoaded', function () {
       for (var c = 0; c < 5; c++) {
         (function (r, c) {
           var cell = document.createElement('div');
-          cell.style.cssText = 'width:45px;height:45px;border:2px solid var(--border);background-color:#fff;cursor:pointer;border-radius:6px;transition:all .2s ease;';
+          cell.style.cssText = 'width:45px;height:45px;border:2px solid var(--border);background-color:var(--surface);cursor:pointer;border-radius:6px;transition:all .2s ease;';
           cell.onclick = function () { toggleCell(cell, r, c); };
           gridJaring.appendChild(cell);
         })(r, c);
@@ -794,7 +923,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var key = r + ',' + c;
     if (selCells.has(key)) {
       selCells.delete(key);
-      cell.style.backgroundColor = '#fff';
+      cell.style.backgroundColor = 'var(--surface)';
       cell.style.borderColor = 'var(--border)';
       cell.style.transform = 'scale(1)';
     } else {

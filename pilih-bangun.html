@@ -1,193 +1,78 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-tema-siap>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilih Bangun Ruang — GeoCeria</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #FF9F1C;
-            --secondary: #2EC4B6;
-            --accent: #FFBF69;
-            --background: #FDFFFC;
-            --text-dark: #011627;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Nunito', sans-serif;
-        }
-
-        body {
-            background-color: var(--background);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        nav {
-            background-color: var(--secondary);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: 900;
-            color: white;
-            text-decoration: none;
-            letter-spacing: 2px;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .modules {
-            padding: 5rem 5%;
-            text-align: center;
-        }
-
-        .modules h2 {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 3rem;
-        }
-
-        .card-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: white;
-            padding: 2rem 1.5rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-            border-bottom: 5px solid var(--secondary);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-bottom-color: var(--primary);
-        }
-
-        .card-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-dark);
-        }
-
-        .card p {
-            color: #666;
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-
-        .card .btn-small {
-            padding: 10px 20px;
-            font-size: 1rem;
-            background-color: var(--secondary);
-            border-radius: 25px;
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            width: 100%;
-            transition: background-color 0.3s;
-        }
-        
-        .card .btn-small:hover {
-            background-color: #239b90;
-        }
-
-        footer {
-            background-color: var(--text-dark);
-            color: white;
-            text-align: center;
-            padding: 2rem 5%;
-            margin-top: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bangun Ruang — GeoCeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shell.css">
+  <style>
+    .intro-bangun { margin: 0 0 1.25rem; }
+    .intro-bangun h1 { margin: 0 0 .3rem; font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--primary); }
+    .intro-bangun p { margin: 0; color: var(--muted); }
+    .grid-bangun { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .kartu-bangun { --w: var(--secondary); display: flex; flex-direction: column; gap: .6rem; padding: 1.2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--w); }
+    .kartu-bangun .kepala { display: flex; align-items: center; gap: .8rem; }
+    .kartu-bangun .ikon { font-size: 2.6rem; line-height: 1; }
+    .kartu-bangun h2 { margin: 0; font-size: 1.35rem; }
+    .kartu-bangun .cerita { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 700; }
+    .kartu-bangun .desk { margin: 0; color: var(--muted); font-size: .95rem; }
+    .kartu-bangun .lencana { margin-left: auto; font-size: .75rem; font-weight: 800; padding: .2rem .65rem; border-radius: 999px; background: var(--warn-bg); border: 1px solid var(--border); white-space: nowrap; }
+    .langkah-mini { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .15rem; }
+    .langkah-mini a { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .3rem .6rem; border-radius: var(--radius-sm); text-decoration: none; font-weight: 700; font-size: .92rem; }
+    .langkah-mini a:hover { background: var(--warn-bg); }
+    .langkah-mini .no { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 900; border: 2px solid var(--border); background: var(--surface); }
+    .langkah-mini .selesai .no { background: var(--w); border-color: var(--w); color: #fff; }
+    .langkah-mini .jalan .no { border-color: var(--primary); color: var(--primary); }
+    .langkah-mini .st { margin-left: auto; font-size: .75rem; color: var(--muted); font-weight: 700; }
+    .langkah-mini .kunci a { opacity: .6; }
+    .kartu-bangun .btn-utama { width: 100%; margin-top: .2rem; }
+    @media (max-width: 699px) { .grid-bangun { grid-template-columns: 1fr; } }
+  </style>
+  <script src="shell.js"></script>
+  <script src="tema.js"></script>
 </head>
-<body>
+<body data-shell-aktif="bangun" data-crumb='[["Beranda","index.html"],["Bangun Ruang"]]'>
 
-    <nav>
-        <a href="index.html" class="logo">GeoCeria</a>
-        <div class="nav-links">
-            <a href="index.html">Beranda</a>
-            <a href="pilih-bangun.html">Materi</a>
-            <a href="pilih-bangun.html">Tantangan Kuis</a>
-        </div>
-    </nav>
+  <main class="shell-main" id="konten">
+    <div class="intro-bangun">
+      <h1>Pilih Modul Petualanganmu</h1>
+      <p>Tiap modul punya 4 langkah: Orientasi, Penyelidikan, Hasil, lalu Kuis. Kerjakan berurutan.</p>
+    </div>
 
-    <section class="modules" id="materi">
-        <h2>Pilih Modul Petualanganmu</h2>
-        <div class="card-container">
-            
-            <div class="card">
-                <div class="card-icon">🧊</div>
-                <h3>Kubus</h3>
-                <p>Jelajahi bangun ruang yang semua sisinya sama panjang. Mari bongkar jaring-jaringnya!</p>
-                <a href="kubus.html" class="btn-small">Eksplorasi</a>
-            </div>
+    <div class="grid-bangun" id="grid-bangun"></div>
 
-            <div class="card">
-                <div class="card-icon">📦</div>
-                <h3>Balok</h3>
-                <p>Kenali sifat dasar balok yang sering kita temui, seperti bentuk ruang kelas atau kardus barang.</p>
-                <a href="balok.html" class="btn-small">Eksplorasi</a>
-            </div>
-            
-            <div class="card">
-                <div class="card-icon">⛺</div>
-                <h3>Prisma</h3>
-                <p>Pahami konsep luas permukaan dan volume prisma melalui pemecahan masalah nyata di sekitarmu!</p>
-                   <span class="btn-small" style="display:block; text-align:center; opacity:.55; cursor:not-allowed;">Segera hadir</span>
-            </div>
+    <p class="foot-shell">&copy; 2026 GeoCeria - Media Pembelajaran Interaktif Kelas 8.</p>
+  </main>
 
-            <div class="card">
-                <div class="card-icon">🔺</div>
-                <h3>Limas</h3>
-                <p>Pelajari misteri bentuk piramida dan bangun ruang meruncing lainnya secara interaktif.</p>
-                   <span class="btn-small" style="display:block; text-align:center; opacity:.55; cursor:not-allowed;">Segera hadir</span>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 GeoCeria - Media Pembelajaran Interaktif Kelas 8.</p>
-    </footer>
-
+  <script>
+    (function () {
+      var G = window.GeoShell, P = G.progres();
+      var DESK = {
+        kubus: 'Jelajahi bangun ruang yang semua sisinya sama panjang. Mari bongkar jaring-jaringnya!',
+        balok: 'Kenali sifat dasar balok yang sering kita temui, seperti bentuk ruang kelas atau kardus barang.',
+        prisma: 'Pahami luas permukaan dan volume prisma lewat pemecahan masalah nyata di sekitarmu!',
+        limas: 'Pelajari misteri bentuk piramida dan bangun ruang meruncing lainnya secara interaktif.'
+      };
+      var grid = document.getElementById('grid-bangun');
+      P.modul.forEach(function (r) {
+        var m = r.modul, terkunci = false, f = r.fase[r.berikut < 0 ? 0 : r.berikut];
+        var lencana = r.selesai ? '✔ Selesai' : (r.mulai ? '● ' + Math.round(r.frac * 100) + '%' : '○ Belum mulai');
+        var aksi = r.selesai ? 'Ulangi dari Awal' : (r.mulai ? 'Lanjutkan: ' + f.fase.nama : 'Mulai Eksplorasi');
+        var href = r.mulai && !r.selesai ? f.href : m.href;
+        var li = r.fase.map(function (x, i) {
+          var kunci = terkunci && x.st === 'belum';
+          if (x.st !== 'selesai') terkunci = true;
+          return '<li class="' + x.st + (kunci ? ' kunci' : '') + '"><a href="' + x.href + '"><span class="no">' + (x.st === 'selesai' ? '✔' : (kunci ? '🔒' : (i + 1))) + '</span>' + x.fase.nama + '<span class="st">' + G.esc(x.ket) + '</span></a></li>';
+        }).join('');
+        var d = document.createElement('article');
+        d.className = 'kartu-bangun'; d.style.setProperty('--w', m.warna);
+        d.innerHTML = '<div class="kepala"><span class="ikon" aria-hidden="true">' + m.ikon + '</span><div><h2>' + m.nama + '</h2><p class="cerita">' + G.esc(m.cerita) + '</p></div><span class="lencana">' + lencana + '</span></div>' +
+          '<p class="desk">' + DESK[m.id] + '</p><ol class="langkah-mini">' + li + '</ol>' +
+          '<a class="btn-utama" href="' + href + '">' + aksi + '</a>';
+        grid.appendChild(d);
+      });
+    })();
+  </script>
 </body>
 </html>

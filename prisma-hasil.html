@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<script src="shell.js"></script>
+<script src="tema.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prisma · Solusi 3 Tantangan Pak Joko (Fase 4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="shell.css">
+  
+  <!-- Konfigurasi MathJax untuk merender rumus matematika -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+  <!-- CSS Khusus Kartu Kalkulasi -->
+  <style>
+    .kalkulasi-card {
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      padding: 1.25rem; 
+      background: var(--surface);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      margin-top: 1rem;
+    }
+    .kalkulasi-card .card-title {
+      font-size: 1rem; 
+      font-weight: 700; 
+      color: #0f172a; 
+      margin-top: 0; 
+      margin-bottom: 1rem; 
+      display: flex; 
+      align-items: center; 
+      gap: 0.5rem;
+    }
+    .kalkulasi-card input[type="text"] {
+      width: 100%; 
+      padding: 0.6rem 0.8rem; 
+      border: 1px solid var(--border); 
+      border-radius: 6px; 
+      font-size: 1rem; 
+      font-family: inherit; 
+      box-sizing: border-box; 
+      margin-bottom: 1rem; 
+      outline: none;
+      color: var(--ink);
+    }
+    .kalkulasi-card input[type="text"]:focus {
+      border-color: var(--kw-teal,#13756C);
+    }
+    .btn-teal-outline {
+      background: transparent; 
+      border: 2px solid var(--kw-teal,#13756C); 
+      color: var(--kw-teal,#13756C); 
+      border-radius: 999px;
+      padding: 0.5rem 1.5rem; 
+      font-size: 1rem; 
+      font-weight: 700; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+      font-family: inherit;
+    }
+    .btn-teal-outline:hover {
+      background: var(--success-bg);
+    }
+  </style>
+</head>
+<body data-module="prisma-hasil">
+
+  <header class="topbar">
+    <span class="brand">Jelajah Bangun Ruang</span>
+    <nav><a href="prisma.html">← Menu Prisma</a></nav>
+  </header>
+
+    <main class="wrap">
+    <section class="phase" data-step="1">
+      <div class="fase-badge">Fase 4 · Pengembangan &amp; Penyajian Solusi</div>
+      <h2>Menjawab 3 Tantangan Utama Tenda Regu Pak Joko</h2>
+      <p>Berdasarkan penyelidikan di Fase 3 dan <strong>Lembar Pesananmu</strong>, selesaikan 3 tantangan Pak Joko (Kekuatan Rangka, Efisiensi Bahan, dan Kapasitas Ruang) dengan rumus formal matematika.</p>
+
+      <!-- TANTANGAN 1: KEKUATAN RANGKA -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 1 — Kekuatan Rangka: Pesanan Sambungan Sudut &amp; Pipa</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Tenda regu berukuran alas <strong>1,8 m</strong>, tinggi <strong>1,2 m</strong>, sisi miring <strong>1,5 m</strong>, dan panjang <strong>2 m</strong>. Sambungan sudut dipasang di setiap titik sudut, dan pipa rangka dipasang sepanjang setiap rusuk. Gunakan Lembar Pesananmu:</p>
+        <div class="lkpd-prompt" id="rekap-catatan"></div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="margin-bottom:0.5rem; font-weight:500;">Panjang total pipa rangka untuk <strong>1 tenda</strong> (dalam m):</p>
+          <div class="answer-row">
+            <input type="text" id="input-pipa" size="6" inputmode="decimal">
+            <button class="btn-primary" onclick="checkAnswer('input-pipa', ['15,6', '15.6', '15,6 m', '15.6 m', '15,6m', '15.6m', '15,6 meter', '15.6 meter'], 'feedback-pipa', 'unsur_pipa')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-pipa" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pipa', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="pipa-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: jumlahkan panjang semua pipa di catatanmu: 2 × 1,8 + 4 × 1,5 + 3 × 2.</div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="margin-bottom:0.5rem; font-weight:500;">Pak Joko membuat <strong>12 tenda</strong>. Berapa <em>sambungan sudut</em> yang harus dipesan?</p>
+          <div class="answer-row">
+            <input type="text" id="input-pesan-titik" size="6" inputmode="numeric">
+            <button class="btn-primary" onclick="checkAnswer('input-pesan-titik', ['72'], 'feedback-pesan-titik', 'pesan_titik')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-pesan-titik" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pesantitik', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="pesantitik-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: satu tenda butuh sambungan sebanyak titik sudutnya. Kalikan dengan 12.</div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="margin-bottom:0.5rem; font-weight:500;">⭐ Ekstra: untuk <strong>12 tenda</strong> itu, berapa <em>meter</em> pipa rangka yang harus dipesan?</p>
+          <div class="answer-row">
+            <input type="text" id="input-pesan-pipa" size="6" inputmode="decimal">
+            <button class="btn-primary" onclick="checkAnswer('input-pesan-pipa', ['187,2', '187.2', '187,2 m', '187.2 m', '187,2m', '187.2m', '187,2 meter', '187.2 meter'], 'feedback-pesan-pipa', 'pesan_pipa')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-pesan-pipa" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('pesanpipa', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="pesanpipa-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: panjang pipa 1 tenda (m) dikali 12.</div>
+        </div>
+      </div>
+
+      <!-- TANTANGAN 2: EFISIENSI BAHAN -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 2 — Efisiensi Bahan (Luas Permukaan)</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Kain terpal dibeli dalam lembaran persegi panjang, jadi pola jaring-jaring menentukan seberapa banyak kain terbuang. Gunakan Catatan Kainmu dari Fase 3.</p>
+
+        <div style="background:var(--warn-bg); border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <strong style="color:var(--kw-oranye,#B35900); font-size:0.95rem;">Rumus Baku Luas Permukaan Prisma Segitiga ($L$)</strong>
+          <p style="font-size:0.85rem; color:var(--muted); margin:.3rem 0 0;">Pakai $a$ (alas segitiga), $t$ (tinggi segitiga), $s$ (sisi miring), dan $p$ (panjang tenda).</p>
+          <div class="answer-row" style="margin-top:0.5rem; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+            <span>Rumus $L$ =</span>
+            <input type="text" id="input-rumus-luas" size="24" placeholder="tulis rumusmu di sini" style="text-align:center;">
+            <button class="btn-primary" onclick="cekRumusLuas()">Verifikasi Rumus</button>
+          </div>
+          <p class="feedback" id="feedback-rumus-luas" hidden></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">📄 Hitung Luas Kain 1 Tenda ($a=1{,}8$; $t=1{,}2$; $s=1{,}5$; $p=2$ m)</p>
+          <input type="text" inputmode="decimal" id="input-hitung-luas" placeholder="... m²">
+          <div><button class="btn-teal-outline" onclick="cekHitungLuas()">Cek</button></div>
+          <p class="feedback" id="feedback-hitung-luas" hidden style="margin-top:1rem;"></p>
+        </div>
+        <div class="lkpd-prompt" id="rekap-karton" style="margin-top:1.5rem;"></div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">📐 Luas lembaran kain yang dipotong untuk 1 tenda (pola terhematmu)</p>
+          <p style="font-size:0.85rem; color:var(--muted);">💡 Luas lembaran = panjang lembaran × lebar lembaran (sesuai catatanmu, boleh dibulatkan).</p>
+          <input type="text" inputmode="decimal" id="input-lembar" placeholder="... m²">
+          <div><button class="btn-teal-outline" onclick="cekLembarKarton()">Cek</button></div>
+          <p class="feedback" id="feedback-lembar" hidden style="margin-top:1rem;"></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">⭐ Ekstra: ♻️ Kain yang terbuang per tenda (m²)</p>
+          <p style="font-size:0.85rem; color:var(--muted);">💡 Terbuang = luas lembaran dikurangi luas permukaan tenda (11,76 m²).</p>
+          <input type="text" inputmode="decimal" id="input-limbah" placeholder="... m²">
+          <div><button class="btn-teal-outline" onclick="cekLimbahKarton()">Cek</button></div>
+          <p class="feedback" id="feedback-limbah" hidden style="margin-top:1rem;"></p>
+        </div>
+      </div>
+
+      <!-- TANTANGAN 3: KAPASITAS RUANG -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tantangan 3 — Kapasitas Ruang &amp; Volume Tenda</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Menentukan volume ruang di dalam tenda dan membandingkannya dengan kotak pembungkusnya.</p>
+
+        <div style="background:var(--warn-bg); border-radius:8px; padding:1rem; margin-bottom:1rem;">
+          <strong style="color:var(--kw-oranye,#B35900); font-size:0.95rem;">Rumus Baku Volume Prisma ($V$)</strong>
+          <div class="answer-row" style="margin-top:0.5rem; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+            <span>Rumus $V$ =</span>
+            <input type="text" id="input-rumus-vol" size="18" placeholder="tulis rumusmu di sini" style="text-align:center;">
+            <button class="btn-primary" onclick="cekRumusVol()">Verifikasi Rumus</button>
+          </div>
+          <p class="feedback" id="feedback-rumus-vol" hidden></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">⛺ Hitung Volume Ruang 1 Tenda ($a=1{,}8$; $t=1{,}2$; $p=2$ m)</p>
+          <input type="text" inputmode="decimal" id="input-hitung-vol" placeholder="... m³">
+          <div><button class="btn-teal-outline" onclick="cekHitungVol()">Cek</button></div>
+          <p class="feedback" id="feedback-hitung-vol" hidden style="margin-top:1rem;"></p>
+        </div>
+
+        <div class="kalkulasi-card">
+          <p class="card-title">📦 Volume tenda adalah berapa persen dari volume kotak pembungkusnya (1,8 × 1,2 × 2 = 4,32 m³)?</p>
+          <input type="text" inputmode="decimal" id="input-persen" placeholder="... %">
+          <div><button class="btn-teal-outline" onclick="cekPersen()">Cek</button></div>
+          <p class="feedback" id="feedback-persen" hidden style="margin-top:1rem;"></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('persen', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="persen-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: bagi volume tenda dengan volume kotak, lalu kalikan 100%. Ingat, luas segitiga alas adalah setengah dari persegi panjang 1,8 × 1,2.</div>
+        </div>
+      </div>
+
+      <!-- TENDA UKURAN 2X -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.5rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Tenda Regu Besar: Semua Ukuran 2× Lipat</h3>
+        <p style="font-size:0.95rem; line-height:1.5;">Ada regu besar yang minta tenda dengan semua ukuran dua kali lipat: alas <strong>3,6 m</strong>, tinggi <strong>2,4 m</strong>, sisi miring <strong>3 m</strong>, dan panjang <strong>4 m</strong>.</p>
+        <div class="lkpd-prompt" id="rekap-isi"></div>
+
+        <div style="margin-top:1.5rem;">
+          <p style="font-weight:600; margin-bottom:0.5rem;">Panjang total pipa rangka menjadi berapa kali lipat?</p>
+          <div class="answer-row">
+            <input type="text" id="input-prop-pipa" size="8">
+            <button class="btn-primary" onclick="checkAnswer('input-prop-pipa', ['2', '2 kali', 'dua kali'], 'feedback-prop-pipa', 'prop_pipa')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-prop-pipa" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('proppipa', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="proppipa-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: panjang berubah sebanding dengan faktor skala ($2^1 = 2$).</div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border);">
+          <p style="font-weight:600; margin-bottom:0.5rem;">Berapa volume 1 tenda besar (m³)?</p>
+          <div class="answer-row">
+            <input type="text" id="input-jumbo-vol" size="8" inputmode="decimal">
+            <button class="btn-primary" onclick="checkAnswer('input-jumbo-vol', ['17,28', '17.28', '17,28 m3', '17.28 m3', '17,28 m³', '17.28 m³'], 'feedback-jumbo-vol', 'jumbo_vol')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-jumbo-vol" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('jumbovol', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="jumbovol-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: pakai $V = \tfrac12 \times a \times t \times p$ dengan 3,6; 2,4; 4, atau kalikan volume tenda biasa (2,16 m³) dengan pola volume di catatanmu.</div>
+        </div>
+
+        <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px dashed var(--border);">
+          <p style="font-weight:600; margin-bottom:0.5rem;">⭐ Ekstra: berapa luas kain 1 tenda besar (m²)?</p>
+          <div class="answer-row">
+            <input type="text" id="input-jumbo-luas" size="8" inputmode="decimal">
+            <button class="btn-primary" onclick="checkAnswer('input-jumbo-luas', ['47,04', '47.04', '47,04 m2', '47.04 m2', '47,04 m²', '47.04 m²'], 'feedback-jumbo-luas', 'jumbo_luas')">Cek Jawaban</button>
+          </div>
+          <p class="feedback" id="feedback-jumbo-luas" hidden></p>
+          <button class="btn-hint" style="margin-top:0.5rem;" onclick="revealHint('jumboluas', 1)">Butuh petunjuk?</button>
+          <div class="hint-level" id="jumboluas-level-1" hidden style="font-size:0.85rem; color:var(--muted); margin-top:0.3rem;">💡 Petunjuk: pakai rumus luas permukaan dengan 3,6; 2,4; 3; 4, atau kalikan luas kain tenda biasa (11,76 m²) dengan pola luas di catatanmu.</div>
+        </div>
+      </div>
+
+      <!-- DRAF PROPOSAL KELOMPOK -->
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:2rem;">
+        <h3 style="margin-top:0; color:var(--kw-teal,#13756C);">Draf Proposal Solusi untuk Pak Joko</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Tuliskan kesimpulan akhir kelompokmu untuk menjawab ke-3 tantangan Pak Joko:</p>
+        <textarea id="input-laporan" placeholder="Tuliskan rekomendasi untuk Pak Joko: pesanan sambungan sudut dan pipa rangka, efisiensi kain, dan kapasitas tenda..." style="width:100%; min-height:100px; padding:0.8rem; border:2px solid var(--border); border-radius:8px; font-family:inherit;"></textarea>
+        <button class="btn-primary" style="margin-top:0.75rem;" onclick="simpanLaporan()">Simpan Proposal Kelompok</button>
+        <p class="journal-status" id="status-laporan" hidden></p>
+      </div>
+
+      <!-- Navigasi -->
+      <div class="step-actions">
+        <button class="btn-ghost" onclick="window.location.href='prisma-penyelidikan.html'">← Kembali ke Penyelidikan</button>
+        <button class="btn-primary" onclick="window.location.href='prisma-kuis.html'">Lanjut: Fase 5 (Evaluasi) →</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+        // Memeriksa rumus dengan mencoba beberapa nilai a, t, s, p (bentuk penulisan bebas)
+    function cekRumusPrisma(inputId, feedbackId, kunci, pesanBenar, pesanSalah) {
+      var teks = document.getElementById(inputId).value.trim().toLowerCase().replace(/\s+/g, '').replace(/[x×]/g, '*').replace(/\^/g, '**').replace(/,/g, '.');
+      var fb = document.getElementById(feedbackId), ok = false;
+      fb.hidden = false;
+      if (teks && /^[0-9atsp+\-*\/().]+$/.test(teks)) {
+        teks = teks.replace(/([0-9atsp)])(?=[atsp(])/g, '$1*');
+        try {
+          var f = new Function('a', 't', 's', 'p', 'return ' + teks);
+          ok = [[2, 3, 4, 5], [4, 7, 3, 2], [6, 2, 9, 1], [1, 8, 4, 3]].every(function (v) { return Math.abs(f(v[0], v[1], v[2], v[3]) - kunci(v[0], v[1], v[2], v[3])) < 1e-9; });
+        } catch (e) { ok = false; }
+      }
+      fb.className = 'feedback ' + (ok ? 'feedback-success' : 'feedback-retry');
+      fb.innerHTML = ok ? pesanBenar : pesanSalah;
+    }
+    function cekRumusLuas() {
+      cekRumusPrisma('input-rumus-luas', 'feedback-rumus-luas', function (a, t, s, p) { return a * t + (a + 2 * s) * p; },
+        '✅ Benar! Luas permukaan = 2 × luas alas + keliling alas × panjang = a×t + (a + 2s)×p.',
+        '❌ Belum tepat. Tenda punya 2 segitiga yang sama dan 3 persegi panjang (lantai dan 2 sisi miring). Jumlahkan semua luasnya.');
+    }
+    function cekRumusVol() {
+      cekRumusPrisma('input-rumus-vol', 'feedback-rumus-vol', function (a, t, s, p) { return 0.5 * a * t * p; },
+        '✅ Benar! Volume prisma = luas alas × panjang = ½ × a × t × p.',
+        '❌ Belum tepat. Volume = luas alas (segitiga) dikali panjang tenda.');
+    }
+
+    function cekAngka(inputId, feedbackId, benar, pesanBenar, pesanSalah) {
+      var val = document.getElementById(inputId).value.trim().replace(',', '.');
+      var fb = document.getElementById(feedbackId);
+      fb.hidden = false;
+      var ok = val !== '' && Math.abs(Number(val) - benar) < 1e-6;
+      fb.className = 'feedback ' + (ok ? 'feedback-success' : 'feedback-retry');
+      fb.innerHTML = ok ? pesanBenar : pesanSalah;
+    }
+    function cekHitungLuas() { cekAngka('input-hitung-luas', 'feedback-hitung-luas', 11.76, '✅ Benar! Kebutuhan kain 1 tenda adalah 11,76 m².', '❌ Kurang tepat. Hitung: 2 × (½ × 1,8 × 1,2) + 1,8 × 2 + 2 × (1,5 × 2).'); }
+    function cekHitungVol() { cekAngka('input-hitung-vol', 'feedback-hitung-vol', 2.16, '✅ Benar! Ruang di dalam 1 tenda adalah 2,16 m³.', '❌ Kurang tepat. Hitung: ½ × 1,8 × 1,2 × 2.'); }
+    function cekPersen() { cekAngka('input-persen', 'feedback-persen', 50, '✅ Benar! 2,16 ÷ 4,32 = 50%. Volume tenda tepat setengah volume kotak pembungkusnya.', '❌ Belum tepat. Hitung 2,16 ÷ 4,32, lalu kalikan 100%.'); }
+
+    function checkAnswer(inputId, validAnswers, feedbackId, stateKey) {
+      var val = document.getElementById(inputId).value.trim().toLowerCase();
+      var feedback = document.getElementById(feedbackId);
+      feedback.hidden = false;
+      var isCorrect = validAnswers.some(function(ans) { return val === ans.toLowerCase(); });
+
+      if (isCorrect) {
+        feedback.className = 'feedback feedback-success';
+        feedback.innerHTML = '✅ Tepat! Pemahamanmu tentang bagian ini sudah kuat.';
+        if (typeof state !== 'undefined') {
+          if (!state.answers) state.answers = {};
+          state.answers[stateKey] = val;
+          if (typeof saveState === 'function') saveState(state);
+        }
+      } else {
+        feedback.className = 'feedback feedback-retry';
+        feedback.innerHTML = '❌ Masih kurang tepat. Coba periksa kembali.';
+      }
+    }
+
+    function revealHint(prefix, level) {
+      var el = document.getElementById(prefix + '-level-' + level);
+      if (el) el.hidden = false;
+    }
+
+    function simpanLaporan() {
+      var text = document.getElementById('input-laporan').value.trim();
+      var status = document.getElementById('status-laporan');
+      if (typeof state !== 'undefined') {
+        if (!state.answers) state.answers = {};
+        state.answers['proposal_pak_joko'] = text;
+        if (typeof saveState === 'function') saveState(state);
+      }
+      if (status) {
+        status.hidden = false;
+        status.textContent = '✅ Proposal solusi untuk Pak Joko berhasil disimpan!';
+      }
+    }
+
+    // Data dari Fase 3 (disimpan di modul prisma-penyelidikan)
+    function ambilData(kunci) {
+      try { return (JSON.parse(localStorage.getItem('pbl_prisma-penyelidikan') || '{}'))[kunci] || null; } catch (e) { return null; }
+    }
+    function fmtId(v) { return String(Math.round(Number(v) * 100) / 100).replace('.', ','); }
+    function tampilkanRekapCatatan() {
+      var el = document.getElementById('rekap-catatan'); if (!el) return;
+      var c = ambilData('catatanPesanan');
+      if (!(c && c.selesai)) { el.textContent = '📋 Lembar Pesanan masih kosong. Isi dulu di Fase 3 Bagian A.'; return; }
+      var P = c.pipa || {}, K = c.kain || {};
+      el.innerHTML = '📋 <strong>Lembar Pesananmu (1 tenda):</strong> ' + Number(c.titik) + ' sambungan sudut. Pipa: ' + Number(P['1,8']) + ' batang 1,8 m, ' + Number(P['1,5']) + ' batang 1,5 m, ' + Number(P['2']) + ' batang 2 m. '
+        + 'Kain: ' + Number(K.segitiga) + ' lembar segitiga, ' + Number(K.lantai) + ' lembar lantai (1,8 × 2 m), ' + Number(K.miring) + ' lembar sisi miring (1,5 × 2 m).';
+    }
+    function tampilkanRekapKarton() {
+      var el = document.getElementById('rekap-karton'); if (!el) return;
+      var c = ambilData('catatanKarton');
+      if (!c) { el.textContent = '📋 Catatan kain masih kosong. Isi dulu di Fase 3 Bagian B.'; return; }
+      el.innerHTML = '📋 <strong>Catatan Kain:</strong> lembaran <strong>' + fmtId(c.p) + ' × ' + fmtId(c.l) + ' m</strong> (' + fmtId(c.luas) + ' m²).'
+        + (Number(c.luas) > 17.97 ? ' Ada pola yang lebih hemat. Coba lagi di Bagian B!' : '');
+    }
+    function cekKartonCatatan(inputId, feedbackId, ambil) {
+      var c = ambilData('catatanKarton'), fb = document.getElementById(feedbackId);
+      fb.hidden = false;
+      if (!c) { fb.className = 'feedback feedback-retry'; fb.textContent = 'Catatan kain masih kosong. Isi dulu di Fase 3 Bagian B.'; return; }
+      var benar = ambil(c), v = document.getElementById(inputId).value.trim().replace(',', '.'), val = Number(v);
+      if (v !== '' && Math.abs(val - benar) <= 0.1) { fb.className = 'feedback feedback-success'; fb.innerHTML = '✅ Tepat! Sekitar ' + fmtId(benar) + ' m².'; }
+      else { fb.className = 'feedback feedback-retry'; fb.innerHTML = '❌ Belum tepat. Pakai ukuran lembaran di catatanmu.'; }
+    }
+    function cekLembarKarton() { cekKartonCatatan('input-lembar', 'feedback-lembar', function (c) { return Number(c.luas); }); }
+    function cekLimbahKarton() { cekKartonCatatan('input-limbah', 'feedback-limbah', function (c) { return Number(c.luas) - 11.76; }); }
+    function tampilkanRekapIsi() {
+      var el = document.getElementById('rekap-isi'); if (!el) return;
+      var p = ambilData('proporsional');
+      var l = p && p['prop-simpul-luas'], v = p && p['prop-simpul-volume'];
+      el.textContent = (l && v)
+        ? '📋 Catatan Isimu: semua ukuran 2× → luas ' + l + '×, volume ' + v + '×. Pakai polamu untuk soal di bawah, lalu cocokkan dengan rumus!'
+        : '📋 Catatan Isi masih kosong. Isi dulu di Fase 3 Bagian C.';
+    }
+    document.addEventListener('DOMContentLoaded', function () { tampilkanRekapCatatan(); tampilkanRekapKarton(); tampilkanRekapIsi(); });
+
+    window.cekRumusLuas = cekRumusLuas;
+    window.cekRumusVol = cekRumusVol;
+    window.cekHitungLuas = cekHitungLuas;
+    window.cekHitungVol = cekHitungVol;
+    window.cekPersen = cekPersen;
+    window.cekLembarKarton = cekLembarKarton;
+    window.cekLimbahKarton = cekLimbahKarton;
+    window.checkAnswer = checkAnswer;
+    window.revealHint = revealHint;
+    window.simpanLaporan = simpanLaporan;
+  </script>
+  
+  <script type="module" src="shared.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-tema-siap>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js"></script>
+<script src="tema.js"></script>
 </head>
 <body data-module="balok-penyelidikan">
 
@@ -38,7 +41,7 @@
 </div>
 <div class="ggb-frame"><div id="ggb-cube"></div></div>
 <p id="identifikasi-info" role="status" aria-live="polite" style="font-family:var(--font-mono); font-size:.9rem; color:var(--primary); font-weight:600; min-height:1.5em;"></p>
-<p style="font-family:var(--font-mono); font-size:.9rem;">Terpasang → <span style="color:#8e44ad;">● Pelindung sudut: <b id="cnt-titik">0</b></span> · <span style="color:#e08600;">▬ Lis: <b id="cnt-rusuk">0</b></span> · <span style="color:#3465eb;">■ Panel sisi: <b id="cnt-sisi">0</b></span></p>
+<p style="font-family:var(--font-mono); font-size:.9rem;">Terpasang → <span style="color:var(--kw-ungu,#8e44ad);">● Pelindung sudut: <b id="cnt-titik">0</b></span> · <span style="color:var(--kw-oranye,#B35900);">▬ Lis: <b id="cnt-rusuk">0</b></span> · <span style="color:var(--kw-biru2,#1F55D0);">■ Panel sisi: <b id="cnt-sisi">0</b></span></p>
 <div class="lkpd-prompt">
   <strong>📝 Lembar Pesanan: Bagian Rangka (untuk 1 kardus)</strong>
   <p style="margin:.3rem 0; font-size:.92rem;">Pemasok menjual lis dan panel <strong>per ukuran</strong>. Isi jumlah yang kamu butuhkan:</p>
@@ -806,8 +809,8 @@ document.addEventListener('DOMContentLoaded', function () {
     terpilih = 0;
     var papan = document.getElementById('papan-potong');
     if (!papan) return;
-    papan.style.cssText = 'position:relative; margin:1rem auto; width:' + (PAPAN_N * SEL_PX) + 'px; height:' + (PAPAN_N * SEL_PX) + 'px; border:2px solid var(--border); border-radius:8px; background-color:#fff; touch-action:manipulation; ' +
-      'background-image:linear-gradient(to right,#e4e8ee 1px,transparent 1px),linear-gradient(to bottom,#e4e8ee 1px,transparent 1px); background-size:' + SEL_PX + 'px ' + SEL_PX + 'px;';
+    papan.style.cssText = 'position:relative; margin:1rem auto; width:' + (PAPAN_N * SEL_PX) + 'px; height:' + (PAPAN_N * SEL_PX) + 'px; border:2px solid var(--border); border-radius:8px; background-color:var(--surface); touch-action:manipulation; ' +
+      'background-image:linear-gradient(to right,var(--border) 1px,transparent 1px),linear-gradient(to bottom,var(--border) 1px,transparent 1px); background-size:' + SEL_PX + 'px ' + SEL_PX + 'px;';
     if (!papan.dataset.siap) { papan.addEventListener('click', klikPapan); papan.dataset.siap = '1'; }
     gambarPapan();
   }
@@ -834,7 +837,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var b = document.createElement('button');
       b.type = 'button';
       b.style.cssText = 'width:' + (p.w * 14 + 16) + 'px; height:' + (p.h * 14 + 16) + 'px; min-width:44px; padding:0; border-radius:6px; font-size:9px; font-weight:800; color:#0b3d38; background:' + warnaPotongan(p) + '; ' +
-        'border:' + (p.id === terpilih ? '4px solid #011627' : '2px solid #0b3d38') + ';';
+        'border:' + (p.id === terpilih ? '4px solid var(--ink)' : '2px solid #0b3d38') + ';';
       b.textContent = labelPotongan(p);
       b.setAttribute('aria-label', 'Potongan ' + labelPotongan(p) + ' cm');
       b.onclick = function () { terpilih = p.id; gambarPapan(); };
@@ -1110,16 +1113,16 @@ document.addEventListener('DOMContentLoaded', function () {
     function P(ox, oy, x, y, z) { return (ox + (x - y) * a) + ',' + (oy + (x + y) * b - z * c); }
     function K(x, y, z) { return P(175, 60, x, y, z); }
     function U(x, y, z) { return P(45, 70, x, y, z); }
-    function garis(p, q) { p = p.split(','); q = q.split(','); return '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#197269" stroke-width="1" stroke-dasharray="3,3"/>'; }
+    function garis(p, q) { p = p.split(','); q = q.split(','); return '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="var(--garis-balok,#197269)" stroke-width="1" stroke-dasharray="3,3"/>'; }
     function bid(f, pts, fill, stroke, sw) { return '<polygon points="' + pts.map(function (q) { return f(q[0], q[1], q[2]); }).join(' ') + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>'; }
     var s = '<svg viewBox="0 0 260 150" role="img" aria-label="Perbandingan satu kemasan kubus dengan kardus berukuran 4 × 3 × 2 kemasan." style="width:100%; max-width:300px; display:block; margin:0 auto;">';
     s += bid(U, [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], '#FFBF69', '#E8A33D', 1.5);
     s += bid(U, [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], '#FF9F1C', '#E8A33D', 1.5);
     s += bid(U, [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]], '#E8A33D', '#E8A33D', 1.5);
     s += '<text x="45" y="125" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--accent-dark)" font-family="sans-serif">1 Kemasan Kubus</text>';
-    s += bid(K, [[0, 0, gz], [gx, 0, gz], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.12)', '#197269', 2);
-    s += bid(K, [[0, gy, 0], [gx, gy, 0], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.20)', '#197269', 2);
-    s += bid(K, [[gx, 0, 0], [gx, gy, 0], [gx, gy, gz], [gx, 0, gz]], 'rgba(46,196,182,0.28)', '#197269', 2);
+    s += bid(K, [[0, 0, gz], [gx, 0, gz], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.12)', 'var(--garis-balok,#197269)', 2);
+    s += bid(K, [[0, gy, 0], [gx, gy, 0], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.20)', 'var(--garis-balok,#197269)', 2);
+    s += bid(K, [[gx, 0, 0], [gx, gy, 0], [gx, gy, gz], [gx, 0, gz]], 'rgba(46,196,182,0.28)', 'var(--garis-balok,#197269)', 2);
     for (var i = 1; i < gx; i++) { s += garis(K(i, 0, gz), K(i, gy, gz)); s += garis(K(i, gy, 0), K(i, gy, gz)); }
     for (var j = 1; j < gy; j++) { s += garis(K(0, j, gz), K(gx, j, gz)); s += garis(K(gx, j, 0), K(gx, j, gz)); }
     s += garis(K(0, gy, 1), K(gx, gy, 1)); s += garis(K(gx, 0, 1), K(gx, gy, 1));
@@ -1839,11 +1842,6 @@ window.verifikasiRotasi = verifikasiRotasi; window.aturRot = aturRot; window.ani
   window.cekTebakanWarna = cekTebakanWarna;
   window.acakSoalWarna = acakSoalWarna;
 
-  // Satu listener saja
-  window.addEventListener('load', function () {
-    acakSoalWarna();            // siapkan soal & jaring dulu
-    muatJaringKubusWarna();     // lalu muat aplet (appletOnLoad akan membangun lipatannya)
-  });
 </script>
 <script type="module" src="shared.js"></script>
 </body>

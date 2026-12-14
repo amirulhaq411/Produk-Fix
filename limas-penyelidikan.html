@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limas · Penyelidikan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js"></script>
+<script src="tema.js"></script>
+</head>
+<body data-module="limas-penyelidikan">
+
+<header class="topbar">
+  <span class="brand">Jelajah Bangun Ruang</span>
+  <nav><a href="limas.html">← Menu Limas</a></nav>
+</header>
+
+<div class="wrap">
+  <section class="phase" data-step="1">
+    <div class="fase-badge">Fase 3 · Penyelidikan</div>
+    
+    <!-- Pembungkus ajaib agar layout proporsional dan tidak melar -->
+    <div style="max-width: 800px; margin: 0 auto;">
+
+    <!-- Bagian A: Penyelidikan Unsur & Kekuatan Rangka -->
+<h2>Bagian A — Kerangka &amp; Kekuatan Atap Gazebo</h2>
+<p>Bantu Pak Budi mengisi <strong>Lembar Pesanan</strong>: berapa sambungan sudut, kayu, dan lembar penutup (per ukuran) untuk satu atap?</p>
+<!-- GeoGebra 3D Unsur -->
+<p id="callback-prediksi-unsur" style="font-style:italic; color:var(--muted); border-left:3px solid var(--primary); padding-left:.75rem; margin:1rem 0;"></p>
+<h3>Aktivitas 1: Menghitung 3 Unsur Penyangga Atap</h3>
+<p>Pilih mode, lalu <strong>klik</strong> bagian kerangka. Panjang rusuk dan ukuran sisi akan muncul. Putar kerangkanya untuk menemukan bagian yang tersembunyi!</p>
+<div role="group" aria-label="Mode inventaris" style="display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0;">
+  <button class="btn-primary" id="mode-titik" onclick="setModeUnsur('titik')">📍 Titik sudut</button>
+  <button class="btn-ghost" id="mode-rusuk" onclick="setModeUnsur('rusuk')">📏 Rusuk</button>
+  <button class="btn-ghost" id="mode-sisi" onclick="setModeUnsur('sisi')">⬜ Sisi</button>
+  <button class="btn-ghost" id="btn-tampilan" onclick="toggleTampilan()">👁 Tampilan: Padat</button>
+  <button class="btn-ghost" onclick="resetInventaris()">↺ Ulangi</button>
+</div>
+<div class="ggb-frame"><div id="ggb-cube"></div></div>
+<p id="identifikasi-info" role="status" aria-live="polite" style="font-family:var(--font-mono); font-size:.9rem; color:var(--primary); font-weight:600; min-height:1.5em;"></p>
+<p style="font-family:var(--font-mono); font-size:.9rem;">Terpasang → <span style="color:var(--kw-ungu,#8e44ad);">● Sambungan sudut: <b id="cnt-titik">0</b></span> · <span style="color:var(--kw-oranye,#B35900);">▬ Kayu: <b id="cnt-rusuk">0</b></span> · <span style="color:var(--kw-biru2,#1F55D0);">■ Lembar penutup: <b id="cnt-sisi">0</b></span></p>
+
+<div class="lkpd-prompt">
+  <strong>📝 Lembar Pesanan: Bagian Rangka (untuk 1 atap)</strong>
+  <p style="margin:.3rem 0; font-size:.92rem;">Toko bangunan menjual kayu dan lembar penutup <strong>per ukuran</strong>. Isi jumlah yang kamu butuhkan:</p>
+  <div class="answer-row">
+    <label>Sambungan sudut <input type="text" id="cp-titik" size="3" inputmode="numeric"> buah</label>
+  </div>
+  <p style="margin:.2rem 0; font-weight:700;">Kayu rangka</p>
+  <div class="answer-row">
+    <label>3 m <input type="text" id="cp-p30" size="3" inputmode="numeric"> batang</label>
+    <label>2,9 m <input type="text" id="cp-p29" size="3" inputmode="numeric"> batang</label>
+  </div>
+  <p style="margin:.2rem 0; font-weight:700;">Lembar penutup</p>
+  <div class="answer-row">
+    <label>Segitiga (sisi miring atap) <input type="text" id="cp-k-seg" size="3" inputmode="numeric"> lembar</label>
+    <label>Persegi (plafon 3 × 3 m) <input type="text" id="cp-k-alas" size="3" inputmode="numeric"> lembar</label>
+  </div>
+  <button class="btn-primary" onclick="cekCatatanPesanan()">Cek &amp; Simpan Catatan</button>
+  <p class="feedback" id="feedback-catatan" hidden></p>
+</div>
+
+<div id="kotak-jenis-rusuk" hidden style="margin:1rem 0;">
+  <p><strong>Rusuk atap bisa dikelompokkan.</strong> Sorot tiap kelompok dan perhatikan jumlah dan ukurannya:</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+    <button class="btn-ghost" onclick="sorotJenisRusuk('miring')">Rusuk miring (puncak ke pojok)</button>
+    <button class="btn-ghost" onclick="sorotJenisRusuk('alas')">Rusuk alas</button>
+  </div>
+  <p id="info-jenis-rusuk" class="hint-level" style="min-height:1.5em;"></p>
+  <p class="hint-level"><strong>Kesimpulan:</strong> rusuk atap terbagi 2 kelompok ukuran: 4 batang (3 m) dan 4 batang (2,9 m). Ini dasar untuk menghitung total kayu di Fase 4.</p>
+</div>
+<hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+
+<!-- Aktivitas 2: Tantangan Rotasi Mental Visual -->
+<h3>Aktivitas 2: Tantangan Rotasi Mental </h3>
+<p>Saat dibawa ke lokasi pemasangan, model atap gazebo diputar dan dibalik oleh pekerja, padahal <strong>logo oranye</strong> desa harus tetap terbaca. Sisi <strong>Depan</strong>, <strong>Belakang</strong>, <strong>Kiri</strong>, dan <strong>Kanan</strong> adalah sisi miring berbentuk segitiga, dan <strong>Bawah</strong> adalah alas (plafon). Bayangkan perputarannya di kepalamu, lalu tentukan ke mana logo akhirnya menghadap!</p>
+<p id="rot-level-info" style="text-align:center; font-family:var(--font-mono); font-weight:700; color:var(--accent-dark);"></p>
+<div id="rot-gambar" style="text-align:center; max-width:280px; margin:0 auto;"></div>
+<p style="text-align:center; font-size:.85rem; color:var(--muted); margin:.25rem auto 0;">Atap dilihat dari depan-kanan-atas. Garis putus-putus = rusuk di balik atap.</p>
+<p id="rot-soal" style="font-weight:700; text-align:center; max-width:520px; margin:1rem auto;"></p>
+<div id="rot-opsi" role="group" aria-labelledby="rot-soal" style="display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; margin-bottom:1rem;"></div>
+<p class="feedback" id="feedback-rotasi-visual" role="status" aria-live="polite" hidden style="max-width:520px; margin:0 auto .75rem; text-align:center;"></p>
+<div style="text-align:center; display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap;">
+  <button class="btn-ghost" id="btn-verifikasi-rotasi" hidden onclick="verifikasiRotasi()">🔄 Lihat Buktinya (Putar Atap)</button>
+  <button class="btn-primary" id="btn-rot-lanjut" hidden onclick="rotLanjut()">Lanjut ke Level Berikutnya →</button>
+  <button class="btn-primary" id="btn-rot-ulang" hidden onclick="rotUlang()">🔁 Ulangi dari Level 1 (soal baru)</button>
+</div>
+
+<div id="kotak-verifikasi-rot" hidden style="max-width:560px; margin:1rem auto;">
+  <div class="ggb-frame"><div id="ggb-rotasi"></div></div>
+  <input type="range" id="slider-rot" min="0" max="100" value="0" oninput="aturRot(this.value)" aria-label="Putar atap" style="width:100%;">
+  <div style="display:flex; gap:.5rem; justify-content:center; margin:.5rem 0;">
+    <button class="btn-primary" onclick="animasiRot(100)">▶ Putar</button>
+    <button class="btn-ghost" onclick="animasiRot(0)">↺ Kembali</button>
+  </div>
+  <p id="info-rot" class="hint-level" role="status" aria-live="polite"></p>
+</div>
+
+<hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+
+<h3>Aktivitas 3: Menghitung Kayu Rusuk Atap</h3>
+<p>Toko mengirim gambar teknik rangka atap yang tertimpa garis pengecoh. Temukan dan klik <strong>8 rusuk asli</strong> sebagai dasar menghitung kayu yang dipesan.</p>
+<p>Putar kerangka ini perlahan dan temukan 8 rusuk penyangga utamanya!</p>
+
+<div class="ggb-frame"><div id="ggb-kamuflase" style="height: 400px;"></div></div>
+<div class="answer-row" id="area-tombol-kamuflase" style="margin-top: 1rem; align-items: stretch; flex-direction: column;">
+  <p style="margin:0 0 .5rem; font-weight:600;" id="teks-tanya-kamuflase">Apakah kamu sudah berhasil menemukan kerangka atapnya?</p>
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap;" id="grup-tombol-kamuflase">
+    <button class="btn-primary" onclick="mulaiModeSeleksi()">Sudah, Saya Menemukannya!</button>
+    <button class="btn-ghost" onclick="menyerahKamuflase()">Beri Petunjuk</button>
+  </div>
+  <p id="status-pencarian" style="font-family:var(--font-mono); font-size:1.1rem; color:var(--accent-dark); font-weight:600; margin-top:.75rem;" hidden></p>
+  <p class="feedback" id="feedback-persepsi" hidden></p>
+</div>
+
+<!-- KARTU CHECK-POINT 1 -->
+<div style="background:var(--warn-bg); border:2px dashed var(--accent); border-radius:var(--radius); padding:1.25rem; margin:2.5rem 0 2rem; text-align:center;">
+  <h4 style="margin:0 0 .4rem; color:var(--accent-dark); font-size:1.1rem;">📍 Check-Point 1: Diskusi Rangka Kelompok</h4>
+  <p style="margin:0 0 .8rem; font-size:0.9rem; color:var(--muted);">
+    Pastikan kamu dan kelompokmu sudah sepakat mengenai pesanan rangka Pak Budi (sambungan sudut, kayu, dan lembar penutup per ukuran) sebelum membuka Bagian B!
+  </p>
+  <button class="btn-primary" id="btn-cp1" onclick="bukaCheckPoint1()" style="white-space: nowrap;">🔓 Selesaikan Check-Point 1</button>
+  <p id="status-cp1" hidden style="color:var(--secondary); font-weight:700; margin-top:.5rem; font-size:0.9rem;">
+    ✅ Check-Point 1 Selesai! Bagian B di bawah sudah terbuka.
+  </p>
+</div>
+
+<hr style="border:none;border-top:2px solid var(--border);margin:2.5rem 0;">
+
+<!-- WAPPER BAGIAN B (TERKUNCI SECARA DEFAULT) -->
+<div id="bagian-b-wrapper" style="opacity: 0.35; pointer-events: none; filter: grayscale(90%); transition: all 0.5s ease;">
+  <h2 id="bagian-b-title">Bagian B — Bongkar Penutup Atap Gazebo</h2>
+  <p>Bantu Pak Budi membongkar atap menjadi jaring-jaring seng dan triplek yang datar. Perhatikan: ada 2 jenis potongan, yaitu 4 segitiga (sisi miring atap) dan 1 persegi (alas atau plafon).</p>
+  <div class="answer-row" style="flex-direction:column; align-items:stretch;">
+    <label for="input-prediksi-jaring">Sebelum melihat animasinya, coba tebak dulu: kalau atap ini dibongkar, jaring-jaringnya akan berbentuk seperti apa?</label>
+    <textarea id="input-prediksi-jaring" placeholder="Tidak ada jawaban salah di sini — ini cuma dugaan awalmu." style="min-height:50px;"></textarea>
+    <button class="btn-ghost" style="margin-top:.5rem; align-self:flex-start;" onclick="simpanPrediksi('luasjaring-bentuk','input-prediksi-jaring'); tampilkanCallback('luasjaring-bentuk','callback-prediksi-luasjaring')">Simpan Dugaan</button>
+  </div>
+  <p id="callback-prediksi-luasjaring" style="font-style:italic; color:var(--muted); border-left:3px solid var(--primary); padding-left:.75rem; margin:1rem 0;"></p>
+
+  <div class="ggb-frame"><div id="ggb-net"></div></div>
+  <div style="display:flex; align-items:center; gap:.75rem; margin:.25rem 0 .5rem;">
+    <label for="slider-jaring" style="font-weight:700; white-space:nowrap;">🏠 Buka atap:</label>
+    <input type="range" id="slider-jaring" min="0" max="1" step="0.01" value="0" oninput="aturJaring(this.value)" style="flex:1; min-width:0;">
+  </div>
+  <p style="font-family:var(--font-mono); font-size:.85rem; color:var(--muted); margin-top:-.5rem;">Potongannya: persegi alas 3 × 3 m 1 buah dan segitiga sama kaki (alas 3 m, tinggi sisi tegak hasil hitunganmu) 4 buah.</p>
+  <div style="display:flex; flex-wrap:wrap; gap:.75rem; margin:.5rem 0 1rem;">
+    <button class="btn-ghost" onclick="muatJaringKubus()">Muat ulang</button>
+    <button class="btn-primary" onclick="putarOtomatis()">▶ / ⏸ Putar Otomatis</button>
+  </div>
+
+  <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+
+  <h3>Langkah 1 — Berapa Tinggi Sisi Tegaknya?</h3>
+  <p>Pak Budi mengukur <strong>tinggi limas</strong> 2 m, yaitu dari puncak tegak lurus ke alas. Namun untuk memotong segitiga seng, ia butuh <strong>tinggi sisi tegak</strong>, yaitu tinggi segitiga di sisi miring. Potong limas lewat puncak dan tengah alas, maka terlihat segitiga siku-siku ini:</p>
+  <svg viewBox="0 0 290 170" role="img" aria-label="Segitiga siku-siku: sisi tegak 2 meter (tinggi limas), sisi mendatar 1,5 meter (setengah alas), sisi miring ditanyakan (tinggi sisi tegak)" style="width:100%; max-width:340px; display:block; margin:.5rem auto;">
+    <polygon points="90,20 90,130 172,130" fill="#C9EEE8" stroke="#197269" stroke-width="2" stroke-linejoin="round"/>
+    <polyline points="90,120 100,120 100,130" fill="none" stroke="#197269" stroke-width="1.5"/>
+    <text x="84" y="72" text-anchor="end" font-size="11" font-weight="700" style="fill:var(--ink)">tinggi limas</text>
+    <text x="84" y="86" text-anchor="end" font-size="12" font-weight="800" style="fill:var(--ink)">2 m</text>
+    <text x="131" y="148" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--ink)">setengah alas 1,5 m</text>
+    <text x="144" y="66" text-anchor="start" font-size="11" font-weight="800" fill="#B35900">tinggi sisi tegak = ?</text>
+  </svg>
+  <div class="answer-row">
+    <label for="input-ts">Tinggi sisi tegak = <input type="text" id="input-ts" size="5" inputmode="decimal" autocomplete="off"> m</label>
+    <button class="btn-primary" onclick="cekTinggiSisi()">Cek Jawaban</button>
+  </div>
+  <p class="feedback" id="feedback-ts" hidden></p>
+
+  <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+
+  <h3>Langkah 2 — Menemukan Pola Penutup Paling Hemat untuk Pak Budi</h3>
+  <p>Seng dan triplek dipotong dari <strong>lembaran persegi panjang</strong>. Kamu punya 5 potongan berukuran asli. Alas sudah ada di tengah papan. Sambungkan 4 segitiga ke tepi yang tepat sampai menjadi jaring-jaring atap, lalu cari susunan yang muat di <strong>lembaran paling kecil</strong>!</p>
+  <p style="font-size:.9rem; color:var(--muted); text-align:center;">Segitiga sudah terpilih. Ketuk tepi putus-putus yang mau disambung, dan segitiga akan terbentang di tepi itu. Pakai "Lepas yang Terakhir" untuk mundur satu langkah. 1 petak = 1 m.</p>
+  <div id="tray-potongan" style="display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; align-items:center; margin:1rem 0;"></div>
+  <div style="overflow-x:auto;"><div id="papan-potong"></div></div>
+  <div class="answer-row" style="justify-content:center; flex-direction:column; align-items:center;">
+    <p id="status-kotak" style="font-family:var(--font-mono); font-size:.9rem; color:var(--muted); margin:0 0 .5rem;">Potongan terpasang: 1 / 5</p>
+    <div style="display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center;">
+      <button class="btn-ghost" onclick="lepasTerakhir()">↩ Lepas yang Terakhir</button>
+      <button class="btn-ghost" onclick="resetGrid()">Bersihkan Papan</button>
+      <button class="btn-primary" onclick="cekJaringJaring()">Cek Bentuknya</button>
+    </div>
+    <p class="feedback" id="feedback-grid" hidden style="max-width:400px; text-align:center; margin-top:1rem;"></p>
+    <p id="catatan-karton" class="hint-level" style="max-width:520px; margin:1rem auto 0; text-align:center;" role="status" aria-live="polite"></p>
+  </div>
+
+<!-- KARTU CHECK-POINT 2 -->
+<div style="background:var(--warn-bg); border:2px dashed var(--accent); border-radius:var(--radius); padding:1.25rem; margin:2.5rem 0 2rem; text-align:center;">
+  <h4 style="margin:0 0 .4rem; color:var(--accent-dark); font-size:1.1rem;">📍 Check-Point 2: Diskusi Jaring-jaring Penutup Atap</h4>
+  <p style="margin:0 0 .8rem; font-size:0.9rem; color:var(--muted);">
+    Pastikan kamu dan kelompokmu sudah sepakat mengenai pola jaring-jaring hemat bahan sebelum membuka Bagian C!
+  </p>
+  <button class="btn-primary" id="btn-cp2" onclick="bukaCheckPoint2()" style="white-space: nowrap;">🔓 Selesaikan Check-Point 2</button>
+  <p id="status-cp2" hidden style="color:var(--secondary); font-weight:700; margin-top:.5rem; font-size:0.9rem;">
+    ✅ Check-Point 2 Selesai! Bagian C di bawah sudah terbuka.
+  </p>
+</div>
+
+<hr style="border:none;border-top:2px solid var(--border);margin:2.5rem 0;">
+
+<!-- WRAPPER BAGIAN C (TERKUNCI SECARA DEFAULT) -->
+<div id="bagian-c-wrapper" style="opacity: 0.35; pointer-events: none; filter: grayscale(90%); transition: all 0.5s ease;">
+  <h2 id="bagian-c-title">Bagian C — Isi &amp; Volume Atap Gazebo</h2>
+
+  <!-- INPUT PREDIKSI VOLUME -->
+  <div class="answer-row" style="flex-direction:column; align-items:stretch;">
+    <label for="input-prediksi-volume" style="font-weight:700;">Dugaan Awal Volume:</label>
+    <p style="margin:.25rem 0 .5rem; font-size:0.9rem; color:var(--muted);">
+      Bayangkan sebuah limas dan sebuah balok yang alasnya sama persis dan tingginya sama. Menurutmu, berapa bagian dari ruang balok itu yang terisi oleh limas?
+    </p>
+    <textarea id="input-prediksi-volume" placeholder="Tuliskan dugaanmu di sini (misal: setengahnya karena ...)" style="min-height:55px;"></textarea>
+    <button class="btn-ghost" style="margin-top:.5rem; align-self:flex-start;" onclick="simpanPrediksi('volume-isi','input-prediksi-volume'); tampilkanCallback('volume-isi','callback-prediksi-volume')">Simpan Dugaan</button>
+  </div>
+  <p id="callback-prediksi-volume" style="font-style:italic; color:var(--muted); border-left:3px solid var(--primary); padding-left:.75rem; margin:1rem 0;"></p>
+
+  <!-- LANGKAH 1 -->
+  <div style="margin: 1.5rem 0; padding: 1.5rem; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);">
+    <h3 style="margin-top: 0; color: var(--primary);">Langkah 1: Tiga Limas Mengisi Satu Kubus</h3>
+    <p>Sebuah kubus bersisi 3 m dibagi menjadi <strong>3 limas yang bentuknya sama persis</strong>. Puncak ketiganya bertemu di satu sudut kubus. Geser slider untuk memisahkan ketiga limas itu.</p>
+    <div class="ggb-frame"><div id="ggb-tiga"></div></div>
+    <div style="display:flex; align-items:center; gap:.75rem; margin:.25rem 0 .5rem;">
+      <label for="slider-pisah" style="font-weight:700; white-space:nowrap;">🧊 Pisahkan:</label>
+      <input type="range" id="slider-pisah" min="0" max="1" step="0.01" value="0" oninput="aturPisah(this.value)" style="flex:1; min-width:0;">
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:.75rem; margin:.5rem 0 1rem;">
+      <button class="btn-ghost" onclick="muatTigaLimas()">Muat ulang</button>
+    </div>
+
+    <p><strong>a.</strong> Berapa volume kubus bersisi 3 m?</p>
+    <div class="answer-row">
+      <input type="text" id="ans-kubus" placeholder="... m³" inputmode="decimal" autocomplete="off" style="width: 100px; text-align: center;">
+      <button class="btn-primary" onclick="cekVolLimas(1)">Cek</button>
+    </div>
+    <p id="feedback-kubus" class="feedback" hidden></p>
+
+    <p style="margin-top:1rem;"><strong>b.</strong> Kubus itu berisi 3 limas yang sama. Berapa volume <em>satu</em> limas?</p>
+    <div class="answer-row">
+      <input type="text" id="ans-satu" placeholder="... m³" inputmode="decimal" autocomplete="off" style="width: 100px; text-align: center;">
+      <button class="btn-primary" onclick="cekVolLimas(2)">Cek</button>
+    </div>
+    <p id="feedback-satu" class="feedback" hidden></p>
+
+    <p style="margin-top:1rem;"><strong>c.</strong> Alas tiap limas berupa persegi 3 × 3 m (luas 9 m²) dan tingginya 3 m. Lengkapi: volume limas = <input type="text" id="ans-pecahan" size="5" placeholder="..." autocomplete="off" style="text-align:center;"> × luas alas × tinggi. (Boleh ditulis pecahan, misalnya 1/4.)</p>
+    <div class="answer-row">
+      <button class="btn-primary" onclick="cekVolLimas(3)">Cek</button>
+    </div>
+    <p id="feedback-pecahan" class="feedback" hidden></p>
+  </div>
+
+  <hr style="border:none;border-top:2px solid var(--border);margin:2.5rem 0;">
+
+  <!-- LANGKAH 2: VOLUME ATAP & SKALA (terkunci sampai Langkah 1 selesai) -->
+  <div id="langkah2-limas" style="opacity:.4; pointer-events:none; transition:opacity .4s ease;">
+  <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Langkah 2: Volume Atap Pak Budi &amp; Skala Ukuran</h3>
+  <p>Rumus tadi berlaku untuk limas dengan alas dan tinggi berapa pun. Sekarang pakai untuk atap gazebo Pak Budi: alas persegi 3 × 3 m dan tinggi limas 2 m.</p>
+  <div class="answer-row">
+    <label for="ans-gazebo">Volume ruang di bawah atap = <input type="text" id="ans-gazebo" size="5" inputmode="decimal" autocomplete="off" style="text-align:center;"> m³</label>
+    <button class="btn-primary" onclick="cekVolLimas(4)">Cek</button>
+  </div>
+  <p id="feedback-gazebo" class="feedback" hidden></p>
+
+  <!-- 2A. TABEL TARGET PENGAMATAN -->
+  <div style="background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:1.25rem; margin:1.5rem 0;">
+    <h4 style="margin-top:0; color:var(--primary); font-size:1.1rem;">Eksplorasi: Membesar Berapa Kali Lipat?</h4>
+    <p style="font-size:0.95rem; line-height:1.6; margin-bottom:1rem;">Atap dalam simulasi berukuran <strong>alas (3 × k) × (3 × k) m dan tinggi (2 × k) m</strong>, dengan k = faktor skala. Coba beberapa nilai k (0,5 sampai 4), lalu nilai k yang dua kali lipatnya. Baca luas permukaan dan volumenya dari simulasi, lalu catat.</p>
+    <div id="tabel-proporsional" style="overflow-x:auto;"></div>
+  </div>
+
+  <!-- 2B. SIMULASI GEOGEBRA -->
+  <div class="geogebra-block" style="margin:1.5rem 0;">
+    <div class="answer-row">
+      <label for="input-rusuk-custom">Coba ganti faktor skala k (0,5–4):</label>
+      <input type="text" id="input-rusuk-custom" size="4" value="1" inputmode="decimal">
+      <button class="btn-ghost" onclick="terapkanRusuk()">Terapkan Ukuran</button>
+    </div>
+
+    <div class="ggb-frame"><div id="ggb-volume"></div></div>
+    <p class="ggb-caption">Limas (biru tua) berada di dalam balok pembungkusnya (oranye tipis). Jika tampilan kosong, klik tombol di bawah untuk memuat ulang.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:.75rem; margin:.5rem 0 1rem;">
+      <button class="btn-ghost" onclick="muatVolumeKubus()">Muat ulang</button>
+    </div>
+
+    <p id="volume-live" style="font-family:var(--font-mono); font-size:.9rem; color:var(--primary); font-weight:600; margin-top:.75rem;"></p>
+    <p id="volume-live-satuan" style="font-family:var(--font-mono); font-size:.85rem; color:var(--muted); margin-top:.25rem;"></p>
+    <p id="luas-live" style="font-family:var(--font-mono); font-size:.9rem; color:var(--accent-dark); font-weight:600; margin-top:.5rem;"></p>
+
+  <!-- 2C. PENEMUAN POLA HUBUNGAN -->
+  <div style="background:var(--warn-bg); border-left:4px solid var(--primary); padding:1.25rem; border-radius:0 var(--radius-sm) var(--radius-sm) 0; margin:2rem 0;">
+    <h4 style="margin-top:0; color:var(--primary); font-size:1.1rem;">💡 Penemuan Pola Hubungan</h4>
+    <p style="font-size:0.95rem; margin-bottom:1rem;">Berdasarkan data tabel yang sudah kamu lengkapi dari pengamatan simulasi di atas:</p>
+
+    <div class="answer-row" style="font-size:0.95rem; line-height:1.8;">
+      <span>Polaku: tiap ukuran (alas dan tinggi) dua kali lipat, luas permukaan menjadi</span>
+      <input type="text" id="prop-simpul-luas" size="3" placeholder="..." inputmode="numeric" style="text-align:center;">
+      <span>kali lipat, dan volume menjadi</span>
+      <input type="text" id="prop-simpul-volume" size="3" placeholder="..." inputmode="numeric" style="text-align:center;">
+      <span>kali lipat.</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:0.75rem;">
+      <button class="btn-primary" onclick="cekPola()">Cek Pola</button>
+      <button class="btn-ghost" onclick="simpanCatatanProporsional()">Simpan Catatan Pola</button>
+    </div>
+    <p class="feedback" id="feedback-pola" hidden></p>
+    <p class="journal-status" id="status-catatan-prop" hidden></p>
+  </div>
+
+  <div class="lkpd-prompt">
+    <strong>⭐ Ekstra:</strong> Jika <em>hanya tinggi limasnya</em> yang dua kali lipat (alas 3 × 3 m tetap), volume menjadi
+    <input type="text" id="ekstra-tinggi" size="3" inputmode="numeric" style="text-align:center;"> kali lipat.
+    <button class="btn-ghost" onclick="cekEkstraTinggi()">Cek</button>
+    <p class="feedback" id="feedback-ekstra-tinggi" hidden></p>
+  </div>
+  </div>
+  </div>
+  <div>
+
+  <!-- KARTU CHECK-POINT 3 / NAVIGASI SELESAI -->
+  <div style="background:var(--surface); border:2px solid var(--secondary); border-radius:var(--radius); padding:1.5rem; text-align:center; margin-top:2.5rem;">
+    <h4 style="margin:0 0 .4rem; color:var(--secondary); font-size:1.1rem;">📍 Check-Point 3: Akhir Penyelidikan</h4>
+    <p style="margin:0 0 1rem; font-size:0.9rem; color:var(--muted);">
+      Hebat! Kamu dan kelompokmu telah menyelesaikan seluruh rangkaian penyelidikan rangka, jaring-jaring, dan volume atap gazebo Pak Budi.
+    </p>
+    <!-- UBAH MENJADI: -->
+    <button class="btn-primary" onclick="selesaikanPenyelidikan()">Lanjut: Pengembangan Hasil →</button>
+  </div>
+</div>
+</div>
+</section>
+</div>
+
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<script>
+  var ggbApiUnsur = null;
+    // ===== Pembantu aksesibilitas & layar HP =====
+    function pusatkanGgb(api, titik) {
+    api.evalCommand('CenterView(' + titik + ')');
+    setTimeout(function () { try { api.evalCommand('CenterView(' + titik + ')'); } catch (e) {} }, 500);
+  }
+    function lebarGgb(id, maks) {
+    var el = document.getElementById(id);
+    var w = el && el.clientWidth;
+    if (!w) w = window.innerWidth - 40;      // wadah masih tersembunyi: pakai lebar layar
+    return Math.max(260, Math.min(w, maks));
+  }
+
+  function tampilPesan(teks) {
+    var el = document.getElementById('pesan-global');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'pesan-global';
+      el.setAttribute('role', 'alert');
+      el.style.cssText = 'position:fixed; left:50%; bottom:1rem; transform:translateX(-50%); width:max-content; max-width:92vw; background:#7a2e00; color:#fff; padding:.75rem 1rem; border-radius:10px; font-weight:600; z-index:1000; box-shadow:0 4px 14px rgba(0,0,0,.25); cursor:pointer;';
+      el.onclick = function () { el.hidden = true; };
+      document.body.appendChild(el);
+    }
+    el.textContent = teks + ' (ketuk untuk menutup)'; el.hidden = false;
+    clearTimeout(el._t); el._t = setTimeout(function () { el.hidden = true; }, 10000);
+  }
+
+  // Di layar sentuh, aplet 3D bisa "menjebak" gulir halaman. Tombol ini menguncinya.
+  function lindungiGulir(idWadah, awalTerkunci) {
+    if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
+    var wadah = document.getElementById(idWadah), idTombol = 'kunci-' + idWadah;
+    if (!wadah || document.getElementById(idTombol)) return;
+    var tombol = document.createElement('button');
+    tombol.type = 'button'; tombol.id = idTombol; tombol.className = 'btn-ghost';
+    tombol.style.cssText = 'display:block; margin:.5rem auto;';
+    function atur(kunci) {
+      wadah.style.pointerEvents = kunci ? 'none' : 'auto';
+      tombol.textContent = kunci ? '👆 Aktifkan putar 3D' : '🔒 Kunci agar bisa menggulir halaman';
+    }
+    tombol.onclick = function () { atur(wadah.style.pointerEvents !== 'none'); };
+    wadah.parentNode.insertAdjacentElement('afterend', tombol);
+    atur(!!awalTerkunci);
+  }
+  /* ===== Bagian A: Inventaris Kerangka (titik, rusuk, sisi) ===== */
+var ggbApiUnsur = null, modeUnsur = 'titik', tampilanPadat = true;
+var UNSUR = { titik: {}, rusuk: {}, sisi: {} };
+var TITIK_N = ['A','B','C','D','E'];
+var TITIK_XYZ = { A:[-15,-15,0], B:[15,-15,0], C:[15,15,0], D:[-15,15,0], E:[0,0,20] };   // 1 satuan GeoGebra = 0,1 m; E = puncak
+var RUSUK_N = ['AB','BC','CD','DA','AE','BE','CE','DE'];
+var SISI_N = ['ABCD','ABE','BCE','CDE','DAE'];
+var JENIS_RUSUK = {
+  miring:  { isi: ['AE','BE','CE','DE'], teks: 'Rusuk miring: 4 batang, masing-masing sekitar 2,9 m. Inilah yang menyalurkan beban atap dan air hujan dari puncak ke pojok, lalu ke tanah, jadi paling perlu kuat.' },
+  alas:    { isi: ['AB','BC','CD','DA'], teks: 'Rusuk alas: 4 batang, masing-masing 3 m. Membentuk bingkai persegi yang menahan kaki atap agar tidak melebar.' }
+};
+function fmtM(v) { return String(Math.round(v * 100) / 100).replace('.', ','); }
+function jarakM(p, q) {   // jarak dalam meter, dibulatkan ke 0,1 m (ukuran yang dijual toko)
+  var a = TITIK_XYZ[p], b = TITIK_XYZ[q];
+  return Math.round(Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2))) / 10;
+}
+function ukuranSisi(n) {   // segitiga: ketiga sisi; persegi: dua ukuran
+  var s = [];
+  for (var i = 0; i < n.length; i++) s.push(jarakM(n[i], n[(i + 1) % n.length]));
+  if (n.length === 3) return 'segitiga ' + s.sort(function (a, b) { return b - a; }).map(fmtM).join(' · ');
+  return fmtM(Math.max(s[0], s[1])) + ' × ' + fmtM(Math.min(s[0], s[1]));
+}
+
+function namaObj(jenis, n) { return jenis === 'titik' ? n : (jenis === 'rusuk' ? 'r' : 's') + n; }
+function infoUnsur(teks) { var el = document.getElementById('identifikasi-info'); if (el) el.textContent = teks; }
+function hitungUnsur() {
+  ['titik', 'rusuk', 'sisi'].forEach(function (k) {
+    var el = document.getElementById('cnt-' + k);
+    if (el) el.textContent = Object.keys(UNSUR[k]).length;
+  });
+}
+
+var WARNA_PILIH = { titik: [142, 68, 173], rusuk: [255, 159, 28], sisi: [52, 101, 235] };   // ungu, oranye, biru
+
+function gayaUnsur(jenis, n) {
+  var api = ggbApiUnsur; if (!api) return;
+  var on = !!UNSUR[jenis][n], o = namaObj(jenis, n), w = WARNA_PILIH[jenis];
+  if (jenis === 'titik') {
+    api.setColor(o, on ? w[0] : 30, on ? w[1] : 36, on ? w[2] : 48);
+    api.setPointSize(o, on ? 9 : 6);
+    api.setLabelVisible(o, on);
+  } else if (jenis === 'rusuk') {
+    api.setColor(o, on ? w[0] : 43, on ? w[1] : 58, on ? w[2] : 85);
+    api.setLineThickness(o, on ? 9 : 5);
+  } else {
+    api.setColor(o, on ? w[0] : 46, on ? w[1] : 196, on ? w[2] : 182);
+    api.setFilling(o, tampilanPadat ? 1 : 0.2);
+  }
+}
+
+function klikUnsur(jenis, n) {
+  if (jenis !== modeUnsur) {
+    infoUnsur('Ganti ke mode "' + { titik: 'Titik sudut', rusuk: 'Rusuk', sisi: 'Sisi' }[jenis] + '" dulu untuk memilih bagian ini.');
+    return;
+  }
+  if (UNSUR[jenis][n]) delete UNSUR[jenis][n]; else UNSUR[jenis][n] = true;
+  var on = !!UNSUR[jenis][n];
+  gayaUnsur(jenis, n);
+  hitungUnsur();
+  var ukuran = '';
+  if (jenis === 'rusuk') ukuran = fmtM(jarakM(n[0], n[1])) + ' m';
+  if (jenis === 'sisi') ukuran = ukuranSisi(n) + ' m';
+  if (ggbApiUnsur && jenis !== 'titik') {          // ukuran tampil langsung di kerangka
+    var o = namaObj(jenis, n);
+    ggbApiUnsur.setCaption(o, ukuran);
+    ggbApiUnsur.setLabelStyle(o, 3);
+    ggbApiUnsur.setLabelVisible(o, on);
+  }
+  if (jenis === 'titik') infoUnsur('Titik sudut ' + n + (on ? ': sambungan dipasang.' : ': dilepas.'));
+  else if (jenis === 'rusuk') infoUnsur('Rusuk ' + n + ' (' + ukuran + ')' + (on ? ': kayu dipasang.' : ': dilepas.'));
+  else infoUnsur('Sisi ' + n + ' (' + ukuran + ')' + (on ? ': penutup dipasang.' : ': dilepas.'));
+}
+
+function setModeUnsur(m) {
+  modeUnsur = m;
+  ['titik', 'rusuk', 'sisi'].forEach(function (k) {
+    var b = document.getElementById('mode-' + k);
+    if (b) b.className = (k === m) ? 'btn-primary' : 'btn-ghost';
+  });
+    infoUnsur({
+    titik: 'Klik titik sudut untuk memasang sambungan.',
+    rusuk: 'Klik rusuk untuk memasang kayu.',
+    sisi:  'Klik bagian tengah sisi untuk memasang penutup.'
+  }[m]);
+}
+
+function toggleTampilan() {
+  tampilanPadat = !tampilanPadat;
+  SISI_N.forEach(function (n) { gayaUnsur('sisi', n); });
+  var b = document.getElementById('btn-tampilan');
+  if (b) b.textContent = '👁 Tampilan: ' + (tampilanPadat ? 'Padat' : 'Tembus pandang');
+}
+
+function resetInventaris() { muatUlangKubus(); }
+
+function muatUlangKubus() {
+  UNSUR = { titik: {}, rusuk: {}, sisi: {} };
+  modeUnsur = 'titik'; tampilanPadat = true;
+  setModeUnsur('titik'); hitungUnsur();
+  var bt = document.getElementById('btn-tampilan'); if (bt) bt.textContent = '👁 Tampilan: Padat';
+  var params = {
+    appName: '3d', width: lebarGgb('ggb-cube', 900), height: window.innerWidth < 768 ? 380 : 560,
+    showToolBar: false, showAlgebraInput: false, showAlgebraView: false, showMenuBar: false,
+    showResetIcon: false, showGrid: false, showAxes: false, enableRightClick: false, borderColor: 'none',
+    appletOnLoad: function (api) {
+      ggbApiUnsur = api;
+      TITIK_N.forEach(function (n) {
+        api.evalCommand(n + '=(' + TITIK_XYZ[n].join(',') + ')');
+        api.setFixed(n, true, true);
+      });
+      SISI_N.forEach(function (n) { api.evalCommand('s' + n + '=Polygon(' + n.split('').join(',') + ')'); });
+      RUSUK_N.forEach(function (n) { api.evalCommand('r' + n + '=Segment(' + n[0] + ',' + n[1] + ')'); });
+      api.getAllObjectNames().forEach(function (o) {
+        if (/segment/.test(api.getObjectType(o)) && !/^r[A-H]{2}$/.test(o)) api.setVisible(o, false);
+        api.setLabelVisible(o, false);
+      });
+      TITIK_N.forEach(function (n) { gayaUnsur('titik', n); api.registerObjectClickListener(n, function () { klikUnsur('titik', n); }); });
+      RUSUK_N.forEach(function (n) { gayaUnsur('rusuk', n); api.registerObjectClickListener('r' + n, function () { klikUnsur('rusuk', n); }); });
+      SISI_N.forEach(function (n) { gayaUnsur('sisi', n); api.registerObjectClickListener('s' + n, function () { klikUnsur('sisi', n); }); });
+      api.setVisible('xAxis', false); api.setVisible('yAxis', false);
+      api.setVisible('zAxis', false); api.setVisible('xOyPlane', false);
+      pusatkanGgb(api, '(0,0,7)');
+      api.evalCommand('ZoomOut(6)');
+    }
+  };
+  document.getElementById('ggb-cube').innerHTML = '';
+  new GGBApplet(params, true).inject('ggb-cube');
+  lindungiGulir('ggb-cube', false);
+}
+
+function sorotJenisRusuk(j) {
+  var api = ggbApiUnsur; if (!api) return;
+  RUSUK_N.forEach(function (n) {
+    var di = JENIS_RUSUK[j].isi.indexOf(n) !== -1;
+    api.setColor('r' + n, di ? 46 : 200, di ? 196 : 200, di ? 182 : 200);
+    api.setLineThickness('r' + n, di ? 10 : 3);
+  });
+  var tambahan = '';
+  if (j === 'miring') {                       // menutup pertanyaan Fase 1 tentang jalur beban
+    var dugaan = localStorage.getItem('kubus_pemanasan');
+    tambahan = dugaan ? ' Dugaan awalmu tadi: "' + dugaan + '". Cocok?' : ' Cocok dengan dugaan awalmu di Fase 1?';
+  }
+  var el = document.getElementById('info-jenis-rusuk');
+  if (el) el.textContent = JENIS_RUSUK[j].teks + tambahan;
+}
+
+var KUNCI_PESANAN = {
+  titik: { 'cp-titik': 5 },
+  rusuk: { 'cp-p30': 4, 'cp-p29': 4 },
+  sisi:  { 'cp-k-seg': 4, 'cp-k-alas': 1 }
+};
+var NAMA_PESANAN = { 'cp-titik': 'sambungan sudut', 'cp-p30': 'kayu 3 m', 'cp-p29': 'kayu 2,9 m',
+                     'cp-k-seg': 'lembar segitiga', 'cp-k-alas': 'lembar persegi (plafon)' };
+var TOTAL_UNSUR = { titik: 5, rusuk: 8, sisi: 5 };
+var NAMA_JENIS = { titik: 'sambungan sudut', rusuk: 'kayu', sisi: 'lembar penutup' };
+
+function cekCatatanPesanan() {
+  var fb = document.getElementById('feedback-catatan'), salah = [], belum = [];
+  Object.keys(KUNCI_PESANAN).forEach(function (jenis) {
+    var adaSalah = false;
+    Object.keys(KUNCI_PESANAN[jenis]).forEach(function (id) {
+      var v = document.getElementById(id).value.trim();
+      if (!/^\d+$/.test(v) || parseInt(v, 10) !== KUNCI_PESANAN[jenis][id]) { salah.push(NAMA_PESANAN[id]); adaSalah = true; }
+    });
+    if (!adaSalah && Object.keys(UNSUR[jenis]).length < TOTAL_UNSUR[jenis]) belum.push(NAMA_JENIS[jenis]);
+  });
+  fb.hidden = false;
+  if (salah.length) {
+    fb.className = 'feedback feedback-retry';
+    fb.textContent = 'Belum tepat: ' + salah.join(', ') + '. Klik tiap rusuk dan sisi untuk melihat ukurannya, lalu kelompokkan.';
+    return;
+  }
+  if (belum.length) {
+    fb.className = 'feedback feedback-retry';
+    fb.textContent = 'Angkamu benar. Sekarang tandai semuanya di kerangka ya: ' + belum.join(', ') + '.';
+    return;
+  }
+  fb.className = 'feedback feedback-success';
+  fb.textContent = 'Tepat! Pesanan rangka: 5 sambungan, kayu 4 + 4 batang, penutup 4 + 1 lembar.';
+  state.catatanPesanan = {
+    titik: 5, rusuk: 8, sisi: 5, selesai: true,
+    pipa: { '3': 4, '2,9': 4 },
+    kain: { segitiga: 4, alas: 1 }
+  };
+  saveState(state);
+  var kj = document.getElementById('kotak-jenis-rusuk'); if (kj) kj.hidden = false;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  var c = state && state.catatanPesanan;
+  if (c && c.selesai) {
+    var P = c.pipa || {}, K = c.kain || {};
+    var isi = { 'cp-titik': c.titik, 'cp-p30': P['3'], 'cp-p29': P['2,9'],
+                'cp-k-seg': K.segitiga, 'cp-k-alas': K.alas };
+    Object.keys(isi).forEach(function (id) { var el = document.getElementById(id); if (el && isi[id]) el.value = isi[id]; });
+    var kj = document.getElementById('kotak-jenis-rusuk'); if (kj) kj.hidden = false;
+  }
+});
+
+
+  var ggbApiKamuflase = null;
+  var rusukTerpilih = [];
+  var modeSeleksiAktif = false;
+  var daftarRusukKubus = ['R1','R2','R3','R4','R5','R6','R7','R8'];
+  var daftarPengecoh = ['Seg1','Seg2','Seg3','Seg4','Seg5','Seg6','Seg7','Seg8'];
+
+      function muatKamuflase() {
+    var params = {
+      appName: '3d', perspective: '5', width: lebarGgb('ggb-kamuflase', 900), height: 400, showToolBar: false,
+      showAlgebraInput: false, showMenuBar: false, showResetIcon: false, showGrid: false,
+      showAxes: false, enableRightClick: false, borderColor: 'none',
+      appletOnLoad: function (api) {
+        ggbApiKamuflase = api;
+        api.setVisible('xAxis', false); api.setVisible('yAxis', false);
+        api.setVisible('zAxis', false); api.setVisible('xOyPlane', false);
+        api.evalCommand('P1=(-15,-15,0)'); api.evalCommand('P2=(15,-15,0)'); api.evalCommand('P3=(15,15,0)');
+        api.evalCommand('P4=(-15,15,0)'); api.evalCommand('P5=(0,0,20)');
+        for (var i = 1; i <= 5; i++) api.setVisible('P' + i, false);
+        // 8 rusuk asli: 4 rusuk alas (R1-R4) dan 4 rusuk miring ke puncak (R5-R8)
+        api.evalCommand('R1=Segment(P1,P2)'); api.evalCommand('R2=Segment(P2,P3)'); api.evalCommand('R3=Segment(P3,P4)'); api.evalCommand('R4=Segment(P4,P1)');
+        api.evalCommand('R5=Segment(P1,P5)'); api.evalCommand('R6=Segment(P2,P5)'); api.evalCommand('R7=Segment(P3,P5)'); api.evalCommand('R8=Segment(P4,P5)');
+        for (var a = 0; a < daftarRusukKubus.length; a++) {
+          api.setColor(daftarRusukKubus[a], 100, 100, 100);
+          api.setLineThickness(daftarRusukKubus[a], 4);
+          api.setLabelVisible(daftarRusukKubus[a], false);
+          api.registerObjectClickListener(daftarRusukKubus[a], 'klikRusukKamuflase');
+        }
+        api.evalCommand('Seg1 = Segment((-22,-20,-4), (22,20,24))');
+        api.evalCommand('Seg2 = Segment((-15,22,-4), (15,-22,22))');
+        api.evalCommand('Seg3 = Segment((0,-22,10), (0,22,10))');
+        api.evalCommand('Seg4 = Segment((-22,0,22), (22,0,-4))');
+        api.evalCommand('Seg5 = Segment((15,15,26), (-15,-15,-4))');
+        api.evalCommand('Seg6 = Segment((-22,15,24), (12,-22,-4))');
+        api.evalCommand('Seg7 = Segment((20,-12,14), (-20,14,0))');
+        api.evalCommand('Seg8 = Segment((-12,-22,20), (20,15,-4))');
+        for (var j = 0; j < daftarPengecoh.length; j++) {
+          api.setColor(daftarPengecoh[j], 100, 100, 100);
+          api.setLineThickness(daftarPengecoh[j], 4);
+          api.setLabelVisible(daftarPengecoh[j], false);
+          api.registerObjectClickListener(daftarPengecoh[j], 'klikPengecoh');
+        }
+        pusatkanGgb(api, '(0,0,8)');
+        api.evalCommand('ZoomOut(8)');
+      }
+    };
+    var ggbAppKamuflase = new GGBApplet(params, true);
+    document.getElementById('ggb-kamuflase').innerHTML = '';
+    ggbAppKamuflase.inject('ggb-kamuflase');
+    lindungiGulir('ggb-kamuflase', false);
+  }
+
+    function klikRusukKamuflase(namaObjek) {
+      if (!modeSeleksiAktif) return;
+      if (rusukTerpilih.includes(namaObjek)) return;
+      rusukTerpilih.push(namaObjek);
+      ggbApiKamuflase.setColor(namaObjek, 232, 163, 61);
+      ggbApiKamuflase.setLineThickness(namaObjek, 6);
+      document.getElementById('status-pencarian').textContent = 'Rusuk atap ditemukan: ' + rusukTerpilih.length + ' dari 8';
+      if (rusukTerpilih.length === 9) {
+          modeSeleksiAktif = false;
+          var fb = document.getElementById('feedback-persepsi');
+          fb.hidden = false;
+          fb.className = 'feedback feedback-success';
+          fb.textContent = 'HEBAT! Kamu menemukan ke-9 rusuk tendanya. Sama dengan catatan pipamu!';
+          pudarkanGarisPengecoh();
+          state.kamuflase = { selesai: true, menyerah: false, salah: state.kamuflaseSalah || 0 };
+          saveState(state);
+      }
+  }
+
+  function klikPengecoh(namaObjek) {
+      if (!modeSeleksiAktif) return;
+      state.kamuflaseSalah = (state.kamuflaseSalah || 0) + 1;
+      saveState(state);
+      var fb = document.getElementById('feedback-persepsi');
+      fb.hidden = false;
+      fb.className = 'feedback feedback-retry';
+      fb.textContent = 'Oops! Garis itu bukan rusuk tendanya. Coba amati lagi.';
+  }
+
+  function mulaiModeSeleksi() {
+      modeSeleksiAktif = true;
+      rusukTerpilih = [];
+      document.getElementById('grup-tombol-kamuflase').hidden = true;
+      document.getElementById('teks-tanya-kamuflase').textContent = 'Klik 8 garis yang membentuk kerangka atap tersebut.';
+      document.getElementById('status-pencarian').hidden = false;
+      document.getElementById('status-pencarian').textContent = 'Rusuk atap ditemukan: 0 dari 8';
+      document.getElementById('feedback-persepsi').hidden = true;
+  }
+
+  function menyerahKamuflase() {
+      state.kamuflase = { selesai: true, menyerah: true, salah: state.kamuflaseSalah || 0 };
+      saveState(state);
+      document.getElementById('grup-tombol-kamuflase').hidden = true;
+      document.getElementById('teks-tanya-kamuflase').textContent = 'Tidak apa-apa! Ini bentuk atap aslinya:';
+      var fb = document.getElementById('feedback-persepsi');
+      fb.hidden = false;
+      fb.className = 'feedback feedback-retry';
+      fb.textContent = 'Garis pengecoh sudah dipudarkan. Putar atap oranye ini agar terbiasa dengan bentuknya.';
+      if(ggbApiKamuflase) {
+          for(var i=0; i<daftarRusukKubus.length; i++){
+              ggbApiKamuflase.setColor(daftarRusukKubus[i], 232, 163, 61);
+              ggbApiKamuflase.setLineThickness(daftarRusukKubus[i], 5);
+          }
+          pudarkanGarisPengecoh();
+      }
+  }
+
+  function pudarkanGarisPengecoh() {
+      for(var i=0; i<daftarPengecoh.length; i++){
+          ggbApiKamuflase.setColor(daftarPengecoh[i], 220, 220, 220);
+          ggbApiKamuflase.setLineThickness(daftarPengecoh[i], 1);
+      }
+  }
+
+    window.addEventListener('load', function() {
+      muatUlangKubus();
+      muatKamuflase();
+      muatJaringKubus();
+      initGrid();
+      muatVolumeKubus();
+      initVisual();
+      buatTabelProporsional();
+  });
+
+  // 2. Tampilkan teks petunjuk di bawahGeoGebra
+  var petunjuk = document.getElementById('petunjuk-verifikasi');
+  if (petunjuk) {
+    petunjuk.hidden = false;
+  }
+
+  // 3. Scroll halus presisi ke elemen GeoGebra di atas
+  var targetGgb = document.getElementById('ggb-cube');
+  if (targetGgb) {
+    targetGgb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+    /* ===== BAGIAN B: LUAS PERMUKAAN & JARING-JARING ===== */
+  var ggbApiNet;
+        function muatJaringKubus() {
+    var params = {
+      appName: '3d', perspective: '5', width: lebarGgb('ggb-net', 900), height: window.innerWidth < 768 ? 380 : 600, showToolBar: false, showAlgebraInput: false,
+      showAlgebraView: false, showMenuBar: false, showResetIcon: false, showGrid: false,
+      showAxes: false, enableRightClick: false, borderColor: 'none',
+      appletOnLoad: function (api) {
+        ggbApiNet = api;
+        api.evalCommand('t=Slider(0,1,0.01)');
+        api.evalCommand('alas=Polygon((-1.5,-1.5,0),(1.5,-1.5,0),(1.5,1.5,0),(-1.5,1.5,0))');
+        api.evalCommand('limas=Pyramid(alas,(0,0,2))');
+        api.evalCommand('jaring=Net(limas,t)');
+        api.evalCommand('SetConditionToShowObject(limas,t<1)');
+        api.evalCommand('SetConditionToShowObject(alas,t<1)');
+        api.getAllObjectNames().forEach(function (o) { if (/point/.test(api.getObjectType(o))) api.setVisible(o, false); });
+        pusatkanGgb(api, '(0,0,0.8)');
+        api.evalCommand('ZoomOut(2.6)');
+        api.setColor('limas', 43, 58, 85);
+        api.setColor('jaring', 232, 163, 61);
+        api.setVisible('t', false);
+        api.registerObjectUpdateListener('t', function () { var s = document.getElementById('slider-jaring'); if (s) s.value = api.getValue('t'); });
+        api.setVisible('xAxis', false); api.setVisible('yAxis', false); api.setVisible('zAxis', false);
+      }
+    };
+    var ggbApp = new GGBApplet(params, true);
+    document.getElementById('ggb-net').innerHTML = '';
+    ggbApp.inject('ggb-net');
+  }
+
+    function aturJaring(v) {
+    if (!ggbApiNet) return;
+    if (ggbApiNet.isAnimationRunning()) ggbApiNet.stopAnimation();
+    ggbApiNet.setValue('t', parseFloat(v));
+  }
+
+  function putarOtomatis() {
+    if (!ggbApiNet) return;
+    if (ggbApiNet.isAnimationRunning()) {
+      ggbApiNet.stopAnimation();
+    } else {
+      if (ggbApiNet.getValue('t') >= 1) ggbApiNet.setValue('t', 0);
+      ggbApiNet.setAnimating('t', true);
+      ggbApiNet.startAnimation();
+    }
+  }
+
+    /* ===== Bagian B: jaring-jaring atap (limas segiempat; 1 satuan = 1 m) ===== */
+var TENDA_V = { A:[-1.5,-1.5,0], B:[1.5,-1.5,0], C:[1.5,1.5,0], D:[-1.5,1.5,0], E:[0,0,2] };   // E = puncak
+var TENDA_SISI = {
+  Alas:   { v: ['A','B','C','D'], tipe: 'alas' },
+  Depan:  { v: ['A','B','E'],     tipe: 'segitiga' },
+  Kanan:  { v: ['B','C','E'],     tipe: 'segitiga' },
+  Belakang: { v: ['C','D','E'],   tipe: 'segitiga' },
+  Kiri:   { v: ['D','A','E'],     tipe: 'segitiga' }
+};
+var TENDA_INFO = {
+  alas:     { nama: 'Alas',     ukuran: '3 × 3 m', warna: '#2EC4B6' },
+  segitiga: { nama: 'Segitiga', ukuran: 'alas 3 m', warna: '#FF9F1C' }
+};
+
+var tendaPasang = {}, tendaUrutan = [], tendaPilih = null, tendaLembarTampil = null, tendaMin = null;
+
+function tendaJarak(p, q) {
+  var a = TENDA_V[p], b = TENDA_V[q];
+  return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2));
+}
+function tendaTepi(nama) {
+  var v = TENDA_SISI[nama].v, r = [];
+  for (var i = 0; i < v.length; i++) r.push([v[i], v[(i + 1) % v.length]]);
+  return r;
+}
+function tendaTetangga(nama, u, v) {          // sisi lain yang memuat tepi u-v
+  var hasil = null;
+  Object.keys(TENDA_SISI).forEach(function (n) {
+    var s = TENDA_SISI[n].v;
+    if (n !== nama && s.indexOf(u) !== -1 && s.indexOf(v) !== -1) hasil = n;
+  });
+  return hasil;
+}
+function tendaPoli(nama, pts) { return TENDA_SISI[nama].v.map(function (k) { return pts[k]; }); }
+
+// Bentangkan sisi 'ke' lewat tepi u-v dari sisi 'dari' (sisi baru jatuh di seberang sisi lama)
+function tendaBentang(pasang, dari, u, v, ke) {
+  var P = pasang[dari], pu = P[u], pv = P[v];
+  var ex = pv[0] - pu[0], ey = pv[1] - pu[1], L = Math.sqrt(ex * ex + ey * ey);
+  ex /= L; ey /= L;
+  var cx = 0, cy = 0, n = 0;
+  Object.keys(P).forEach(function (k) { cx += P[k][0]; cy += P[k][1]; n++; });
+  cx /= n; cy /= n;
+  var nx = -ey, ny = ex;
+  if ((cx - pu[0]) * nx + (cy - pu[1]) * ny > 0) { nx = -nx; ny = -ny; }
+  var U = TENDA_V[u], V = TENDA_V[v];
+  var el = [V[0] - U[0], V[1] - U[1], V[2] - U[2]], l = Math.sqrt(el[0] * el[0] + el[1] * el[1] + el[2] * el[2]);
+  var hasil = {};
+  TENDA_SISI[ke].v.forEach(function (w) {
+    var W = TENDA_V[w], d = [W[0] - U[0], W[1] - U[1], W[2] - U[2]];
+    var a = (d[0] * el[0] + d[1] * el[1] + d[2] * el[2]) / l;
+    var b = Math.sqrt(Math.max(0, d[0] * d[0] + d[1] * d[1] + d[2] * d[2] - a * a));
+    hasil[w] = [pu[0] + a * ex + b * nx, pu[1] + a * ey + b * ny];
+  });
+  return hasil;
+}
+
+// Dua poligon cembung bertumpuk? (bersentuhan di tepi dianggap tidak bertumpuk)
+function tendaTumpang(A, B) {
+  var polis = [A, B];
+  for (var s = 0; s < 2; s++) {
+    var P = polis[s];
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i], q = P[(i + 1) % P.length];
+      var nx = p[1] - q[1], ny = q[0] - p[0], l = Math.sqrt(nx * nx + ny * ny);
+      nx /= l; ny /= l;
+      var a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+      A.forEach(function (t) { var d = t[0] * nx + t[1] * ny; if (d < a0) a0 = d; if (d > a1) a1 = d; });
+      B.forEach(function (t) { var d = t[0] * nx + t[1] * ny; if (d < b0) b0 = d; if (d > b1) b1 = d; });
+      if (a1 <= b0 + 1e-6 || b1 <= a0 + 1e-6) return false;
+    }
+  }
+  return true;
+}
+
+function tendaLuasPoli(poli) {
+  var a = 0;
+  for (var i = 0; i < poli.length; i++) { var p = poli[i], q = poli[(i + 1) % poli.length]; a += p[0] * q[1] - q[0] * p[1]; }
+  return Math.abs(a) / 2;
+}
+function tendaLuasTotal(pasang) {
+  var t = 0; Object.keys(pasang).forEach(function (n) { t += tendaLuasPoli(tendaPoli(n, pasang[n])); }); return t;
+}
+
+// Lembar persegi panjang terkecil (boleh miring) yang memuat seluruh pola
+function tendaLembar(pasang) {
+  var pts = [];
+  Object.keys(pasang).forEach(function (n) { Object.keys(pasang[n]).forEach(function (k) { pts.push(pasang[n][k]); }); });
+  pts.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  function silang(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+  var bawah = [], atas = [], i;
+  for (i = 0; i < pts.length; i++) { while (bawah.length >= 2 && silang(bawah[bawah.length - 2], bawah[bawah.length - 1], pts[i]) <= 1e-9) bawah.pop(); bawah.push(pts[i]); }
+  for (i = pts.length - 1; i >= 0; i--) { while (atas.length >= 2 && silang(atas[atas.length - 2], atas[atas.length - 1], pts[i]) <= 1e-9) atas.pop(); atas.push(pts[i]); }
+  atas.pop(); bawah.pop();
+  var hull = bawah.concat(atas), terbaik = null;
+  for (i = 0; i < hull.length; i++) {
+    var p = hull[i], q = hull[(i + 1) % hull.length];
+    var ex = q[0] - p[0], ey = q[1] - p[1], l = Math.sqrt(ex * ex + ey * ey);
+    if (l < 1e-9) continue;
+    ex /= l; ey /= l;
+    var nx = -ey, ny = ex, e0 = 1e9, e1 = -1e9, n0 = 1e9, n1 = -1e9;
+    hull.forEach(function (t) {
+      var de = t[0] * ex + t[1] * ey, dn = t[0] * nx + t[1] * ny;
+      if (de < e0) e0 = de; if (de > e1) e1 = de; if (dn < n0) n0 = dn; if (dn > n1) n1 = dn;
+    });
+    var luas = (e1 - e0) * (n1 - n0);
+    if (!terbaik || luas < terbaik.a - 1e-9) {
+      terbaik = { a: luas, p: Math.max(e1 - e0, n1 - n0), l: Math.min(e1 - e0, n1 - n0),
+        sudut: [[e0, n0], [e1, n0], [e1, n1], [e0, n1]].map(function (c) { return [c[0] * ex + c[1] * nx, c[0] * ey + c[1] * ny]; }) };
+    }
+  }
+  return terbaik;
+}
+
+function tendaAkar() { return { Alas: { A: [-1.5, 1.5], B: [1.5, 1.5], C: [1.5, -1.5], D: [-1.5, -1.5] } }; }
+
+// Semua cara membentangkan tenda (tanpa bertumpuk); dipakai untuk mencari lembar paling kecil
+function tendaHitungMin() {
+  var lihat = {}, terbaik = 1e9, jumlah = 0;
+  function kunci(p) {
+    return Object.keys(p).sort().map(function (n) {
+      return n + Object.keys(p[n]).sort().map(function (k) { return Math.round(p[n][k][0] * 1000) + ',' + Math.round(p[n][k][1] * 1000); }).join(';');
+    }).join('|');
+  }
+  function jelajah(p) {
+    var k = kunci(p); if (lihat[k]) return; lihat[k] = true;
+    if (Object.keys(p).length === 5) { jumlah++; var a = tendaLembar(p).a; if (a < terbaik) terbaik = a; return; }
+    Object.keys(p).forEach(function (n) {
+      tendaTepi(n).forEach(function (t) {
+        var ke = tendaTetangga(n, t[0], t[1]);
+        if (p[ke]) return;
+        var pts = tendaBentang(p, n, t[0], t[1], ke), poli = tendaPoli(ke, pts);
+        if (Object.keys(p).some(function (m) { return tendaTumpang(tendaPoli(m, p[m]), poli); })) return;
+        var q = {}; Object.keys(p).forEach(function (m) { q[m] = p[m]; }); q[ke] = pts; jelajah(q);
+      });
+    });
+  }
+  jelajah(tendaAkar());
+  return { min: terbaik, jumlah: jumlah };
+}
+
+function tendaPanjangTipe(tipe) {            // himpunan panjang tepi (dalam cm) milik satu jenis potongan
+  var nama = Object.keys(TENDA_SISI).filter(function (n) { return TENDA_SISI[n].tipe === tipe; })[0], h = {};
+  tendaTepi(nama).forEach(function (t) { h[Math.round(tendaJarak(t[0], t[1]) * 100)] = true; });
+  return h;
+}
+function tendaSisaTipe(tipe) {
+  var total = Object.keys(TENDA_SISI).filter(function (n) { return TENDA_SISI[n].tipe === tipe; }).length;
+  return total - tendaUrutan.filter(function (n) { return TENDA_SISI[n].tipe === tipe; }).length;
+}
+function tendaR(n) { return Math.round(n * 1000) / 1000; }
+
+function tendaGambar() {
+  var papan = document.getElementById('papan-potong'), tray = document.getElementById('tray-potongan');
+  if (!papan || !tray) return;
+  if (tendaPilih && tendaSisaTipe(tendaPilih) <= 0) tendaPilih = null;
+  var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  function lihat(t) { if (t[0] < minx) minx = t[0]; if (t[0] > maxx) maxx = t[0]; if (t[1] < miny) miny = t[1]; if (t[1] > maxy) maxy = t[1]; }
+  Object.keys(tendaPasang).forEach(function (n) { Object.keys(tendaPasang[n]).forEach(function (k) { lihat(tendaPasang[n][k]); }); });
+  if (tendaLembarTampil) tendaLembarTampil.sudut.forEach(lihat);
+  var cx = (minx + maxx) / 2, cy = (miny + maxy) / 2, half = Math.max(4.5, Math.max(maxx - minx, maxy - miny) / 2 + 0.9);
+  var s = '<svg viewBox="' + tendaR(cx - half) + ' ' + tendaR(cy - half) + ' ' + tendaR(2 * half) + ' ' + tendaR(2 * half) + '" role="img" ' +
+    'aria-label="Papan jaring-jaring atap, ' + tendaUrutan.length + ' dari 5 potongan terpasang. 1 petak = 1 meter." ' +
+    'style="width:100%; height:auto; max-width:620px; display:block; margin:0 auto; background:var(--surface); border:2px solid var(--border); border-radius:8px; touch-action:manipulation;">';
+  s += '<defs><pattern id="tenda-grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="var(--border)" stroke-width="0.02"/></pattern></defs>';
+  s += '<rect x="-60" y="-60" width="120" height="120" fill="url(#tenda-grid)"/>';
+  if (tendaLembarTampil) {
+    var sd = tendaLembarTampil.sudut;
+    s += '<polygon points="' + sd.map(function (p) { return tendaR(p[0]) + ',' + tendaR(p[1]); }).join(' ') + '" fill="none" stroke="#B35900" stroke-width=".07" stroke-dasharray=".25 .15"/>';
+  }
+  Object.keys(tendaPasang).forEach(function (n) {
+    var info = TENDA_INFO[TENDA_SISI[n].tipe], pts = tendaPoli(n, tendaPasang[n]), mx = 0, my = 0;
+    pts.forEach(function (p) { mx += p[0]; my += p[1]; });
+    mx /= pts.length; my /= pts.length;
+    s += '<polygon points="' + pts.map(function (p) { return tendaR(p[0]) + ',' + tendaR(p[1]); }).join(' ') + '" fill="' + info.warna + '" fill-opacity=".9" stroke="#0b3d38" stroke-width=".05" stroke-linejoin="round"/>';
+    s += '<text x="' + tendaR(mx) + '" y="' + tendaR(my + 0.07) + '" text-anchor="middle" font-size=".24" font-weight="800" fill="#0b3d38" font-family="sans-serif">' + info.nama.toUpperCase() + '</text>';
+    TENDA_SISI[n].v.forEach(function (k) {
+      var p = tendaPasang[n][k], dx = p[0] - mx, dy = p[1] - my, l = Math.sqrt(dx * dx + dy * dy) || 1;
+      s += '<text x="' + tendaR(p[0] + dx / l * 0.2) + '" y="' + tendaR(p[1] + dy / l * 0.2 + 0.07) + '" text-anchor="middle" font-size=".2" font-weight="700" fill="#0b3d38" opacity=".75" font-family="sans-serif">' + k + '</text>';
+    });
+  });
+  if (tendaUrutan.length < 5) {
+    Object.keys(tendaPasang).forEach(function (n) {
+      tendaTepi(n).forEach(function (t) {
+        var ke = tendaTetangga(n, t[0], t[1]);
+        if (tendaPasang[ke]) return;
+        var a = tendaPasang[n][t[0]], b = tendaPasang[n][t[1]], pos = tendaR(a[0]) + '" y1="' + tendaR(a[1]) + '" x2="' + tendaR(b[0]) + '" y2="' + tendaR(b[1]);
+        s += '<line x1="' + pos + '" stroke="#B35900" stroke-width="' + (tendaPilih ? '.1' : '.05') + '" stroke-dasharray=".18 .12" pointer-events="none"/>';
+        s += '<line x1="' + pos + '" stroke="transparent" stroke-width=".55" stroke-linecap="round" pointer-events="stroke" style="cursor:pointer" ' +
+          'data-dari="' + n + '" data-u="' + t[0] + '" data-v="' + t[1] + '" tabindex="0" role="button" aria-label="Tepi ' + fmtM(tendaJarak(t[0], t[1])) + ' m pada potongan ' + TENDA_INFO[TENDA_SISI[n].tipe].nama + '"/>';
+      });
+    });
+  }
+  s += '</svg>';
+  papan.innerHTML = s;
+
+  tray.innerHTML = '';
+  ['segitiga'].forEach(function (tipe) {
+    var sisa = tendaSisaTipe(tipe); if (sisa <= 0) return;
+    var info = TENDA_INFO[tipe], b = document.createElement('button');
+    b.type = 'button';
+    b.style.cssText = 'padding:.55rem .8rem; min-height:44px; border-radius:8px; font-size:.85rem; font-weight:800; color:#0b3d38; background:' + info.warna + '; border:' + (tendaPilih === tipe ? '4px solid var(--ink)' : '2px solid #0b3d38') + ';';
+    b.textContent = info.nama + ' (' + info.ukuran + ') · sisa ' + sisa;
+    b.setAttribute('aria-pressed', tendaPilih === tipe ? 'true' : 'false');
+    b.onclick = function () { tendaPilih = (tendaPilih === tipe) ? null : tipe; tendaGambar(); };
+    tray.appendChild(b);
+  });
+  var st = document.getElementById('status-kotak');
+  if (st) st.textContent = 'Potongan terpasang: ' + tendaUrutan.length + ' / 5' + (tendaUrutan.length === 5 ? ' (lengkap)' : ' (alas sudah di tengah)');
+}
+
+function initGrid() {
+  tendaPasang = tendaAkar(); tendaUrutan = ['Alas']; tendaPilih = 'segitiga'; tendaLembarTampil = null;
+  var papan = document.getElementById('papan-potong');
+  if (!papan) return;
+  papan.style.cssText = 'margin:1rem auto; max-width:620px;';
+  if (!papan.dataset.siap) {
+    papan.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-dari]') : null;
+      if (el) tendaKlikTepi(el.getAttribute('data-dari'), el.getAttribute('data-u'), el.getAttribute('data-v'));
+    });
+    papan.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var el = e.target.closest ? e.target.closest('[data-dari]') : null;
+      if (el) { e.preventDefault(); tendaKlikTepi(el.getAttribute('data-dari'), el.getAttribute('data-u'), el.getAttribute('data-v')); }
+    });
+    papan.dataset.siap = '1';
+  }
+  tendaGambar();
+}
+function resetGrid() { initGrid(); document.getElementById('feedback-grid').hidden = true; }
+
+function lepasTerakhir() {
+  if (tendaUrutan.length <= 1) { tampilkanFeedbackGrid('Hanya alas yang terpasang. Alas tidak perlu dilepas.', false); return; }
+  delete tendaPasang[tendaUrutan.pop()];
+  tendaLembarTampil = null;
+  document.getElementById('feedback-grid').hidden = true;
+  tendaGambar();
+}
+
+function tendaKlikTepi(dari, u, v) {
+  if (!tendaPilih) { tampilkanFeedbackGrid('Pilih dulu satu potongan di bawah papan, lalu ketuk tepi yang mau disambung.', false); return; }
+  var ke = tendaTetangga(dari, u, v);
+  if (!ke || tendaPasang[ke]) return;
+  var panjang = Math.round(tendaJarak(u, v) * 100);
+  if (TENDA_SISI[ke].tipe !== tendaPilih) {
+    if (!tendaPanjangTipe(tendaPilih)[panjang]) tampilkanFeedbackGrid('Tepi itu panjangnya ' + fmtM(panjang / 100) + ' m, sedangkan ' + TENDA_INFO[tendaPilih].nama.toLowerCase() + ' tidak punya tepi sepanjang itu.', false);
+    else tampilkanFeedbackGrid('Panjang tepinya cocok, tetapi di tepi itu atap sebenarnya bersambung dengan bentuk lain. Bayangkan atapnya dilipat kembali.', false);
+    return;
+  }
+  var pts = tendaBentang(tendaPasang, dari, u, v, ke), poli = tendaPoli(ke, pts);
+  if (Object.keys(tendaPasang).some(function (m) { return tendaTumpang(tendaPoli(m, tendaPasang[m]), poli); })) {
+    tampilkanFeedbackGrid('Kalau dibentangkan di tepi itu, potongannya menimpa potongan lain. Coba tepi lain atau lepas potongan terakhir.', false);
+    return;
+  }
+  document.getElementById('feedback-grid').hidden = true;
+  tendaPasang[ke] = pts; tendaUrutan.push(ke); tendaLembarTampil = null;
+  tendaGambar();
+  if (tendaUrutan.length === 5) cekJaringJaring();
+}
+
+function tampilkanCatatanKarton() {
+  var el = document.getElementById('catatan-karton'); if (!el) return;
+  var c = state && state.catatanKarton;
+  el.textContent = c
+    ? '📝 Catatan Bahan: lembar ' + fmtM(c.p) + ' × ' + fmtM(c.l) + ' m, terbuang ' + fmtM(c.sisa) + ' m².'
+    : '📝 Belum ada pola tercatat.';
+}
+
+function cekJaringJaring() {
+  if (tendaUrutan.length < 5) { tampilkanFeedbackGrid('Sambungkan dulu kelima potongan (sekarang ' + tendaUrutan.length + ' dari 5).', false); return; }
+  var lb = tendaLembar(tendaPasang), total = tendaLuasTotal(tendaPasang);
+  tendaLembarTampil = lb;
+  if (tendaMin === null) tendaMin = tendaHitungMin().min;
+  var lama = state.catatanKarton;
+  if (!lama || lb.a < lama.luas - 1e-6) {
+    state.catatanKarton = { p: tendaR(lb.p), l: tendaR(lb.l), luas: tendaR(lb.a), total: tendaR(total), sisa: tendaR(lb.a - total), selesai: true };
+    saveState(state);
+  }
+  tendaGambar(); tampilkanCatatanKarton();
+  var pesan = 'Pola valid! Lembar terkecil untuk pola ini ' + fmtM(lb.p) + ' × ' + fmtM(lb.l) + ' m (' + fmtM(lb.a) + ' m²), bahan terbuang ' + fmtM(lb.a - total) + ' m².';
+  pesan += (lb.a > tendaMin + 1e-6) ? ' Adakah susunan yang muat di lembar lebih kecil?' : ' Ini yang paling hemat!';
+  tampilkanFeedbackGrid(pesan, true);
+}
+document.addEventListener('DOMContentLoaded', tampilkanCatatanKarton);
+
+// Langkah 1: tinggi sisi tegak lewat Pythagoras (segitiga siku-siku: setengah alas 1,5 m dan tinggi limas 2 m)
+var tsSalah = 0;
+function cekTinggiSisi() {
+  var el = document.getElementById('input-ts'), fb = document.getElementById('feedback-ts');
+  if (!el || !fb) return;
+  var teks = el.value.trim().replace(/\s*m$/i, '').replace(',', '.');
+  var v = parseFloat(teks);
+  fb.hidden = false;
+  if (!teks || isNaN(v)) { fb.className = 'feedback feedback-retry'; fb.textContent = 'Tulis angkanya dulu ya, misalnya 2,5.'; return; }
+  if (Math.abs(v - 2.5) < 0.005) {
+    fb.className = 'feedback feedback-success';
+    fb.textContent = 'Tepat! 1,5² + 2² = 2,25 + 4 = 6,25, dan akarnya 2,5. Jadi tinggi sisi tegaknya 2,5 m. Ingat: ini berbeda dengan tinggi limas (2 m).';
+    state.tinggiSisi = { nilai: 2.5, selesai: true };
+    saveState(state);
+    return;
+  }
+  tsSalah++;
+  fb.className = 'feedback feedback-retry';
+  if (Math.abs(v - 2) < 0.005) fb.textContent = '2 m adalah tinggi limas (dari puncak tegak lurus ke alas). Yang dicari adalah tinggi segitiga di sisi miring, yaitu sisi terpanjang pada segitiga siku-siku di gambar.';
+  else if (Math.abs(v - 3.5) < 0.005) fb.textContent = 'Jangan dijumlahkan langsung (1,5 + 2). Pakai rumus Pythagoras: kuadratkan dulu kedua sisi, jumlahkan, lalu ambil akarnya.';
+  else fb.textContent = 'Belum tepat. Gunakan a² + b² = c² dengan a = 1,5 dan b = 2.' + (tsSalah >= 2 ? ' Petunjuk: hitung 1,5² + 2² dulu, lalu cari bilangan yang kuadratnya sama dengan hasil itu.' : '');
+}
+document.addEventListener('DOMContentLoaded', function () {
+  var c = state && state.tinggiSisi, el = document.getElementById('input-ts'), fb = document.getElementById('feedback-ts');
+  if (c && c.selesai && el && fb) {
+    el.value = '2,5'; fb.hidden = false; fb.className = 'feedback feedback-success';
+    fb.textContent = 'Tinggi sisi tegak = 2,5 m (sudah kamu hitung).';
+  }
+});
+  // FUNGSI CEK TERSAMBUNG (TETAP)
+  function cekTersambung(coords) {
+    if (coords.length === 0) return false;
+    var visited = new Set(), queue = [coords[0]];
+    visited.add(coords[0].r + ',' + coords[0].c);
+    while (queue.length > 0) {
+      var curr = queue.shift();
+      var nb = [{r:curr.r+1,c:curr.c},{r:curr.r-1,c:curr.c},{r:curr.r,c:curr.c+1},{r:curr.r,c:curr.c-1}];
+      nb.forEach(function (n) {
+        var nKey = n.r + ',' + n.c;
+        if (coords.some(function (x) { return x.r === n.r && x.c === n.c; }) && !visited.has(nKey)) {
+          visited.add(nKey); queue.push(n);
+        }
+      });
+    }
+    return visited.size === coords.length;
+  }
+
+  // FUNGSI TAMPILKAN FEEDBACK (TETAP)
+  function tampilkanFeedbackGrid(pesan, sukses) {
+    var fb = document.getElementById('feedback-grid');
+    fb.hidden = false;
+    fb.textContent = pesan;
+    fb.className = 'feedback ' + (sukses ? 'feedback-success' : 'feedback-retry');
+  }
+
+  /* ===== BAGIAN C: VOLUME LIMAS (kubus = 3 limas; atap Pak Budi: alas 3 × 3 m, tinggi 2 m, dikali faktor skala k) ===== */
+  var ggbApiVol, ggbApiTiga, rVol = 1;   // rVol = faktor skala k
+  function fmtK(v, d) { return String(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).replace('.', ','); }
+
+  // Langkah 1: kubus 3 × 3 × 3 m terdiri atas 3 limas kongruen (puncak bersama di sudut (3,3,3)); slider memisahkannya
+  function muatTigaLimas() {
+    var params = {
+      appName: '3d', perspective: '5', showAlgebraView: false, width: lebarGgb('ggb-tiga', 900), height: window.innerWidth < 768 ? 380 : 560, showToolBar: false, showAlgebraInput: false,
+      showMenuBar: false, showResetIcon: false, showGrid: false, showAxes: false,
+      enableRightClick: false, borderColor: 'none',
+      appletOnLoad: function (api) {
+        ggbApiTiga = api;
+        api.evalCommand('t=Slider(0,1,0.01)');
+        api.evalCommand('b1=Polygon((0,0,-2t),(3,0,-2t),(3,3,-2t),(0,3,-2t))');
+        api.evalCommand('L1=Pyramid(b1,(3,3,3-2t))');
+        api.evalCommand('b2=Polygon((-2t,0,0),(-2t,3,0),(-2t,3,3),(-2t,0,3))');
+        api.evalCommand('L2=Pyramid(b2,(3-2t,3,3))');
+        api.evalCommand('b3=Polygon((0,-2t,0),(3,-2t,0),(3,-2t,3),(0,-2t,3))');
+        api.evalCommand('L3=Pyramid(b3,(3,3-2t,3))');
+        api.getAllObjectNames().forEach(function (o) { if (/point/.test(api.getObjectType(o))) api.setVisible(o, false); });
+        pusatkanGgb(api, '(1.2,1.2,1.2)');
+        api.evalCommand('ZoomOut(2.2)');
+        api.setColor('L1', 46, 196, 182); api.setColor('L2', 255, 159, 28); api.setColor('L3', 74, 144, 226);
+        ['L1', 'L2', 'L3'].forEach(function (n) { api.setFilling(n, 0.65); });
+        api.setVisible('t', false);
+        api.registerObjectUpdateListener('t', function () { var s = document.getElementById('slider-pisah'); if (s) s.value = api.getValue('t'); });
+        api.setVisible('xAxis', false); api.setVisible('yAxis', false); api.setVisible('zAxis', false); api.setVisible('xOyPlane', false);
+      }
+    };
+    var ggbApp = new GGBApplet(params, true);
+    document.getElementById('ggb-tiga').innerHTML = '';
+    ggbApp.inject('ggb-tiga');
+    lindungiGulir('ggb-tiga', true);
+  }
+  function aturPisah(v) {
+    if (!ggbApiTiga) return;
+    ggbApiTiga.setValue('t', parseFloat(v));
+  }
+  function initVisual() { muatTigaLimas(); }
+
+  // Bagian dari Langkah 2: limas alas (3k × 3k) tinggi 2k di dalam balok pembungkusnya
+  function muatVolumeKubus() {
+    var params = {
+      appName: '3d', perspective: '5', showAlgebraView: false, width: lebarGgb('ggb-volume', 900), height: window.innerWidth < 768 ? 380 : 600, showToolBar: false, showAlgebraInput: false,
+      showMenuBar: false, showResetIcon: false, showGrid: false, showAxes: false,
+      enableRightClick: false, borderColor: 'none',
+      appletOnLoad: function (api) {
+        ggbApiVol = api;
+        api.evalCommand('k=' + rVol);
+        api.evalCommand('alas=Polygon((-1.5*k,-1.5*k,0),(1.5*k,-1.5*k,0),(1.5*k,1.5*k,0),(-1.5*k,1.5*k,0))');
+        api.evalCommand('kotak=Prism(alas,(-1.5*k,-1.5*k,2*k))');
+        api.evalCommand('limas=Pyramid(alas,(0,0,2*k))');
+        api.getAllObjectNames().forEach(function (n) { if (/point/.test(api.getObjectType(n))) api.setVisible(n, false); });
+        pusatkanGgb(api, '(0,0,' + (rVol * 0.9) + ')');
+        api.evalCommand('ZoomOut(' + (1.8 * rVol) + ')');
+        api.setColor('kotak', 232, 163, 61);
+        api.setColor('limas', 43, 58, 85);
+        api.setFilling('kotak', 0.12);
+        api.setFilling('limas', 0.7);
+        api.setVisible('xAxis', false); api.setVisible('yAxis', false);
+        api.setVisible('zAxis', false); api.setVisible('xOyPlane', false);
+        updateVolumeDisplay();
+      }
+    };
+    var ggbApp = new GGBApplet(params, true);
+    document.getElementById('ggb-volume').innerHTML = '';
+    ggbApp.inject('ggb-volume');
+    lindungiGulir('ggb-volume', true);
+  }
+  function updateVolumeDisplay() {
+    var k = rVol, a = 3 * k, h = 2 * k;
+    var el = document.getElementById('volume-live');
+    if (el) el.textContent = 'Volume atap (limas) saat k = ' + fmtK(k, 2) + ': ' + fmtK(a * a * h / 3, 2) + ' m³';
+    var elSatuan = document.getElementById('volume-live-satuan');
+    if (elSatuan) elSatuan.textContent = 'Alas ' + fmtK(a, 2) + ' × ' + fmtK(a, 2) + ' m (luas ' + fmtK(a * a, 2) + ' m²), tinggi limas ' + fmtK(h, 2) + ' m; balok pembungkus ' + fmtK(a * a * h, 2) + ' m³';
+    var elLuas = document.getElementById('luas-live');
+    if (elLuas) elLuas.textContent = 'Luas Permukaan Atap (4 segitiga + alas): ' + fmtK(24 * k * k, 2) + ' m²';
+  }
+  function terapkanRusuk() {
+    var k = parseFloat(String(document.getElementById('input-rusuk-custom').value).replace(',', '.'));
+    if (isNaN(k) || k < 0.5 || k > 4) { tampilPesan('Masukkan faktor skala antara 0,5 sampai 4 ya.'); return; }
+    rVol = k; muatVolumeKubus();
+  }
+
+  // Membaca jawaban angka: boleh desimal koma, pecahan a/b, atau ⅓
+  function bacaAngka(teks) {
+    var s = String(teks).trim().toLowerCase().replace(/\s+/g, '').replace(/m[³3²2]$/, '').replace(/m$/, '');
+    if (!s) return NaN;
+    if (s === '⅓') return 1 / 3;
+    if (s.indexOf('/') > 0) { var p = s.split('/'); var a = parseFloat(p[0].replace(',', '.')), b = parseFloat(p[1].replace(',', '.')); return (isNaN(a) || isNaN(b) || b === 0) ? NaN : a / b; }
+    return /^[0-9]*[.,]?[0-9]+$/.test(s) ? parseFloat(s.replace(',', '.')) : NaN;
+  }
+  function bukaLangkah2Limas(langsung) {
+    var el = document.getElementById('langkah2-limas'); if (!el) return;
+    el.style.opacity = '1'; el.style.pointerEvents = 'auto';
+  }
+  function tampilFb(id, ok, teks) {
+    var fb = document.getElementById(id); if (!fb) return;
+    fb.hidden = false; fb.className = 'feedback ' + (ok ? 'feedback-success' : 'feedback-retry'); fb.textContent = teks;
+  }
+  function cekVolLimas(tahap) {
+    if (!state.volumeLimas) state.volumeLimas = {};
+    var S = state.volumeLimas, id = ['', 'ans-kubus', 'ans-satu', 'ans-pecahan', 'ans-gazebo'][tahap], fbId = ['', 'feedback-kubus', 'feedback-satu', 'feedback-pecahan', 'feedback-gazebo'][tahap];
+    var v = bacaAngka(document.getElementById(id).value);
+    if (isNaN(v)) { tampilFb(fbId, false, 'Tulis angkanya dulu ya.'); return; }
+    function dekat(x) { return Math.abs(v - x) < 0.005; }
+    if (tahap === 1) {
+      if (dekat(27)) { S.kubus = true; tampilFb(fbId, true, 'Tepat! 3 × 3 × 3 = 27 m³.'); }
+      else if (dekat(9)) tampilFb(fbId, false, '9 adalah luas satu sisi kubus (m²). Volume kubus = sisi × sisi × sisi.');
+      else tampilFb(fbId, false, 'Belum tepat. Volume kubus = sisi × sisi × sisi, dengan sisi 3 m.');
+    } else if (tahap === 2) {
+      if (!S.kubus) { tampilFb(fbId, false, 'Selesaikan dulu bagian a ya.'); return; }
+      if (dekat(9)) { S.satu = true; tampilFb(fbId, true, 'Tepat! Tiga limas yang sama mengisi kubus 27 m³, jadi satu limas = 27 ÷ 3 = 9 m³.'); }
+      else if (dekat(27)) tampilFb(fbId, false, '27 m³ adalah volume seluruh kubus, yang berisi tiga limas. Satu limas hanya sebagian darinya.');
+      else if (dekat(13.5)) tampilFb(fbId, false, 'Kubusnya dibagi menjadi 3 limas yang sama, bukan 2. Coba bagi lagi.');
+      else tampilFb(fbId, false, 'Belum tepat. Kubus 27 m³ dibagi rata menjadi 3 limas yang sama.');
+    } else if (tahap === 3) {
+      if (!S.satu) { tampilFb(fbId, false, 'Selesaikan dulu bagian a dan b ya.'); return; }
+      if (Math.abs(v - 1 / 3) < 0.004) {
+        S.pecahan = true; S.selesai = true;
+        tampilFb(fbId, true, 'Tepat! ⅓ × 9 × 3 = 9 m³, sama dengan hasil bagian b. Jadi volume limas = ⅓ × luas alas × tinggi. Langkah 2 sudah terbuka.');
+        bukaLangkah2Limas();
+      } else if (dekat(3)) tampilFb(fbId, false, 'Satu limas adalah satu dari tiga bagian kubus, jadi bukan 3 kali. Tulis sebagai pecahan.');
+      else tampilFb(fbId, false, 'Belum tepat. Luas alas × tinggi = 9 × 3 = 27, padahal volume satu limas 9. Bilangan berapa yang dikalikan 27 untuk mendapat 9?');
+    } else {
+      if (!S.selesai) { tampilFb(fbId, false, 'Selesaikan dulu Langkah 1 ya.'); return; }
+      if (dekat(6)) { S.gazebo = true; tampilFb(fbId, true, 'Tepat! ⅓ × 9 × 2 = 6 m³.'); }
+      else if (dekat(18)) tampilFb(fbId, false, '9 × 2 = 18 adalah volume balok dengan alas dan tinggi yang sama. Volume limas hanya ⅓ nya.');
+      else if (dekat(9)) tampilFb(fbId, false, '9 m³ adalah hasil untuk limas bertinggi 3 m. Atap Pak Budi tingginya 2 m (bukan tinggi sisi tegak 2,5 m).');
+      else tampilFb(fbId, false, 'Belum tepat. Pakai volume limas = ⅓ × luas alas × tinggi, dengan luas alas 9 m² dan tinggi limas 2 m.');
+    }
+    saveState(state);
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var S = state && state.volumeLimas; if (!S) return;
+    function isi(id, fb, v, teks) { var e = document.getElementById(id); if (e) e.value = v; tampilFb(fb, true, teks); }
+    if (S.kubus) isi('ans-kubus', 'feedback-kubus', '27', 'Volume kubus = 27 m³ (sudah kamu hitung).');
+    if (S.satu) isi('ans-satu', 'feedback-satu', '9', 'Satu limas = 9 m³ (sudah kamu hitung).');
+    if (S.pecahan) isi('ans-pecahan', 'feedback-pecahan', '1/3', 'Volume limas = ⅓ × luas alas × tinggi.');
+    if (S.selesai) bukaLangkah2Limas();
+    if (S.gazebo) isi('ans-gazebo', 'feedback-gazebo', '6', 'Volume atap = 6 m³ (sudah kamu hitung).');
+  });
+
+    // Tabel eksplorasi proporsional (pengganti LKPD kertas)
+  function buatTabelProporsional() {
+    var el = document.getElementById('tabel-proporsional');
+    if (!el) return;
+    var saved = (state && state.proporsional) || {};
+    var td = 'style="padding:.3rem; border-bottom:1px solid var(--border);"';
+    var h = '<div class="tabel-scroll"><table style="border-collapse:collapse; width:100%; max-width:560px;">';
+    h += '<tr><th ' + td + '>Percobaan</th><th ' + td + '>Faktor skala k</th><th ' + td + '>Luas permukaan (m²)</th><th ' + td + '>Volume (m³)</th></tr>';
+    for (var t = 1; t <= 2; t++) {
+      ['a', 'b'].forEach(function (s) {
+        h += '<tr><td ' + td + '>' + t + (s === 'a' ? ' — ukuran awal' : ' — semua ukuran ×2') + '</td>';
+        [['r', 'faktor skala'], ['l', 'luas permukaan'], ['v', 'volume']].forEach(function (k) {
+          var id = 'prop-' + t + '-' + s + '-' + k[0];
+          h += '<td ' + td + '><input type="text" id="' + id + '" size="5" inputmode="decimal" value="' + (saved[id] || '') + '" style="padding:.4rem;" aria-label="Percobaan ' + t + ', ' + (s === 'a' ? 'ukuran awal' : 'ukuran dua kali lipat') + ', ' + k[1] + '"></td>';
+        });
+        h += '</tr>';
+      });
+    }
+    h += '</table></div>';
+    el.innerHTML = h;
+    ['prop-simpul-luas', 'prop-simpul-volume'].forEach(function (id) {
+      if (saved[id]) document.getElementById(id).value = saved[id];
+    });
+  }
+
+  function cekPola() {
+    var l = bacaAngka(document.getElementById('prop-simpul-luas').value), v = bacaAngka(document.getElementById('prop-simpul-volume').value);
+    if (isNaN(l) || isNaN(v)) { tampilFb('feedback-pola', false, 'Isi kedua isian dulu ya.'); return; }
+    if (l === 4 && v === 8) tampilFb('feedback-pola', true, 'Tepat! Ukuran ×2: luas permukaan ×2² = 4 kali lipat, volume ×2³ = 8 kali lipat. Luas dihitung dari dua ukuran (panjang × lebar), volume dari tiga ukuran. Cek: 24 → 96 dan 6 → 48.');
+    else if (l === 2 || v === 2 || v === 4) tampilFb('feedback-pola', false, 'Ukurannya dua kali lipat, tetapi luas dan volume tidak ikut hanya dua kali lipat. Lihat lagi perbandingan angka di tabelmu.');
+    else tampilFb('feedback-pola', false, 'Belum tepat. Bandingkan baris "ukuran awal" dengan baris "semua ukuran ×2" di tabelmu: luas permukaan dan volumenya menjadi berapa kali?');
+  }
+
+  function cekEkstraTinggi() {
+    var v = bacaAngka(document.getElementById('ekstra-tinggi').value), fb = document.getElementById('feedback-ekstra-tinggi');
+    fb.hidden = false;
+    if (v === 2) { fb.className = 'feedback feedback-success'; fb.textContent = 'Tepat! Hanya tinggi yang berubah, jadi alasnya tetap dan volume ⅓ × 9 × 4 = 12 m³, yaitu 2 kali lipat dari 6. Kalau semua ukuran dua kali lipat, volume jadi 8 kali lipat.'; }
+    else { fb.className = 'feedback feedback-retry'; fb.textContent = 'Belum tepat. Luas alasnya tetap 9 m², hanya tinggi limas yang menjadi 4 m. Hitung volumenya, lalu bandingkan dengan 6 m³.'; }
+  }
+
+  function simpanCatatanProporsional() {
+    var data = {};
+    var inputs = document.querySelectorAll('#tabel-proporsional input');
+    inputs.forEach(function (i) { data[i.id] = i.value; });
+    data['prop-simpul-luas'] = document.getElementById('prop-simpul-luas').value;
+    data['prop-simpul-volume'] = document.getElementById('prop-simpul-volume').value;
+    state.proporsional = data;
+    saveState(state);
+    var s = document.getElementById('status-catatan-prop');
+    s.hidden = false;
+    s.textContent = 'Tercatat di Lembar Pesanan.';
+  }
+
+function bukaCheckPoint1() {
+  if (!(state.catatanPesanan && state.catatanPesanan.selesai)) { tampilPesan('Isi dulu Lembar Pesanan dengan benar ya.'); return; }
+  if (!(state.rotWajib || state.rotLevel >= 2)) { tampilPesan('Selesaikan rotasi Level 1 dan 2 dulu ya.'); return; }
+  if (!(state.kamuflase && state.kamuflase.selesai)) { tampilPesan('Selesaikan Aktivitas 3 (temukan 8 rusuk) dulu ya.'); return; }
+  var wrapper = document.getElementById('bagian-b-wrapper');
+  var btn = document.getElementById('btn-cp1');
+  var status = document.getElementById('status-cp1');
+
+  // 1. Buka kuncian Bagian B
+  if (wrapper) {
+    wrapper.style.opacity = '1';
+    wrapper.style.pointerEvents = 'auto';
+    wrapper.style.filter = 'none';
+  }
+
+  // 2. Ubah status tombol
+  if (btn) {
+    btn.textContent = '✅ Check-Point 1 Selesai';
+    btn.style.backgroundColor = 'var(--secondary)';
+    btn.style.cursor = 'default';
+    btn.disabled = true;
+  }
+
+  if (status) status.hidden = false;
+
+  // 3. Simpan state progres
+  if (typeof state !== 'undefined') {
+    if (!state.checkpoints) state.checkpoints = {};
+    state.checkpoints.cp1 = true;
+    if (typeof saveState === 'function') saveState(state);
+  }
+
+  // 4. Scroll halus ke judul Bagian B
+  setTimeout(function() {
+    var bagianB = document.getElementById('bagian-b-title');
+    if (bagianB) bagianB.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+// Daftarkan fungsi ke window agar selalu bisa dipanggil onclick HTML
+window.bukaCheckPoint1 = bukaCheckPoint1;
+
+// Cek otomatis saat halaman dibuka kembali
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof state !== 'undefined' && state.checkpoints && state.checkpoints.cp1) {
+    var wrapper = document.getElementById('bagian-b-wrapper');
+    var btn = document.getElementById('btn-cp1');
+    var status = document.getElementById('status-cp1');
+    if (wrapper) {
+      wrapper.style.opacity = '1';
+      wrapper.style.pointerEvents = 'auto';
+      wrapper.style.filter = 'none';
+    }
+    if (btn) {
+      btn.textContent = '✅ Check-Point 1 Selesai';
+      btn.style.backgroundColor = 'var(--secondary)';
+      btn.disabled = true;
+    }
+    if (status) status.hidden = false;
+  }
+});
+
+function bukaCheckPoint2() {
+  var wrapper = document.getElementById('bagian-c-wrapper');
+  var btn = document.getElementById('btn-cp2');
+  var status = document.getElementById('status-cp2');
+
+  if (!(state.tinggiSisi && state.tinggiSisi.selesai)) { tampilPesan('Hitung dulu tinggi sisi tegaknya (Langkah 1) ya.'); return; }
+if (!(state.catatanKarton && state.catatanKarton.selesai)) { tampilPesan('Temukan dulu 1 jaring-jaring yang valid ya.'); return; }
+
+  if (wrapper) {
+    wrapper.style.opacity = '1';
+    wrapper.style.pointerEvents = 'auto';
+    wrapper.style.filter = 'none';
+  }
+
+  if (btn) {
+    btn.textContent = '✅ Check-Point 2 Selesai';
+    btn.style.backgroundColor = 'var(--secondary)';
+    btn.style.cursor = 'default';
+    btn.disabled = true;
+  }
+
+  if (status) status.hidden = false;
+
+  if (typeof state !== 'undefined') {
+    if (!state.checkpoints) state.checkpoints = {};
+    state.checkpoints.cp2 = true;
+    if (typeof saveState === 'function') saveState(state);
+  }
+
+  setTimeout(function() {
+    var bagianC = document.getElementById('bagian-c-title');
+    if (bagianC) bagianC.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+window.bukaCheckPoint2 = bukaCheckPoint2;
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof state !== 'undefined' && state.checkpoints && state.checkpoints.cp2) {
+    var wrapper = document.getElementById('bagian-c-wrapper');
+    var btn = document.getElementById('btn-cp2');
+    var status = document.getElementById('status-cp2');
+    if (wrapper) {
+      wrapper.style.opacity = '1';
+      wrapper.style.pointerEvents = 'auto';
+      wrapper.style.filter = 'none';
+    }
+    if (btn) {
+      btn.textContent = '✅ Check-Point 2 Selesai';
+      btn.style.backgroundColor = 'var(--secondary)';
+      btn.disabled = true;
+    }
+    if (status) status.hidden = false;
+  }
+});
+
+function selesaikanPenyelidikan() {
+  if (!(state.proporsional && state.proporsional['prop-simpul-luas'] && state.proporsional['prop-simpul-volume'])) { tampilPesan('Isi dan catat pola dulu ya.'); return; }
+  if (typeof state !== 'undefined') {
+    if (!state.checkpoints) state.checkpoints = {};
+    state.checkpoints.cp3 = true;
+    if (typeof saveState === 'function') saveState(state);
+  }
+  window.location.href = 'limas-hasil.html';
+}
+window.selesaikanPenyelidikan = selesaikanPenyelidikan;
+</script>
+
+<script>
+/* ===== Aktivitas 2: Rotasi Mental 3 Level (MR) — soal dibangkitkan otomatis ===== */
+var ROT_SISI = ['Atas', 'Bawah', 'Depan', 'Belakang', 'Kanan', 'Kiri'];   // pilihan jawaban
+var ROT_AWAL = ['Depan', 'Belakang', 'Kanan', 'Kiri', 'Bawah'];           // sisi atap yang bisa berlogo
+
+// Tiap operasi = pemetaan "logo ada di sisi X -> pindah ke sisi Y". Sisi yang tidak tercantum tidak berpindah.
+var ROT_OP = {
+  cw:  { teks: 'diputar 90° SEARAH jarum jam (dilihat dari atas)',
+         peta: { Depan: 'Kiri', Kiri: 'Belakang', Belakang: 'Kanan', Kanan: 'Depan' },
+         tip: 'Bayangkan jam dilihat dari atas, depan di posisi jam 6. Searah jarum jam: jam 6 → jam 9 (kiri) → jam 12 (belakang) → jam 3 (kanan).' },
+  ccw: { teks: 'diputar 90° BERLAWANAN arah jarum jam (dilihat dari atas)',
+         peta: { Depan: 'Kanan', Kanan: 'Belakang', Belakang: 'Kiri', Kiri: 'Depan' },
+         tip: 'Bayangkan jam dilihat dari atas, depan di posisi jam 6. Berlawanan arah jarum jam: jam 6 → jam 3 (kanan) → jam 12 (belakang) → jam 9 (kiri).' },
+  half: { teks: 'diputar 180° (setengah putaran) dilihat dari atas',
+         peta: { Depan: 'Belakang', Belakang: 'Depan', Kanan: 'Kiri', Kiri: 'Kanan' },
+         tip: 'Setengah putaran menukar sisi dengan sisi seberangnya: depan ↔ belakang dan kiri ↔ kanan. Alas tetap di bawah.' },
+  balik: { teks: 'dibalik terbalik 180° (puncak menghadap ke bawah, alas menghadap ke atas)',
+         peta: { Kanan: 'Kiri', Kiri: 'Kanan', Bawah: 'Atas', Atas: 'Bawah' },
+         tip: 'Balik atap seperti membalik telapak tangan: alas pindah ke atas, sisi kiri dan kanan bertukar tempat. Sisi depan dan belakang tetap di tempatnya.' }
+};
+
+var rotIdx = 0, rotSalah = 0, rotSoal = null;
+
+function rotAcak(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function rotKocok(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function rotTerap(op, sisi) { return ROT_OP[op].peta[sisi] || sisi; }
+function rotNamaSisi(s) { return s === 'Bawah' ? 'BAWAH (alas)' : s.toUpperCase(); }
+
+// Level 1: satu putaran mendatar. Level 2: setengah putaran atau dibalik. Level 3 (ekstra): dibalik + putaran, dua langkah.
+function rotBuatSoal(level) {
+  for (var coba = 0; coba < 200; coba++) {
+    var ops;
+    if (level === 0) ops = [rotAcak(['cw', 'ccw'])];
+    else if (level === 1) ops = [rotAcak(['half', 'balik'])];
+    else {
+      var p = rotAcak(['cw', 'ccw', 'half']);
+      ops = Math.random() < 0.5 ? ['balik', p] : [p, 'balik'];
+    }
+    var awal = rotAcak(ROT_AWAL), s = awal, jejak = [awal], valid = true;
+    ops.forEach(function (op) {
+      var n = rotTerap(op, s);
+      if (n === s) valid = false;       // setiap langkah harus benar-benar memindahkan logo
+      s = n; jejak.push(s);
+    });
+    if (valid && s !== awal) return { awal: awal, ops: ops, jejak: jejak, jawab: s };
+  }
+  return { awal: 'Depan', ops: ['cw'], jejak: ['Depan', 'Kiri'], jawab: 'Kiri' };
+}
+
+function rotTeksSoal(S, level) {
+  var t = 'Level ' + (level + 1) + ' — Awalnya logo ada di sisi ' + rotNamaSisi(S.awal) + '. ';
+  if (S.ops.length === 1) t += 'Atap ' + ROT_OP[S.ops[0]].teks + '. ';
+  else t += 'Langkah 1: atap ' + ROT_OP[S.ops[0]].teks + '. Langkah 2: atap ' + ROT_OP[S.ops[1]].teks + '. ';
+  return t + 'Logo akhirnya menghadap ke...';
+}
+
+function rotUraian(S) {
+  var b = ['Awalnya logo di sisi ' + rotNamaSisi(S.awal) + '.'];
+  S.ops.forEach(function (op, i) {
+    b.push((S.ops.length > 1 ? 'Langkah ' + (i + 1) + ': ' : '') + 'atap ' + ROT_OP[op].teks +
+           ', logo pindah ke sisi ' + rotNamaSisi(S.jejak[i + 1]) + '.');
+  });
+  return b.join(' ');
+}
+
+// Petunjuk bertahap: tidak langsung membocorkan jawaban akhir
+function rotPetunjuk(S) {
+  if (S.ops.length === 1) return ROT_OP[S.ops[0]].tip;
+  return 'Selesaikan satu langkah dulu: setelah langkah 1, logo ada di sisi ' + rotNamaSisi(S.jejak[1]) +
+         '. Sekarang lanjutkan langkah 2 dari posisi itu.';
+}
+
+function rotPilihan(S) {
+  var op = [S.jawab, S.awal];
+  rotKocok(ROT_SISI).forEach(function (x) { if (op.length < 4 && op.indexOf(x) === -1) op.push(x); });
+  return rotKocok(op);
+}
+
+// Gambar atap limas (proyeksi miring): sisi tampak solid, rusuk dan sisi tersembunyi putus-putus
+function rotGambar(sisiLogo) {
+  var ox = 38, oy = 150;               // proyeksi miring: lebar alas 3 m = 96 px, tinggi 2 m = 84 px, kedalaman 3 m = (40, -26) px
+  function P(x, y, z) { return [ox + 96 * x + 40 * y, oy - 84 * z - 26 * y]; }
+  function r(n) { return Math.round(n * 10) / 10; }
+  function poly(v) { return v.map(function (p) { var q = P(p[0], p[1], p[2]); return r(q[0]) + ',' + r(q[1]); }).join(' '); }
+  function tengah(v) {
+    var sx = 0, sy = 0, sz = 0, n = v.length;
+    v.forEach(function (p) { sx += p[0]; sy += p[1]; sz += p[2]; });
+    var q = P(sx / n, sy / n, sz / n); return [r(q[0]), r(q[1])];
+  }
+  var FACE = {
+    Depan:    [[0,0,0],[1,0,0],[0.5,0.5,1]],
+    Belakang: [[0,1,0],[1,1,0],[0.5,0.5,1]],
+    Kanan:    [[1,0,0],[1,1,0],[0.5,0.5,1]],
+    Kiri:     [[0,0,0],[0,1,0],[0.5,0.5,1]],
+    Bawah:    [[0,0,0],[1,0,0],[1,1,0],[0,1,0]]
+  };
+  var TEAL = { Depan: '#C9EEE8', Kanan: '#A5DDD4' };
+  var ORANYE = { Depan: '#FF9F1C', Kanan: '#E58A0B' };
+  var tampak = ['Depan', 'Kanan'];
+  var tersembunyi = tampak.indexOf(sisiLogo) === -1;
+
+  var s = '<svg viewBox="0 0 220 190" role="img" aria-labelledby="rot-svg-judul rot-svg-desc" ' +
+          'style="width:100%; height:auto; max-width:280px; display:block; margin:0 auto;">';
+  s += '<title id="rot-svg-judul">Atap limas dengan logo oranye di sisi ' + sisiLogo.toLowerCase() + '</title>';
+  s += '<desc id="rot-svg-desc">Atap digambar dari arah depan-kanan-atas. Garis putus-putus adalah rusuk yang ' +
+       'tersembunyi di balik atap. ' + (tersembunyi
+         ? 'Logo ada di sisi ' + sisiLogo.toLowerCase() + ' yang tidak terlihat, digambar tembus pandang.'
+         : 'Logo terlihat di sisi ' + sisiLogo.toLowerCase() + '.') + '</desc>';
+
+  // bayangan alas
+  s += '<polygon points="' + poly(FACE.Bawah) + '" fill="#0b3d38" opacity=".08"/>';
+
+  // dua sisi yang terlihat: segitiga depan dan segitiga kanan
+  tampak.forEach(function (n) {
+    var logo = (n === sisiLogo);
+    s += '<polygon points="' + poly(FACE[n]) + '" fill="' + (logo ? ORANYE[n] : TEAL[n]) +
+         '" stroke="#197269" stroke-width="2" stroke-linejoin="round"/>';
+  });
+
+  // rusuk tersembunyi (tiga rusuk yang bertemu di sudut belakang-kiri-bawah)
+  [[[0,1,0],[1,1,0]], [[0,1,0],[0,0,0]], [[0,1,0],[0.5,0.5,1]]].forEach(function (e) {
+    var a = P(e[0][0], e[0][1], e[0][2]), b = P(e[1][0], e[1][1], e[1][2]);
+    s += '<line x1="' + r(a[0]) + '" y1="' + r(a[1]) + '" x2="' + r(b[0]) + '" y2="' + r(b[1]) +
+         '" stroke="#197269" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".7"/>';
+  });
+
+  // logo di sisi tersembunyi: lapisan tembus pandang bergaris putus-putus
+  if (tersembunyi) {
+    var c2 = tengah(FACE[sisiLogo]);
+    s += '<polygon points="' + poly(FACE[sisiLogo]) + '" fill="#FF9F1C" fill-opacity=".42" stroke="#B45F00" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>';
+    s += '<text x="' + c2[0] + '" y="' + (c2[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#3b2200">LOGO</text>';
+  }
+
+  // label sisi yang terlihat
+  tampak.forEach(function (n) {
+    var c = tengah(FACE[n]);
+    if (n === sisiLogo) {
+      s += '<text x="' + c[0] + '" y="' + (c[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#3b2200">LOGO</text>';
+    } else {
+      s += '<text x="' + c[0] + '" y="' + (c[1] + 3) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#197269" opacity=".85">' + n.toUpperCase() + '</text>';
+    }
+  });
+  return s + '</svg>';
+}
+
+function rotRender() {
+  rotSalah = 0;
+  rotSoal = rotBuatSoal(rotIdx);
+  document.getElementById('rot-level-info').textContent = 'Level ' + (rotIdx + 1) + ' dari 3' + (rotIdx === 2 ? ' ⭐ Ekstra' : '');
+  document.getElementById('rot-gambar').innerHTML = rotGambar(rotSoal.awal);
+  document.getElementById('rot-soal').textContent = rotTeksSoal(rotSoal, rotIdx);
+  var box = document.getElementById('rot-opsi'); box.innerHTML = '';
+  rotPilihan(rotSoal).forEach(function (o) {
+    var b = document.createElement('button');
+    b.className = 'btn-ghost'; b.textContent = o;
+    b.onclick = function () { rotJawab(b, o); };
+    box.appendChild(b);
+  });
+  ['feedback-rotasi-visual', 'btn-rot-lanjut', 'btn-rot-ulang', 'btn-verifikasi-rotasi', 'kotak-verifikasi-rot'].forEach(function (id) {
+         var bl = document.getElementById('btn-rot-lanjut'); if (bl) bl.textContent = (rotIdx === 1) ? 'Lanjut ke Level 3 ⭐ (Ekstra)' : 'Lanjut ke Level Berikutnya →';
+  });
+}
+
+function rotJawab(btn, o) {
+  var S = rotSoal, fb = document.getElementById('feedback-rotasi-visual');
+  fb.hidden = false;
+  if (o === S.jawab) {
+    fb.className = 'feedback feedback-success';
+        fb.textContent = 'Tepat! ' + rotUraian(S) + (rotIdx === 1 ? ' Level wajib selesai! Level 3 adalah tantangan ekstra.' : (rotIdx === 2 ? ' Ketiga level selesai!' : ''));
+    if (rotIdx >= 1 && typeof state !== 'undefined') { state.rotWajib = true; saveState(state); }
+    document.querySelectorAll('#rot-opsi button').forEach(function (b) { b.disabled = true; });
+    btn.style.background = 'var(--secondary)'; btn.style.color = '#fff';
+    var next = document.getElementById(rotIdx < 2 ? 'btn-rot-lanjut' : 'btn-rot-ulang');
+    next.hidden = false;
+    var bv2 = document.getElementById('btn-verifikasi-rotasi'); if (bv2) bv2.hidden = false;
+    try { next.focus({ preventScroll: true }); } catch (e) {}
+  } else {
+    rotSalah++; btn.disabled = true; btn.style.opacity = '.4';
+    fb.className = 'feedback feedback-retry';
+    fb.textContent = rotSalah === 1 ? 'Belum tepat — coba lagi, tidak ada batas percobaan.' : 'Petunjuk: ' + rotPetunjuk(S);
+       if (rotSalah >= 2) { var bv = document.getElementById('btn-verifikasi-rotasi'); if (bv) bv.hidden = false; }
+  }
+}
+
+function rotLanjut() {
+  rotIdx = Math.min(rotIdx + 1, 2);
+  if (typeof state !== 'undefined') { state.rotLevel = rotIdx; saveState(state); }
+  rotRender();
+}
+
+// Setelah Level 3 selesai: ulangi dari Level 1 dengan soal baru
+function rotUlang() {
+  rotIdx = 0;
+  if (typeof state !== 'undefined') { state.rotLevel = 0; saveState(state); }
+  rotRender();
+  document.getElementById('rot-level-info').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+window.addEventListener('load', function () {
+  if (typeof state !== 'undefined' && state.rotLevel) rotIdx = Math.min(state.rotLevel, 2);
+  rotRender();
+});
+window.rotLanjut = rotLanjut;
+window.rotUlang = rotUlang;
+
+/* ===== Aktivitas 2: bukti rotasi di GeoGebra (dibangun saat tombol diklik) ===== */
+var ggbApiRot = null, rotSgn = 1, rotSudahKalibrasi = false, animRotId = null;
+var ROT_ZOOM = 1.5, ROT_PUSAT = '(0,0,-0.4)';   // zoom-out dan titik pusat pandang (setel jika perlu)
+var ROT_AKSI = { cw:['z',-90], ccw:['z',90], half:['z',180], balik:['y',180] };
+var ROT_TITIK = { W1:[-1.5,-1.5,-1], W2:[1.5,-1.5,-1], W3:[1.5,1.5,-1], W4:[-1.5,1.5,-1], W5:[0,0,1] };
+var ROT_BIDANG = {
+  Bawah:['W1','W2','W3','W4'], Depan:['W1','W2','W5'], Belakang:['W3','W4','W5'],
+  Kiri:['W1','W4','W5'],  Kanan:['W2','W3','W5']
+};
+var ROT_WARNA = { Bawah:[150,210,202], Depan:[200,238,232], Belakang:[170,222,214], Kanan:[185,230,223], Kiri:[212,241,236] };
+
+function bangunRot() {
+  var api = ggbApiRot; if (!api || !rotSoal) return;
+  api.getAllObjectNames().forEach(function (n) { try { api.deleteObject(n); } catch (e) {} });
+  ['x', 'y', 'z'].forEach(function (s) {
+    api.evalCommand('ax' + s + '=Line((0,0,0),(' + (s === 'x' ? 1 : 0) + ',' + (s === 'y' ? 1 : 0) + ',' + (s === 'z' ? 1 : 0) + '))');
+    api.setVisible('ax' + s, false);
+  });
+  if (!rotSudahKalibrasi) {          // pastikan +90° pada sumbu tegak memindahkan DEPAN ke KANAN
+    api.evalCommand('uji=Rotate((0,-1,0),90°,axz)');
+    rotSgn = api.getXcoord('uji') > 0 ? 1 : -1;
+    api.deleteObject('uji'); rotSudahKalibrasi = true;
+  }
+  var a1 = ROT_AKSI[rotSoal.ops[0]], a2 = rotSoal.ops[1] ? ROT_AKSI[rotSoal.ops[1]] : null;
+  api.evalCommand('t1=0'); api.evalCommand('t2=0');
+  Object.keys(ROT_TITIK).forEach(function (nama) {
+    var q = ROT_TITIK[nama];
+    var e = 'Rotate((' + q.join(',') + '),t1*(' + (rotSgn * a1[1]) + '°),ax' + a1[0] + ')';
+    if (a2) e = 'Rotate(' + e + ',t2*(' + (rotSgn * a2[1]) + '°),ax' + a2[0] + ')';
+    api.evalCommand(nama + '=' + e);
+    api.setVisible(nama, false);
+  });
+  Object.keys(ROT_BIDANG).forEach(function (s) {
+    api.evalCommand('f' + s + '=Polygon(' + ROT_BIDANG[s].join(',') + ')');
+    var c = (s === rotSoal.awal) ? [255, 159, 28] : ROT_WARNA[s];
+    api.setColor('f' + s, c[0], c[1], c[2]); api.setFilling('f' + s, 0.9);
+  });
+  [['DEPAN', '(-0.6,-2.9,-1)'], ['BELAKANG', '(-1,2.9,-1)'], ['KANAN', '(2.4,0,-1)'], ['KIRI', '(-3,0,-1)']].forEach(function (t, i) {
+    api.evalCommand('tx' + i + '=Text("' + t[0] + '",' + t[1] + ')');
+  });
+  api.getAllObjectNames().forEach(function (n) {
+    api.setLabelVisible(n, false);
+    if (/segment/.test(api.getObjectType(n))) { api.setColor(n, 25, 80, 90); api.setLineThickness(n, 3); }
+  });
+  api.evalCommand('SetViewDirection((-0.5,1,-0.7))');
+  pusatkanGgb(api, ROT_PUSAT);
+  api.evalCommand('ZoomOut(' + ROT_ZOOM + ')');
+  var s = document.getElementById('slider-rot'); if (s) s.value = 0;
+  var inf = document.getElementById('info-rot');
+  if (inf) inf.textContent = 'Geser penggeser untuk memutar atap. Sisi oranye = sisi berlogo.';
+}
+
+function verifikasiRotasi() {
+  var box = document.getElementById('kotak-verifikasi-rot'); if (!box || !rotSoal) return;
+  box.hidden = false;
+  if (!ggbApiRot) {
+    new GGBApplet({
+      appName: '3d', width: lebarGgb('ggb-rotasi', 560), height: window.innerWidth < 768 ? 380 : 460,
+      showToolBar: false, showAlgebraInput: false, showAlgebraView: false, showMenuBar: false,
+      showResetIcon: false, showGrid: false, showAxes: false, enableRightClick: false, borderColor: 'none',
+      appletOnLoad: function (api) {
+        api.setPerspective('T');
+        ggbApiRot = api;
+        api.setVisible('xAxis', false); api.setVisible('yAxis', false);
+        api.setVisible('zAxis', false); api.setVisible('xOyPlane', false);
+        bangunRot();
+      }
+    }, true).inject('ggb-rotasi');
+  } else { bangunRot(); }
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function aturRot(val) {
+  if (!ggbApiRot || !rotSoal) return;
+  var u = (Number(val) / 100) * rotSoal.ops.length;
+  ggbApiRot.setValue('t1', Math.min(u, 1));
+  ggbApiRot.setValue('t2', Math.max(u - 1, 0));
+  var inf = document.getElementById('info-rot');
+  if (inf && Number(val) >= 100) inf.textContent = 'Logo kini di sisi ' + rotSoal.jawab.toUpperCase() + '. Cocok dengan jawabanmu?';
+}
+
+function animasiRot(target) {
+  var s = document.getElementById('slider-rot');
+  clearInterval(animRotId);
+  if (Number(s.value) === target) return;
+  animRotId = setInterval(function () {
+    var v = Number(s.value) + (target > Number(s.value) ? 1 : -1);
+    s.value = v; aturRot(v);
+    if (v === target) clearInterval(animRotId);
+  }, 25);
+}
+window.verifikasiRotasi = verifikasiRotasi; window.aturRot = aturRot; window.animasiRot = animasiRot;
+
+// === LOGIKA KUIS TEBAK SISI WARNA DINAMIS ===
+  var WARNA = {
+    Merah:  { rgb: [231, 76, 60],  hex: '#e74c3c' },
+    Biru:   { rgb: [52, 152, 219], hex: '#3498db' },
+    Hijau:  { rgb: [46, 204, 113], hex: '#2ecc71' },
+    Kuning: { rgb: [241, 196, 15], hex: '#f1c40f' },
+    Ungu:   { rgb: [155, 89, 182], hex: '#9b59b6' },
+    Jingga: { rgb: [230, 126, 34], hex: '#e67e22' }
+  };
+
+  // [nama, gx, gy]; gx/gy = pojok kiri-bawah tiap persegi di grid
+  var DAFTAR_JARING = [
+    { judul: 'Cross (1-4-1)',   sel: [['Merah',-2,0],['Biru',-1,0],['Hijau',0,0],['Kuning',1,0],['Ungu',-1,1],['Jingga',-1,-1]] },
+    { judul: 'Tangga (2-2-2)',  sel: [['Merah',0,0],['Biru',1,0],['Hijau',1,1],['Kuning',2,1],['Ungu',2,2],['Jingga',3,2]] },
+    { judul: 'Tiga-tiga (3-3)', sel: [['Merah',0,1],['Biru',1,1],['Hijau',2,1],['Kuning',2,0],['Ungu',3,0],['Jingga',4,0]] }
+  ];
+
+  var JARING = [];            // jaring yang sedang tampil
+  var OFFX = 0, OFFY = 0;     // supaya jaring selalu berpusat di (0,0)
+  var jaringSebelumnya = -1;
+  var soalWarnaAktif = null;
+  var ggbApiWarna = null;
+
+  function titikGGB(gx, gy) { return '(' + (gx - OFFX) + ',' + (gy - OFFY) + ',0)'; }
+  function sudutPersegi(f) {
+    return [[f.gx, f.gy], [f.gx + 1, f.gy], [f.gx + 1, f.gy + 1], [f.gx, f.gy + 1]];
+  }
+  function bertetangga(a, b) { return Math.abs(a.gx - b.gx) + Math.abs(a.gy - b.gy) === 1; }
+  function sisiBersama(a, b) {
+    var sb = sudutPersegi(b);
+    return sudutPersegi(a).filter(function (p) {
+      return sb.some(function (q) { return q[0] === p[0] && q[1] === p[1]; });
+    });
+  }
+
+  // Hitung pasangan berhadapan dengan menggelindingkan kubus di atas jaring
+  function hitungPasangan(jaring) {
+    var peta = {};
+    jaring.forEach(function (f) { peta[f.gx + ',' + f.gy] = f; });
+    var lawan = { 0: 1, 1: 0, 2: 3, 3: 2, 4: 5, 5: 4 };
+    var faceDi = {}, ada = {};
+    var mulai = jaring[0];
+    ada[mulai.gx + ',' + mulai.gy] = true;
+    faceDi[0] = mulai.nama;
+    var tumpuk = [{ f: mulai, s: [0, 1, 2, 3, 4, 5] }];   // [bawah, atas, utara, selatan, timur, barat]
+    while (tumpuk.length) {
+      var cur = tumpuk.pop();
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var k = (cur.f.gx + d[0]) + ',' + (cur.f.gy + d[1]);
+        var o = peta[k];
+        if (!o || ada[k]) return;
+        ada[k] = true;
+        var s = cur.s, b = s[0], t = s[1], n = s[2], so = s[3], e = s[4], w = s[5], ns;
+        if (d[0] === 1)       ns = [e, w, n, so, t, b];
+        else if (d[0] === -1) ns = [w, e, n, so, b, t];
+        else if (d[1] === 1)  ns = [n, so, t, b, e, w];
+        else                  ns = [so, n, b, t, e, w];
+        faceDi[ns[0]] = o.nama;
+        tumpuk.push({ f: o, s: ns });
+      });
+    }
+    var hasil = {};
+    Object.keys(faceDi).forEach(function (id) { hasil[faceDi[id]] = faceDi[lawan[id]]; });
+    return hasil;
+  }
+
+  function acakSoalWarna() {
+    // pilih jenis jaring baru (tidak sama dengan sebelumnya)
+    var i;
+    do { i = Math.floor(Math.random() * DAFTAR_JARING.length); }
+    while (i === jaringSebelumnya && DAFTAR_JARING.length > 1);
+    jaringSebelumnya = i;
+
+    JARING = DAFTAR_JARING[i].sel.map(function (s) {
+      return { nama: s[0], gx: s[1], gy: s[2], rgb: WARNA[s[0]].rgb };
+    });
+    var xs = JARING.map(function (f) { return f.gx; });
+    var ys = JARING.map(function (f) { return f.gy; });
+    OFFX = (Math.min.apply(null, xs) + Math.max.apply(null, xs) + 1) / 2;
+    OFFY = (Math.min.apply(null, ys) + Math.max.apply(null, ys) + 1) / 2;
+
+    // pilih sisi alas, lalu cari lawannya dari bentuk jaring
+    var pasangan = hitungPasangan(JARING);
+    var alas = JARING[Math.floor(Math.random() * JARING.length)].nama;
+    soalWarnaAktif = { alas: alas, tutup: pasangan[alas], kodeWarna: WARNA[alas].hex };
+
+    var spanWarna = document.getElementById('warna-alas');
+    spanWarna.textContent = soalWarnaAktif.alas.toUpperCase();
+        spanWarna.style.background = soalWarnaAktif.kodeWarna;
+    spanWarna.style.color = (['Kuning', 'Hijau', 'Jingga'].indexOf(soalWarnaAktif.alas) >= 0) ? '#1f1500' : '#fff';
+    spanWarna.style.padding = '2px 10px'; spanWarna.style.borderRadius = '6px';
+    document.getElementById('feedback-warna').style.display = 'none';
+
+    bangunLipatan(alas);
+    var sl = document.getElementById('slider-lipat'); if (sl) sl.value = 0;
+    var kl = document.getElementById('kontrol-lipat'); if (kl) kl.hidden = true;
+  }
+
+  function cekTebakanWarna(jawabanSiswa) {
+    if (!soalWarnaAktif) return;
+
+    const feedback = document.getElementById('feedback-warna');
+    feedback.style.display = 'block';
+    document.getElementById('kontrol-lipat').hidden = false;
+
+    if (jawabanSiswa === soalWarnaAktif.tutup) {
+      feedback.style.backgroundColor = '#d4edda';
+      feedback.style.color = '#155724';
+      feedback.style.border = '1px solid #c3e6cb';
+      feedback.innerHTML = `✅ <strong>Tepat sekali!</strong> Sisi ${soalWarnaAktif.alas} berhadapan dengan sisi ${soalWarnaAktif.tutup}. Bayangan ruangmu sangat bagus!`;
+    } else {
+      feedback.style.backgroundColor = '#f8d7da';
+      feedback.style.color = '#721c24';
+      feedback.style.border = '1px solid #f5c6cb';
+      feedback.innerHTML = `❌ <strong>Belum tepat.</strong> Sisi ${jawabanSiswa} tidak berhadapan dengan sisi ${soalWarnaAktif.alas}. Coba bayangkan pelipatan jaring-jaringnya secara perlahan!`;
+    }
+  }
+
+  // Bangun ulang lipatan dengan sisi 'akar' sebagai alas yang diam
+  function bangunLipatan(akar) {
+    var api = ggbApiWarna;
+    if (!api) return;                       // aplet belum siap; dipanggil lagi di appletOnLoad
+    var c = function (cmd) { api.evalCommand(cmd); };
+    var a = '(tWarna*90°)';
+
+    // hapus objek lama (kecuali slider)
+    api.getAllObjectNames().forEach(function (n) {
+      if (n === 'tWarna' || /Axis$|Plane$/.test(n)) return;
+      try { api.deleteObject(n); } catch (e) {}
+    });
+    api.setValue('tWarna', 0);
+
+    var byName = {};
+    JARING.forEach(function (f) { byName[f.nama] = f; });
+
+    // pohon lipatan dari akar (BFS)
+    var induk = {}, dikunjungi = {}, antrean = [byName[akar]];
+    dikunjungi[akar] = true;
+    while (antrean.length) {
+      var cur = antrean.shift();
+      JARING.forEach(function (o) {
+        if (!dikunjungi[o.nama] && bertetangga(cur, o)) {
+          dikunjungi[o.nama] = true; induk[o.nama] = cur.nama; antrean.push(o);
+        }
+      });
+    }
+
+    // persegi datar
+    JARING.forEach(function (f) {
+      var s = sudutPersegi(f).map(function (p) { return titikGGB(p[0], p[1]); });
+      c('p' + f.nama + ' = Polygon(' + s.join(',') + ')');
+    });
+
+    // engsel antara tiap sisi dan induknya (arah dipilih agar melipat ke atas)
+    JARING.forEach(function (f) {
+      if (!induk[f.nama]) return;
+      var p = byName[induk[f.nama]];
+      var sb = sisiBersama(p, f), A = sb[0], B = sb[1];
+      var dx = B[0] - A[0], dy = B[1] - A[1];
+      var nx = (f.gx + 0.5) - (A[0] + B[0]) / 2, ny = (f.gy + 0.5) - (A[1] + B[1]) / 2;
+      if (dx * ny - dy * nx < 0) { var tmp = A; A = B; B = tmp; }
+      c('h_' + f.nama + ' = Line(' + titikGGB(A[0], A[1]) + ',' + titikGGB(B[0], B[1]) + ')');
+    });
+
+    // rotasi berantai: dari engsel sisi itu sendiri sampai engsel di dekat akar
+    var helper = [], hasil = {};
+    JARING.forEach(function (f) {
+      if (f.nama === akar) { hasil[f.nama] = 'p' + f.nama; return; }
+      helper.push('p' + f.nama);
+      var rantai = [], n = f.nama;
+      while (induk[n]) { rantai.push('h_' + n); n = induk[n]; }
+      var obj = 'p' + f.nama;
+      rantai.forEach(function (h, i) {
+        var nm = (i === rantai.length - 1) ? 'f' + f.nama : 't' + f.nama + i;
+        c(nm + ' = Rotate(' + obj + ', ' + a + ', ' + h + ')');
+        if (i < rantai.length - 1) helper.push(nm);
+        obj = nm;
+      });
+      hasil[f.nama] = 'f' + f.nama;
+      helper.push('h_' + f.nama);
+    });
+
+    // warna
+    JARING.forEach(function (f) {
+      api.setColor(hasil[f.nama], f.rgb[0], f.rgb[1], f.rgb[2]);
+      api.setFilling(hasil[f.nama], 1);
+    });
+
+    // rapikan
+    helper.forEach(function (n) { api.setVisible(n, false); });
+    api.getAllObjectNames().forEach(function (n) {
+      api.setLabelVisible(n, false);
+      var t = api.getObjectType(n);
+      if (t === 'point' || t === 'point3d' || t === 'segment' || t === 'segment3d') api.setVisible(n, false);
+    });
+    api.setVisible('tWarna', false);
+  }
+
+  function muatJaringKubusWarna() {
+    var wadah = document.getElementById('ggb-net-warna');
+    if (!wadah || wadah.dataset.dimuat === '1') return;
+    wadah.dataset.dimuat = '1';
+
+    var params = {
+      appName: '3d',
+      width: Math.min(wadah.clientWidth || 700, 700),
+      height: 450,
+      showToolBar: false, showAlgebraInput: false, showAlgebraView: false,
+      showMenuBar: false, showResetIcon: false, showGrid: false, showAxes: false,
+      enableRightClick: false, borderColor: 'none',
+      appletOnLoad: function (api) {
+        ggbApiWarna = api;
+        api.setPerspective('T');
+        api.evalCommand('tWarna = Slider(0, 1, 0.01)');
+        bangunLipatan(soalWarnaAktif ? soalWarnaAktif.alas : JARING[0].nama);
+
+        api.setVisible('xAxis', false); api.setVisible('yAxis', false); api.setVisible('zAxis', false);
+        try { api.evalXML('<euclidianView3D><plate show="false"/></euclidianView3D>'); } catch (e) {}
+        api.evalCommand('SetViewDirection((0.3,1,-1))');
+        pusatkanGgb(api, '(0,0,-0.3)');
+        api.evalCommand('ZoomIn(1.3)');
+      }
+    };
+    new GGBApplet(params, true).inject('ggb-net-warna');
+  }
+
+  // kontrol lipat
+  function aturLipat(v) { if (ggbApiWarna) ggbApiWarna.setValue('tWarna', Number(v)); }
+  var animLipatId = null;
+  function animasiLipat(target) {
+    var s = document.getElementById('slider-lipat');
+    clearInterval(animLipatId);
+    animLipatId = setInterval(function () {
+      var v = Number(s.value) / 100;
+      var step = 0.02 * (target > v ? 1 : -1);
+      v += step;
+      if ((step > 0 && v >= target) || (step < 0 && v <= target)) { v = target; clearInterval(animLipatId); }
+      s.value = v * 100;
+      aturLipat(v);
+    }, 20);
+  }
+  window.aturLipat = aturLipat;
+  window.animasiLipat = animasiLipat;
+  window.cekTebakanWarna = cekTebakanWarna;
+  window.acakSoalWarna = acakSoalWarna;
+
+</script>
+<script type="module" src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id" data-tema-siap>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limas — Jelajah Bangun Ruang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js"></script>
+<script src="tema.js"></script>
+</head>
+<body data-module="limas-utama" data-next="limas-penyelidikan.html">
+
+<header class="topbar">
+  <span class="brand">Jelajah Bangun Ruang</span>
+  <nav><a href="pilih-bangun.html">Beranda</a></nav>
+</header>
+
+<div class="wrap">
+  <div>
+<!-- Fase 1: Orientasi Masalah -->
+<section class="phase" data-step="1">
+  <div class="fase-badge">Fase 1 · Orientasi Masalah</div>
+  <h2>Misi Atap Gazebo Pak Budi</h2>
+
+  <!-- Gambar Gazebo -->
+  <img src="ilustrasi-gazebo.jpg" alt="Atap gazebo taman desa berbentuk limas segiempat" style="width:100%; max-width:320px; display:block; margin:0 auto 1rem; border-radius:8px;">
+
+  <!-- Pemutar Audio Cerita Pak Budi -->
+  <div style="background:var(--warn-bg); border:1.5px solid var(--accent); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem;">
+    <p style="margin:0 0 .5rem; font-weight:700; color:var(--accent-dark);">🎙️ Dengarkan Pesan dari Pak Budi</p>
+    <audio id="audio-fase1" src="audio-budi.mp4"></audio>
+    <button id="btn-audio1" class="btn-primary" onclick="toggleAudio('audio-fase1', 'btn-audio1')">
+      <span>🔊</span> <span>Dengarkan Cerita Pak Budi</span>
+    </button>
+  </div>
+
+  <details class="term-chip"><summary>Baca teks pesan Pak Budi</summary>
+  <div class="term-chip-content"><p>Halo, adik-adik! Kenalkan, aku Pak Budi, tukang bangunan di Sleman.<br><br>
+Desa kami sedang membangun gazebo di taman desa. Atapnya berbentuk limas dengan alas persegi: empat sisi miring berbentuk segitiga yang bertemu di satu titik puncak. Di bawah atap dipasang plafon. Panjang sisi alasnya 3 meter, tinggi puncaknya 2 meter dari plafon, dan panjang rusuk miringnya sekitar 2,9 meter.<br><br>
+Masalahnya, kalau salah menghitung, kayu atau seng bisa kurang atau malah terbuang banyak. Padahal atap harus kokoh menahan hujan dan angin!<br><br>
+Karena itu, aku butuh bantuan kalian untuk tiga hal.<br><br>
+<strong>Pertama, rangkanya.</strong> Rangka atap dibuat dari kayu yang dipotong per ukuran, dengan sambungan di setiap sudut. Berapa batang kayu dan sambungan yang harus aku pesan untuk satu atap?<br><br>
+<strong>Kedua, penutupnya.</strong> Seng dan triplek dipotong dari lembaran persegi panjang. Aku mau pola jaring-jaring yang paling hemat, supaya sisa bahannya sedikit.<br><br>
+<strong>Ketiga, ruang di bawah atap.</strong> Berapa besar ruang di dalamnya? Dan satu lagi yang bikin aku penasaran: kenapa rumus volume limas selalu ada "sepertiga"-nya?<br><br>
+Oh ya, desa tetangga minta gazebo dengan ukuran dua kali lipat. Nanti kita lihat, apa saja yang berubah!<br><br>
+Semua temuan kalian, catat di Lembar Pesanan, ya. Itu yang akan aku bawa ke toko bangunan.<br><br>
+Sebelum mulai, coba tebak dulu: kalau hujan menimpa atap, beban akan turun lewat bagian rangka mana? Siap? Yuk, kita mulai!</p></div>
+</details>
+
+  <!-- Teks 3 Tantangan Utama Misi -->
+  <p style="font-size:1rem; line-height:1.6;">
+    Berdasarkan pesan suara dari Pak Budi di atas, bantu Pak Budi memecahkan <strong>3 tantangan utama</strong> dalam membuat atap gazebo limas ini:
+  </p>
+
+  <ul class="task-list" style="margin-bottom: 1.5rem;">
+    <li><strong>Tantangan 1 (Kekuatan Rangka):</strong> Atap harus kokoh menahan hujan dan angin. Pak Budi perlu tahu berapa banyak <em>sambungan sudut</em> dan <em>kayu rangka</em> (per ukuran panjang) yang harus dipesan untuk satu atap.</li>
+    <li><strong>Tantangan 2 (Efisiensi Bahan):</strong> Mendesain pola jaring-jaring seng dan triplek yang paling hemat (minimal sisa bahan) dan menghitung luas bahan per atap untuk menekan biaya.</li>
+    <li><strong>Tantangan 3 (Kapasitas Ruang):</strong> Menentukan volume ruang di bawah atap dan menemukan mengapa rumusnya memakai <em>sepertiga</em>. Pak Budi juga berencana membuat gazebo 2× lipat, jadi ia perlu tahu seberapa besar perubahan kayu, bahan penutup, dan ruangnya.</li>
+  </ul>
+
+  <div class="lkpd-prompt">
+    <strong>📋 Lembar Pesanan Atap Gazebo Pak Budi</strong>
+    <p style="margin:.3rem 0;">Atap contoh: alas persegi <strong>3 × 3 m</strong>, tinggi puncak <strong>2 m</strong>, rusuk miring sekitar <strong>2,9 m</strong>. Gazebo besar berukuran <strong>2× lipat</strong>. Lembar ini kamu lengkapi sepanjang penyelidikan:</p>
+    <ol style="margin:0 0 .3rem 1.2rem;">
+      <li><strong>Rangka</strong>: sambungan sudut, kayu rangka, lembar penutup (Bagian A)</li>
+      <li><strong>Penutup</strong>: pola jaring-jaring dan luas bahan (Bagian B)</li>
+      <li><strong>Isi</strong>: ruang di bawah atap dan efek ukuran 2× (Bagian C)</li>
+    </ol>
+    <em>Isinya menjadi dasar proposalmu di Fase 4. Salah hitung berarti salah pesan!</em>
+  </div>
+
+  <!-- Istilah Kunci -->
+  <p style="font-weight:700; color:var(--secondary); margin-bottom:.4rem;">Istilah Kunci Penyelidikan</p>
+
+  <details class="term-chip"><summary>Limas segiempat</summary>
+    <div class="term-chip-content"><p>Bangun ruang dengan alas berbentuk persegi dan empat sisi tegak berbentuk segitiga yang bertemu di satu titik puncak.</p></div>
+  </details>
+  <details class="term-chip"><summary>Sisi</summary>
+    <div class="term-chip-content"><p>Bidang datar pembatas limas (satu alas persegi dan empat sisi tegak segitiga).</p></div>
+  </details>
+  <details class="term-chip"><summary>Rusuk</summary>
+    <div class="term-chip-content"><p>Garis pertemuan dua sisi (batang penyangga rangka).</p></div>
+  </details>
+  <details class="term-chip"><summary>Titik sudut</summary>
+    <div class="term-chip-content"><p>Titik pertemuan rusuk-rusuk (empat pojok alas dan satu puncak atap).</p></div>
+  </details>
+  <details class="term-chip"><summary>Tinggi limas</summary>
+    <div class="term-chip-content"><p>Jarak lurus dari titik puncak ke alas, tegak lurus terhadap alas.</p></div>
+  </details>
+  <details class="term-chip"><summary>Tinggi sisi tegak</summary>
+    <div class="term-chip-content"><p>Tinggi segitiga di sisi miring, diukur dari titik puncak ke tengah sisi alas. Ini berbeda dengan tinggi limas.</p></div>
+  </details>
+  <details class="term-chip"><summary>Sambungan sudut</summary>
+    <div class="term-chip-content"><p>Penyambung kayu yang dipasang di pojok atap, satu untuk setiap titik sudut.</p></div>
+  </details>
+  <details class="term-chip"><summary>Kayu rangka</summary>
+    <div class="term-chip-content"><p>Batang kayu yang dipasang sepanjang rusuk. Dijual per ukuran panjang.</p></div>
+  </details>
+  <details class="term-chip"><summary>Jaring-jaring</summary>
+    <div class="term-chip-content"><p>Pola bahan datar saat atap dibentangkan.</p></div>
+  </details>
+  <details class="term-chip"><summary>Luas permukaan</summary>
+    <div class="term-chip-content"><p>Total luas seluruh bahan yang membungkus atap (seng dan plafon).</p></div>
+  </details>
+  <details class="term-chip"><summary>Volume</summary>
+    <div class="term-chip-content"><p>Kapasitas total ruang di bawah atap.</p></div>
+  </details>
+
+  <!-- Tantangan Spasial Awal -->
+  <div class="answer-row" style="flex-direction:column; align-items:stretch; margin-top:1.5rem;">
+    <label for="input-pemanasan-utama" style="color:var(--primary); font-weight:700;">Tantangan Spasial Awal</label>
+    <p style="margin:.25rem 0 .5rem; font-size:0.95rem;">Amati gambar atap gazebo, lalu bayangkan atap itu dilihat dari <strong>arah depan</strong>:</p>
+    <ol style="margin:0 0 .5rem 1.2rem; padding:0; font-size:0.95rem; line-height:1.6;">
+      <li>Berapa titik sudut yang terlihat langsung, dan berapa yang tersembunyi?</li>
+      <li>Saat hujan menimpa atap, beban turun lewat bagian rangka mana: rusuk miring (dari puncak ke pojok), atau rusuk alas? Mengapa?</li>
+    </ol>
+    <textarea id="input-pemanasan-utama" placeholder="Tuliskan dugaan awalmu di sini..." style="min-height:65px;"></textarea>
+  </div>
+  
+  <!-- Tombol Navigasi Lanjut ke Fase 2 -->
+  <div class="step-actions" style="margin-top:1.5rem;">
+    <span></span>
+    <button class="btn-primary" onclick="localStorage.setItem('kubus_pemanasan', document.getElementById('input-pemanasan-utama').value.trim()); goToStep(2)">Lanjut: Organisasi Belajar →</button>
+  </div>
+</section>
+
+    <!-- Fase 2: Organisasi Belajar -->
+<section class="phase" data-step="2" hidden>
+  <div class="fase-badge">Fase 2 · Organisasi Belajar</div>
+  <h2>Menyusun Strategi &amp; Rencana Penyelidikan</h2>
+
+  <!-- 1. Identitas & Peran Kelompok -->
+  <div class="lkpd-prompt" style="margin-bottom: 1.25rem;">
+    <p style="margin:0; font-weight:700;">👥 Identitas &amp; Pembagian Peran Kelompok</p>
+    <p style="margin:.3rem 0 .75rem; font-size:0.92rem;">Diskusikan bersama dan pilih peranmu dalam kelompok hari ini:</p>
+    
+    <div style="display:flex; flex-direction:column; gap:.75rem;">
+      <div>
+        <label for="input-kelompok-kode" style="font-weight:700; font-size:0.9rem;">Kode Kelompok:</label>
+        <input type="text" id="input-kelompok-kode" placeholder="Contoh: KLP-GAZEBO-1" style="margin-top:.2rem;">
+      </div>
+
+      <div>
+        <label for="select-peran-siswa" style="font-weight:700; font-size:0.9rem;">Peranmu di Kelompok:</label>
+        <select id="select-peran-siswa" style="width:100%; padding:.5rem; margin-top:.2rem; border:1.5px solid var(--border); border-radius:6px; font-family:inherit;">
+          <option value="">-- Pilih Peran --</option>
+          <option value="operator">Operator Web / Simulasi GeoGebra</option>
+          <option value="pengamat">Pengamat Spasial &amp; Rangka</option>
+          <option value="pencatat">Pencatat Hasil &amp; Pembuat Strategi</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Peta Alur Penyelidikan (3 Check-Points) -->
+  <p style="font-weight:700; color:var(--primary); margin:1.25rem 0 .5rem;">🗺️ Alur Penyelidikan &amp; Titik Henti Wajib (Check-Points)</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:.75rem; margin-bottom:1.25rem;">
+    <div style="background:var(--surface); border:1.5px solid var(--border); padding:.75rem; border-radius:8px; font-size:0.88rem;">
+      <strong style="color:var(--secondary); display:block; margin-bottom:.2rem;">📍 Check-Point 1</strong>
+      Penyelidikan Unsur &amp; Rotasi Mental Rangka 3D
+    </div>
+    <div style="background:var(--surface); border:1.5px solid var(--border); padding:.75rem; border-radius:8px; font-size:0.88rem;">
+      <strong style="color:var(--secondary); display:block; margin-bottom:.2rem;">📍 Check-Point 2</strong>
+      Eksplorasi Jaring-jaring &amp; Luas Kain
+    </div>
+    <div style="background:var(--surface); border:1.5px solid var(--border); padding:.75rem; border-radius:8px; font-size:0.88rem;">
+      <strong style="color:var(--secondary); display:block; margin-bottom:.2rem;">📍 Check-Point 3</strong>
+      Kapasitas Volume &amp; Perubahan Proporsional
+    </div>
+  </div>
+
+  <!-- 3. Prediksi & Safe-to-Fail Strategy -->
+  <div class="answer-row" style="flex-direction:column; align-items:stretch; margin-top:1rem;">
+    <label for="input-prediksi-utama" style="font-weight:700;">Prediksi Awal &amp; Komitmen Berani Salah:</label>
+    <p style="margin:0 0 .4rem; font-size:0.88rem; color:var(--muted);">Tuliskan dugaan jumlah unsur limas (sisi, rusuk, titik sudut), apakah semua rusuk dan semua sisinya sama bentuk dan ukuran, serta apa yang akan kelompok kalian lakukan jika nanti hasil simulasi berbeda dari dugaan kalian.</p>
+    <textarea id="input-prediksi-utama" placeholder="Tuliskan dugaan kelompokmu (berapa sisi, rusuk, titik sudut? apakah ada yang sama bentuk dan ukuran?) dan apa yang akan kalian lakukan jika hasil simulasi ternyata berbeda..." style="min-height:80px;"></textarea>
+  </div>
+
+  <!-- Tombol Navigasi -->
+  <div class="step-actions" style="margin-top:1.5rem;">
+    <button class="btn-ghost" onclick="prevStep(2)">← Fase Sebelumnya</button>
+    <button class="btn-primary" onclick="prosesLanjutPenyelidikan()">Lanjut: Penyelidikan →</button>
+  </div>
+</section>
+  </div>
+</div>
+
+<script>
+  // Pembersih otomatis khusus halaman prisma utama agar selalu mulai dari Fase 1
+  var currentStorage = localStorage.getItem('pbl_limas-utama');
+  if (currentStorage) {
+    try {
+      var parsed = JSON.parse(currentStorage);
+      if (parsed.step > 1) {
+        parsed.step = 1;
+        localStorage.setItem('pbl_prisma-utama', JSON.stringify(parsed));
+      }
+    } catch(e) {}
+  }
+</script>
+<script type="module" src="shared.js"></script>
+</body>
+</html>

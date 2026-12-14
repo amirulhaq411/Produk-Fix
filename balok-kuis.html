@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-tema-siap>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="shell.css">
+<script src="shell.js"></script>
+<script src="tema.js"></script>
 </head>
 <body data-module="balok-kuis">
 
@@ -29,7 +32,7 @@
         <div class="fase-badge">Fase 5 · Kuis Formatif</div>
 
                 <h2>Soal 1 — Jaring-jaring Balok</h2>
-        <p>Kardus Bu Sari berukuran 40 × 30 × 20 cm. Perhatikan empat susunan potongan karton berikut. Warna menunjukkan ukuran: <strong style="color:#1a8f84">hijau-biru 40 × 30</strong>, <strong style="color:#d97800">oranye 40 × 20</strong>, dan <strong style="color:#4659d6">biru 30 × 20</strong>. <strong>Manakah yang TIDAK BISA dilipat menjadi kardus?</strong></p>
+        <p>Kardus Bu Sari berukuran 40 × 30 × 20 cm. Perhatikan empat susunan potongan karton berikut. Warna menunjukkan ukuran: <strong style="color:var(--kw-teal,#13756C)">hijau-biru 40 × 30</strong>, <strong style="color:var(--kw-oranye,#B35900)">oranye 40 × 20</strong>, dan <strong style="color:var(--kw-biru,#3B4CC0)">biru 30 × 20</strong>. <strong>Manakah yang TIDAK BISA dilipat menjadi kardus?</strong></p>
         <div id="svg-q1"></div>
 
         <div class="answer-row" style="flex-wrap:wrap; gap:.5rem;">
@@ -131,7 +134,7 @@
 
       <section class="phase" data-step="6" hidden>
       <h2>Soal 6 — Orientasi Spasial (Sudut Pandang)</h2>
-      <p>Denah gudang Bu Sari dilihat dari atas (Utara di atas). Ada tiga tumpukan kardus: <strong style="color:#dc2626">Merah</strong> di Utara, <strong style="color:#2563eb">Biru</strong> di Timur, dan <strong style="color:#16a34a">Hijau</strong> di Selatan. Bu Sari berdiri di tengah, menghadap tumpukan Biru.</p>
+      <p>Denah gudang Bu Sari dilihat dari atas (Utara di atas). Ada tiga tumpukan kardus: <strong style="color:var(--kw-merah,#C41E1E)">Merah</strong> di Utara, <strong style="color:var(--kw-biru2,#1F55D0)">Biru</strong> di Timur, dan <strong style="color:var(--kw-hijau,#12803A)">Hijau</strong> di Selatan. Bu Sari berdiri di tengah, menghadap tumpukan Biru.</p>
       <svg viewBox="0 0 220 190" style="width:100%; max-width:260px; display:block; margin:1rem auto;">
         <text x="110" y="12" text-anchor="middle" font-size="11" fill="var(--muted)">U ↑</text>
         <rect x="20" y="18" width="180" height="160" fill="var(--warn-bg)" stroke="var(--primary)" stroke-width="1.5"/>
@@ -264,15 +267,15 @@ if (currentStorage) {
     var a = 18, b = 9, c = 19, gx = 4, gy = 3, gz = 2, ox = 84, oy = 63;
     function P(x, y, z) { return (ox + (x - y) * a) + ',' + (oy + (x + y) * b - z * c); }
     function poly(pts, fill, stroke) { return '<polygon points="' + pts.map(function (q) { return P(q[0], q[1], q[2]); }).join(' ') + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>'; }
-    function sisi(p, q, putus) { var u = P(p[0], p[1], p[2]).split(','), v = P(q[0], q[1], q[2]).split(','); return '<line x1="' + u[0] + '" y1="' + u[1] + '" x2="' + v[0] + '" y2="' + v[1] + '" stroke="#197269" stroke-width="2"' + (putus ? ' stroke-dasharray="4,3"' : '') + '/>'; }
+    function sisi(p, q, putus) { var u = P(p[0], p[1], p[2]).split(','), v = P(q[0], q[1], q[2]).split(','); return '<line x1="' + u[0] + '" y1="' + u[1] + '" x2="' + v[0] + '" y2="' + v[1] + '" stroke="var(--garis-balok,#197269)" stroke-width="2"' + (putus ? ' stroke-dasharray="4,3"' : '') + '/>'; }
     function teks(x, y, z, t, warna) { var q = P(x, y, z).split(','); return '<text x="' + q[0] + '" y="' + (Number(q[1]) + 3) + '" text-anchor="middle" font-size="9" font-weight="800" fill="' + warna + '" font-family="sans-serif">' + t + '</text>'; }
     var s = '<svg viewBox="0 0 200 150" style="width:100%; max-width:260px; display:block; margin:1rem auto;">';
     s += sisi([0, 0, 0], [gx, 0, 0], true) + sisi([0, 0, 0], [0, gy, 0], true) + sisi([0, 0, 0], [0, 0, gz], true);
-    s += poly([[0, gy, 0], [gx, gy, 0], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.18)', '#197269');
-    s += poly([[gx, 0, 0], [gx, gy, 0], [gx, gy, gz], [gx, 0, gz]], opsi.merah ? '#dc2626' : 'rgba(46,196,182,0.28)', '#197269');
-    s += poly([[0, 0, gz], [gx, 0, gz], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.10)', '#197269');
+    s += poly([[0, gy, 0], [gx, gy, 0], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.18)', 'var(--garis-balok,#197269)');
+    s += poly([[gx, 0, 0], [gx, gy, 0], [gx, gy, gz], [gx, 0, gz]], opsi.merah ? '#dc2626' : 'rgba(46,196,182,0.28)', 'var(--garis-balok,#197269)');
+    s += poly([[0, 0, gz], [gx, 0, gz], [gx, gy, gz], [0, gy, gz]], 'rgba(46,196,182,0.10)', 'var(--garis-balok,#197269)');
     if (opsi.potong) s += poly([[0, 0, 0], [gx, gy, 0], [gx, gy, gz], [0, 0, gz]], 'rgba(255,159,28,0.55)', '#FF9F1C');
-    if (opsi.merah) { s += teks(gx / 2, gy, gz / 2, 'DEPAN', '#011627') + teks(gx, gy / 2, gz / 2, 'KANAN', '#ffffff'); }
+    if (opsi.merah) { s += teks(gx / 2, gy, gz / 2, 'DEPAN', 'var(--teks-sisi,#011627)') + teks(gx, gy / 2, gz / 2, 'KANAN', '#ffffff'); }
     return s + '</svg>';
   }
 
